@@ -1,0 +1,17 @@
+node_modules
+dist
+*.local
+
+# Secrets: only the example file is committed.
+.env
+.env.*
+!.env.example
+
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# Copies of the site from before large changes
+backups
