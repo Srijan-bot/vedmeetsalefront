@@ -1,11 +1,11 @@
 import Photo from '@/components/Photo';
-import { getOrderMessage, getProductUrl } from '@/config/contact';
+import { getOrderMessage } from '@/config/contact';
 import WhatsAppIcon from '@/features/storefront/WhatsAppIcon';
 import { getPhotos } from '@/lib/products';
 
 const STEPS = [
   { title: 'Choose your medicine', text: 'Browse by health need, or search for a name or brand.' },
-  { title: 'Tap “Order on WhatsApp”', text: 'A chat with us opens with the medicine already typed. Press send.' },
+  { title: 'Tap “Order on WhatsApp”', text: 'A chat with us opens with your order already typed. Add your name and address, then press send.' },
   { title: 'We confirm with you', text: 'Our team replies about availability and delivery, then sends it to you.' },
 ];
 
@@ -38,6 +38,10 @@ export default function HowToOrder({ product }) {
   );
 }
 
+/** Bold text the way WhatsApp shows it: *like this*. */
+const showBold = (message) =>
+  message.split(/\*([^*\n]+)\*/).map((part, index) => (index % 2 ? <strong key={index} className="font-semibold">{part}</strong> : part));
+
 function ChatPreview({ product }) {
   return (
     <figure className="mx-auto max-w-sm overflow-hidden rounded-2xl bg-white shadow-xl shadow-sage-900/10">
@@ -48,7 +52,7 @@ function ChatPreview({ product }) {
       <div className="bg-earth-50 px-4 py-6">
         <div className="ml-auto max-w-[88%] rounded-xl rounded-tr-sm bg-green-100 p-3 text-[15px] leading-relaxed text-sage-900">
           <Photo src={getPhotos(product).styled} className="mb-2.5 aspect-[5/4] w-full rounded-lg object-cover" />
-          <p className="break-words">{getOrderMessage(product.name, getProductUrl(product.id))}</p>
+          <p className="whitespace-pre-line break-words">{showBold(getOrderMessage({ product }))}</p>
         </div>
       </div>
     </figure>

@@ -1,7 +1,7 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { useState } from 'react';
 import Button from '@/components/Button';
-import { getCallOrderUrl, getGeneralOrderUrl, getPhoneLabel, getWhatsAppUrl } from '@/config/contact';
+import { getCallOrderUrl, getPhoneLabel, getQuestionUrl, getWhatsAppUrl } from '@/config/contact';
 import { useStore } from '@/features/storefront/catalog';
 import WhatsAppIcon from '@/features/storefront/WhatsAppIcon';
 
@@ -20,7 +20,7 @@ export default function ContactPage() {
 
         <ul className="mt-8 border-b border-sage-200 text-[17px]">
           <Channel icon={WhatsAppIcon} title="WhatsApp">
-            <a href={getGeneralOrderUrl()} target="_blank" rel="noopener noreferrer" className={CHANNEL_LINK}>Start a chat</a>
+            <a href={getQuestionUrl()} target="_blank" rel="noopener noreferrer" className={CHANNEL_LINK}>Start a chat</a>
           </Channel>
           <Channel icon={Phone} title="Phone">
             <a href={getCallOrderUrl()} className={CHANNEL_LINK}>{getPhoneLabel()}</a>

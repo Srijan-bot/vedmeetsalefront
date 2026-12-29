@@ -1,18 +1,18 @@
 import { buttonClass } from '@/components/buttonStyles';
-import { getProductUrl, getWhatsAppOrderUrl } from '@/config/contact';
+import { getWhatsAppOrderUrl } from '@/config/contact';
 import WhatsAppIcon from './WhatsAppIcon';
 
 /**
  * "Order on WhatsApp" for one product. The only way to buy in this shop.
  * Quiet and outlined on cards, where many sit side by side; solid green with size="lg".
  */
-export default function WhatsAppButton({ productId, productName, variantName, size = 'sm' }) {
-  const name = variantName ? `${productName} - ${variantName}` : productName;
+export default function WhatsAppButton({ product, variant, variantName, quantity = 1, size = 'sm' }) {
+  const name = variantName ? `${product.name} - ${variantName}` : product.name;
   const isLarge = size === 'lg';
 
   return (
     <a
-      href={getWhatsAppOrderUrl(name, getProductUrl(productId))}
+      href={getWhatsAppOrderUrl({ product, variant, variantName, quantity })}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Order ${name} on WhatsApp`}

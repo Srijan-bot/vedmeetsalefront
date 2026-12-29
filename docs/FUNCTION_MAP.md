@@ -39,12 +39,13 @@ Every exported function, component and constant. "Used in" counts the files that
 | `getWhatsAppUrl(message)` | [contact.js](../src/config/contact.js) | 3 | wa.me link that opens a chat with this message already typed. |
 | `getCustomerChatUrl` | [contact.js](../src/config/contact.js) | 5 | The same for staff writing to a customer. |
 | `getShareUrl` | [contact.js](../src/config/contact.js) | 1 | Opens WhatsApp with this message typed, to choose there who gets it. |
-| `getOrderMessage(productName, productUrl)` | [contact.js](../src/config/contact.js) | 1 | The message a shopper sends to order a product. |
-| `getWhatsAppOrderUrl(productName, productUrl)` | [contact.js](../src/config/contact.js) | 1 | - |
+| `getOrderMessage({ product, variant, variantName, quantity = 1 })` | [contact.js](../src/config/contact.js) | 1 | The message a shopper sends to order a product. |
+| `getWhatsAppOrderUrl` | [contact.js](../src/config/contact.js) | 1 | - |
 | `getCallOrderUrl()` | [contact.js](../src/config/contact.js) | 8 | tel: link for ordering by phone. |
 | `getPhoneLabel()` | [contact.js](../src/config/contact.js) | 8 | The phone number spaced for reading: +91 81150 87103 |
-| `getProductUrl(productId)` | [contact.js](../src/config/contact.js) | 2 | Absolute URL of a product page, used inside the WhatsApp message. |
-| `getGeneralOrderUrl()` | [contact.js](../src/config/contact.js) | 8 | WhatsApp link for an order that is not about one product. |
+| `getProductUrl(productId)` | [contact.js](../src/config/contact.js) | 0 | Absolute URL of a product page, used inside the WhatsApp message. |
+| `getGeneralOrderUrl()` | [contact.js](../src/config/contact.js) | 5 | WhatsApp link for an order that is not about one product: the same message with the product left blank. |
+| `getQuestionUrl` | [contact.js](../src/config/contact.js) | 3 | WhatsApp link for a question. |
 | `env` | [env.js](../src/config/env.js) | 6 | The only file that reads import.meta.env. |
 | `FEATURES_KEY` | [features.js](../src/config/features.js) | 1 | Admin screens the shop does not need day to day. |
 | `EXTRA_SCREENS` | [features.js](../src/config/features.js) | 1 | - |
@@ -512,7 +513,7 @@ Every exported function, component and constant. "Used in" counts the files that
 | `ProductGrid({ products, columns = 'md:grid-cols-3 lg:grid-cols-4' })` | [ProductGrid.jsx](../src/features/storefront/ProductGrid.jsx) | 2 | Products, then a tile for people who did not find theirs. |
 | `ProductGridSkeleton({ count = 8, columns = 'md:grid-cols-3 lg:grid-cols-4' })` | [ProductGrid.jsx](../src/features/storefront/ProductGrid.jsx) | 2 | - |
 | `SectionHeader({ id, title, text, linkTo, linkLabel, children })` | [SectionHeader.jsx](../src/features/storefront/SectionHeader.jsx) | 5 | Heading of a page section with an optional link on the right. |
-| `WhatsAppButton({ productId, productName, variantName, size = 'sm' })` | [WhatsAppButton.jsx](../src/features/storefront/WhatsAppButton.jsx) | 3 | "Order on WhatsApp" for one product. |
+| `WhatsAppButton({ product, variant, variantName, quantity = 1, size = 'sm' })` | [WhatsAppButton.jsx](../src/features/storefront/WhatsAppButton.jsx) | 3 | "Order on WhatsApp" for one product. |
 | `WhatsAppIcon({ className })` | [WhatsAppIcon.jsx](../src/features/storefront/WhatsAppIcon.jsx) | 14 | The WhatsApp logo, in the colour of the text around it. |
 | `loadCatalog` | [catalog.js](../src/features/storefront/catalog.js) | 1 | The catalogue straight from the database, or from less than a minute ago. |
 | `useCatalog` | [catalog.js](../src/features/storefront/catalog.js) | 5 | - |
@@ -566,9 +567,10 @@ Every exported function, component and constant. "Used in" counts the files that
 | `ProductGallery({ product })` | [ProductGallery.jsx](../src/features/storefront/product/ProductGallery.jsx) | 1 | One large photo. |
 | `ProductPage()` | [ProductPage.jsx](../src/features/storefront/product/ProductPage.jsx) | 1 | - |
 | `ProductRecommendations({ product })` | [ProductRecommendations.jsx](../src/features/storefront/product/ProductRecommendations.jsx) | 1 | - |
-| `ProductSummary({ product, categories, variants, variant, variantName, onSelectVariant })` | [ProductSummary.jsx](../src/features/storefront/product/ProductSummary.jsx) | 1 | Name, sizes, price and the ways to order. |
+| `ProductSummary({ product, categories, variants, variant, variantName, onSelectVariant, quantity, onChangeQuantity })` | [ProductSummary.jsx](../src/features/storefront/product/ProductSummary.jsx) | 1 | Name, sizes, price and the ways to order. |
+| `QuantityPicker({ value, onChange })` | [QuantityPicker.jsx](../src/features/storefront/product/QuantityPicker.jsx) | 1 | How many to order, between a minus and a plus button. |
 | `Stars({ rating, size })` | [Stars.jsx](../src/features/storefront/product/Stars.jsx) | 2 | - |
-| `StickyOrderBar({ product, variant, variantName })` | [StickyOrderBar.jsx](../src/features/storefront/product/StickyOrderBar.jsx) | 1 | Phones: keeps the price and the order button in reach while reading. |
+| `StickyOrderBar({ product, variant, variantName, quantity })` | [StickyOrderBar.jsx](../src/features/storefront/product/StickyOrderBar.jsx) | 1 | Phones: keeps the price and the order button in reach while reading. |
 
 ## features/storefront/shop
 
@@ -617,7 +619,7 @@ Every exported function, component and constant. "Used in" counts the files that
 | `findByName(customers, name)` | [customers.js](../src/lib/customers.js) | 1 | The customer with exactly this name. |
 | `makeDraftStorage(key, makeDraft)` | [draftStorage.js](../src/lib/draftStorage.js) | 2 | Keeps a long form while the staff member looks something up, or reloads the page. |
 | `formatPrice` | [format.js](../src/lib/format.js) | 6 | Whole rupees with Indian digit groups, for shop prices: ₹4,560 |
-| `formatMoney(value)` | [format.js](../src/lib/format.js) | 39 | Paise only when there are some, for the admin: ₹4,560 or ₹4,560.50 |
+| `formatMoney(value)` | [format.js](../src/lib/format.js) | 41 | Paise only when there are some, for the admin: ₹4,560 or ₹4,560.50 |
 | `formatSigned` | [format.js](../src/lib/format.js) | 7 | For sums that can go below zero: −₹40 |
 | `formatAmount` | [format.js](../src/lib/format.js) | 4 | Two decimals, for invoices and accounts: ₹399.00 |
 | `shortId` | [format.js](../src/lib/format.js) | 20 | The first 8 characters of an order's id, as shown to customers. |
@@ -669,10 +671,11 @@ Every exported function, component and constant. "Used in" counts the files that
 | `PAYMENT_METHODS` | [orders.js](../src/lib/orders.js) | 6 | - |
 | `getCustomerName` | [orders.js](../src/lib/orders.js) | 12 | - |
 | `splitName(name)` | [orders.js](../src/lib/orders.js) | 2 | The database keeps two names; the form asks for one. |
+| `DELIVERY_CHARGE` | [orders.js](../src/lib/orders.js) | 2 | What a shopper pays for delivery, in rupees. |
 | `toPaise` | [orders.js](../src/lib/orders.js) | 16 | Rounds to whole paise. |
 | `getItemsTotal` | [orders.js](../src/lib/orders.js) | 0 | - |
 | `getIncludedGst` | [orders.js](../src/lib/orders.js) | 2 | Shop prices already contain GST. |
-| `getSaleTotals({ lines, delivery, discount })` | [orders.js](../src/lib/orders.js) | 2 | What the customer pays, and the GST inside it. |
+| `getSaleTotals({ lines, delivery, discount })` | [orders.js](../src/lib/orders.js) | 4 | What the customer pays, and the GST inside it. |
 | `describeTotals(order, lines)` | [orders.js](../src/lib/orders.js) | 3 | The amounts of a saved order, for the order page and the invoice. |
 | `toWhatsAppNumber(phone)` | [orders.js](../src/lib/orders.js) | 8 | Indian numbers get their country code: "98765 43210" becomes "919876543210". |
 | `getStatusMessage(order, { orderNumber, total })` | [orders.js](../src/lib/orders.js) | 1 | The message a customer gets at each stage. |
@@ -683,15 +686,15 @@ Every exported function, component and constant. "Used in" counts the files that
 | `getCategoryNames(product, categories)` | [products.js](../src/lib/products.js) | 1 | Category names of a product, joined with commas. |
 | `cleanMeasure` | [products.js](../src/lib/products.js) | 1 | The previous product form saved sizes like "105 undefined" when no unit was chosen. |
 | `tidyMeasure` | [products.js](../src/lib/products.js) | 1 | The same for showing to shoppers: single spaces, and null when it is blank. |
-| `getPackSize` | [products.js](../src/lib/products.js) | 3 | What the pack holds, such as "100 ml". |
+| `getPackSize` | [products.js](../src/lib/products.js) | 4 | What the pack holds, such as "100 ml". |
 | `tidyProduct` | [products.js](../src/lib/products.js) | 2 | Names and brands are often saved with stray spaces around them. |
 | `getPhotos(product)` | [products.js](../src/lib/products.js) | 10 | Photos are uploaded in this order: pack shot, styled shots, printed label. |
 | `splitItems(text)` | [products.js](../src/lib/products.js) | 1 | Splits text typed as lines or bullets into items. |
 | `stripHtml(value)` | [products.js](../src/lib/products.js) | 4 | - |
 | `getProductStock({ product_variants: sizes, stock_quantity: ownStock })` | [products.js](../src/lib/products.js) | 2 | Units of all sizes together. |
-| `getGstRate` | [products.js](../src/lib/products.js) | 4 | GST percentage of a size. |
+| `getGstRate` | [products.js](../src/lib/products.js) | 5 | GST percentage of a size. |
 | `toOfferColumns(price, percentage)` | [products.js](../src/lib/products.js) | 3 | The offer columns that products and sizes both have. |
-| `getPricing(product, variant = null)` | [products.js](../src/lib/products.js) | 9 | Price of a product, or of one of its sizes. |
+| `getPricing(product, variant = null)` | [products.js](../src/lib/products.js) | 10 | Price of a product, or of one of its sizes. |
 | `getDiscountPercent(product)` | [products.js](../src/lib/products.js) | 3 | Discount to advertise on a card. |
 | `getPurchaseTotals({ lines, discount = 0, charges = 0, rounding = 0, isGstIncluded = false })` | [purchase.js](../src/lib/purchase.js) | 2 | `charges` come with their own GST inside. |
 | `getUnitCosts({ lines, charges }, isRegistered)` | [purchase.js](../src/lib/purchase.js) | 0 | What one unit of each line really cost, in the order of the lines: free units make it lower, delivery charges make it higher. |

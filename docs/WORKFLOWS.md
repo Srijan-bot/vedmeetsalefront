@@ -5,14 +5,15 @@
 ```mermaid
 flowchart LR
   A[Home or Shop] --> B[Product page] --> C{Order button}
-  C -->|WhatsApp| D[wa.me chat with product name and link]
+  C -->|WhatsApp| D[wa.me chat with the order typed in]
   C -->|Call| E[Phone dialler]
   D --> F[Staff agree payment and delivery in the chat]
   E --> F
 ```
 
 1. [WhatsAppButton.jsx](../src/features/storefront/WhatsAppButton.jsx) builds the link with `getWhatsAppOrderUrl` in
-   [contact.js](../src/config/contact.js). The message is `Hi, I'd like to order: <product> (<link>)`.
+   [contact.js](../src/config/contact.js). The message lists the product, link, quantity, price, GST,
+   delivery charge and total, then blanks for the name, phone, address and PIN code. GST is shown as part of the price, not added to it.
 2. The website saves nothing at this point. Once the sale is agreed, staff record it under **New sale** (section 6).
 
 ## 2. Sign-in and roles

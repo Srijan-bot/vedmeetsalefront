@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { buttonClass } from '@/components/buttonStyles';
-import { getGeneralOrderUrl } from '@/config/contact';
+import { getQuestionUrl } from '@/config/contact';
 import Breadcrumb from '@/features/storefront/Breadcrumb';
 import { useCatalog } from '@/features/storefront/catalog';
 import Notice from '@/features/storefront/Notice';
@@ -66,6 +66,7 @@ export default function ProductPage() {
 
 function ProductView({ product, categories, variants, reviews, brand, isComplete }) {
   const [chosenId, setChosenId] = useState(null);
+  const [quantity, setQuantity] = useState(1);
   const variant =
     variants.find(({ id }) => id === chosenId) ??
     variants.find(({ name }) => name.toLowerCase().includes(PREFERRED_SIZE)) ??
@@ -98,6 +99,8 @@ function ProductView({ product, categories, variants, reviews, brand, isComplete
               variant={variant}
               variantName={variantName}
               onSelectVariant={({ id }) => setChosenId(id)}
+              quantity={quantity}
+              onChangeQuantity={setQuantity}
             />
           </div>
         </div>
@@ -106,7 +109,7 @@ function ProductView({ product, categories, variants, reviews, brand, isComplete
       </div>
 
       {isComplete && <ProductRecommendations product={product} />}
-      <StickyOrderBar product={product} variant={variant} variantName={variantName} />
+      <StickyOrderBar product={product} variant={variant} variantName={variantName} quantity={quantity} />
     </div>
   );
 }
@@ -115,7 +118,7 @@ function ProductNotFound() {
   return (
     <Notice as="h1" title="We can't find that medicine" text="It may have been removed, or the link may be wrong.">
       <Link to="/shop" className={buttonClass()}>See all medicines</Link>
-      <a href={getGeneralOrderUrl()} target="_blank" rel="noopener noreferrer" className={buttonClass({ variant: 'outline' })}>
+      <a href={getQuestionUrl()} target="_blank" rel="noopener noreferrer" className={buttonClass({ variant: 'outline' })}>
         Ask on WhatsApp
       </a>
     </Notice>

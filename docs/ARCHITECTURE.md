@@ -53,6 +53,7 @@ flowchart LR
 | --- | --- |
 | WhatsApp or phone number | `VITE_WHATSAPP_NUMBER`, `VITE_PHONE_NUMBER` |
 | WhatsApp message text | `src/config/contact.js` |
+| Delivery charge | `DELIVERY_CHARGE` in `src/lib/orders.js` |
 | Header and footer links | `storefront/layout/CategoryNav.jsx`, `MobileMenu.jsx`, `Footer.jsx` |
 | Colours and fonts | `tailwind.config.js`; the font files are linked in `index.html` |
 | Page width, section titles, form fields | `src/index.css` |

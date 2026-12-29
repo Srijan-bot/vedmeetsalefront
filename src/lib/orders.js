@@ -47,6 +47,9 @@ export function splitName(name) {
   return { first_name: first, last_name: rest.join(' ') };
 }
 
+/** What a shopper pays for delivery, in rupees. Once per order, however much is in it. */
+export const DELIVERY_CHARGE = 15;
+
 /** Rounds to whole paise. */
 export const toPaise = (amount) => Math.round(amount * 100) / 100;
 

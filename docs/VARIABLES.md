@@ -48,6 +48,7 @@ They belong to switched-off features and this site leaves them alone.
 | `EXPIRY_WARNING_DAYS` = 90 | `src/lib/inventory.js` | "Expiring" on the stock and home pages |
 | `AGING_DAYS` = 90 | `inventory/reports/reports.js` | No movement for this long counts as slow stock |
 | `DEFAULT_GST_RATE` = 18 | Product form, reports | Used when no GST rate is stored |
+| `DELIVERY_CHARGE` = 15 | `src/lib/orders.js` | Rupees added once per order, on the product page and in the WhatsApp message |
 | `ZONES`, `VOLUMETRIC_DIVISOR`, `DEFAULT_ITEM` | `src/lib/shipping.js` | Distance bands and assumptions of the shipping estimate |
 | `MODEL` | `src/lib/gemini.js` | Gemini model for AI Fill |
 | `PAGE_SIZE` | Pages with long lists | Rows shown at a time |

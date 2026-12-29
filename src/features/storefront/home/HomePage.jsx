@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import Button from '@/components/Button';
 import { buttonClass } from '@/components/buttonStyles';
-import { getCallOrderUrl, getGeneralOrderUrl } from '@/config/contact';
+import { getCallOrderUrl, getQuestionUrl } from '@/config/contact';
 import { useCatalog } from '@/features/storefront/catalog';
 import Notice from '@/features/storefront/Notice';
 import ProductGrid, { ProductGridSkeleton } from '@/features/storefront/ProductGrid';
@@ -35,7 +35,7 @@ export default function HomePage() {
           text={error ? 'Check your connection and try again, or order by phone or WhatsApp.' : 'Message or call us to check what is available.'}
         >
           {error && <Button onClick={reload}>Try again</Button>}
-          <a href={getGeneralOrderUrl()} target="_blank" rel="noopener noreferrer" className={buttonClass({ variant: 'whatsapp' })}>
+          <a href={getQuestionUrl()} target="_blank" rel="noopener noreferrer" className={buttonClass({ variant: 'whatsapp' })}>
             Message on WhatsApp
           </a>
           <a href={getCallOrderUrl()} className={buttonClass({ variant: 'outline' })}>Call us</a>

@@ -5,7 +5,10 @@ import { getCallOrderUrl, getPhoneLabel } from '@/config/contact';
 import Price from '@/features/storefront/Price';
 import WhatsAppButton from '@/features/storefront/WhatsAppButton';
 import { cn } from '@/lib/cn';
+import { formatMoney } from '@/lib/format';
+import { DELIVERY_CHARGE, getSaleTotals } from '@/lib/orders';
 import { getPackSize, getPricing } from '@/lib/products';
+import QuantityPicker from './QuantityPicker';
 import Stars from './Stars';
 
 const PROMISES = [
@@ -15,9 +18,10 @@ const PROMISES = [
 ];
 
 /** Name, sizes, price and the ways to order. */
-export default function ProductSummary({ product, categories, variants, variant, variantName, onSelectVariant }) {
+export default function ProductSummary({ product, categories, variants, variant, variantName, onSelectVariant, quantity, onChangeQuantity }) {
   const intro = product.meta_description || product.short_description;
   const pricing = getPricing(product, variant);
+  const { total } = getSaleTotals({ lines: [{ price: pricing.price, quantity }], delivery: DELIVERY_CHARGE });
   const packSize = variantName ?? getPackSize(product);
   const stock = (variant ?? product).stock_quantity;
   const isOutOfStock = typeof stock === 'number' && stock <= 0;
@@ -85,8 +89,18 @@ export default function ProductSummary({ product, categories, variants, variant,
           </span>
         </p>
 
+        <div className="mt-5 flex items-center justify-between gap-4">
+          <QuantityPicker value={quantity} onChange={onChangeQuantity} />
+          {pricing.price > 0 && (
+            <p className="text-right text-[15px] leading-snug text-stone-600">
+              <span className="block text-lg font-semibold text-sage-900">Total {formatMoney(total)}</span>
+              with {formatMoney(DELIVERY_CHARGE)} delivery
+            </p>
+          )}
+        </div>
+
         <div className="mt-5 grid gap-3">
-          <WhatsAppButton productId={product.id} productName={product.name} variantName={variantName} size="lg" />
+          <WhatsAppButton product={product} variant={variant} variantName={variantName} quantity={quantity} size="lg" />
           <a href={getCallOrderUrl()} className={buttonClass({ variant: 'outline', size: 'lg' })}>
             <Phone className="h-5 w-5" aria-hidden="true" /> Call {getPhoneLabel()}
           </a>

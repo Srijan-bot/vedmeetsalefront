@@ -44,7 +44,7 @@ Admin screens for blogs, doctors, appointments and prescriptions are kept as ext
 
 ## Rules that must hold
 
-1. An order button opens WhatsApp with the product's name and link already typed.
+1. An order button opens WhatsApp with the product, quantity, price, GST, delivery charge and total already typed.
 2. No tables are changed, and what is saved must stay readable for the original site, because both sites share the database.
 3. Only the roles listed in the [sitemap](SITEMAP.md) can open a staff screen.
 4. An invoice never changes after it is first opened, even when prices or company details do.

@@ -60,7 +60,7 @@ export default function ProductCard({ product }) {
       </Link>
 
       <div className="mt-3">
-        <WhatsAppButton productId={product.id} productName={product.name} />
+        <WhatsAppButton product={product} />
       </div>
     </article>
   );
