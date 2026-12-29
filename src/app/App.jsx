@@ -14,12 +14,13 @@ import ScrollToTop from './ScrollToTop';
 // Home, the shop and product pages are where people arrive, so they come with the first download.
 // The other public pages follow once the first page is on screen.
 const CartPage = lazyPage(() => import('@/features/storefront/cart/CartPage'));
+const PrescriptionPage = lazyPage(() => import('@/features/storefront/prescription/PrescriptionPage'));
 const AboutPage = lazyPage(() => import('@/features/storefront/pages/AboutPage'));
 const ContactPage = lazyPage(() => import('@/features/storefront/pages/ContactPage'));
 const LoginPage = lazyPage(() => import('@/features/auth/LoginPage'));
 const SignupPage = lazyPage(() => import('@/features/auth/SignupPage'));
 const ProfilePage = lazyPage(() => import('@/features/account/ProfilePage'));
-const SHOPPER_PAGES = [CartPage, AboutPage, ContactPage, LoginPage, SignupPage, ProfilePage];
+const SHOPPER_PAGES = [CartPage, PrescriptionPage, AboutPage, ContactPage, LoginPage, SignupPage, ProfilePage];
 
 // Only fetched by the people who open them. Shoppers never download the staff screens.
 const NotFoundPage = lazyPage(() => import('@/features/storefront/pages/NotFoundPage'));
@@ -36,8 +37,6 @@ const RETIRED_PATHS = [
   '/consultation',
   '/consult',
   '/book-appointment',
-  '/prescriptions',
-  '/prescriptions/:id',
   '/legacy',
   '/legacy/product/:id',
 ];
@@ -79,6 +78,10 @@ export default function App() {
               <Route path="/product/:id" element={<ProductPage />} />
               <Route path="/cart" element={<CartPage />} />
               <Route path="/checkout" element={<Navigate to="/cart" replace />} />
+              <Route path="/prescription" element={<PrescriptionPage />} />
+              {['/prescriptions', '/prescriptions/:id'].map((path) => (
+                <Route key={path} path={path} element={<Navigate to="/prescription" replace />} />
+              ))}
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/login" element={<LoginPage />} />

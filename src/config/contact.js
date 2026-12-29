@@ -19,8 +19,9 @@ export const getShareUrl = (message) => `https://wa.me/?text=${encodeURIComponen
 /**
  * The message a shopper sends to order everything in their cart. WhatsApp shows text between *stars* in bold.
  * `orderItems` come from lib/shopOrder.js and `details` from tidyDetails in the cart's deliveryDetails.js.
+ * With `hasPrescription` it says that a photo of the prescription follows.
  */
-export function getOrderMessage(orderItems, details) {
+export function getOrderMessage(orderItems, details, { hasPrescription = false } = {}) {
   const isSeveral = orderItems.length > 1;
   return [
     ORDER_GREETING,
@@ -28,17 +29,33 @@ export function getOrderMessage(orderItems, details) {
     '',
     '*Amount*',
     ...getAmountLines(getOrderTotals(orderItems)),
+    ...(hasPrescription ? ['', '*Prescription*', 'I am sending a photo of it in this chat.'] : []),
     '',
-    '*Deliver to*',
-    `Name: ${details.name}`,
-    `Phone: ${details.phone}`,
-    `Address: ${details.address}`,
-    ...(details.landmark ? [`Landmark: ${details.landmark}`] : []),
-    `City: ${details.city}`,
-    `State: ${details.state}`,
-    `PIN code: ${details.pin}`,
+    ...getDeliveryLines(details),
   ].join('\n');
 }
+
+/** The message that goes before the photo of a prescription. `note` is what the shopper typed about the medicines. */
+export function getPrescriptionMessage({ note, details }) {
+  return [
+    'Hi Vedmeet, I want to order the medicines in my prescription. I am sending a photo of it in this chat.',
+    '',
+    `*Medicines:* ${note.trim() || 'all in the prescription'}`,
+    '',
+    ...getDeliveryLines(details),
+  ].join('\n');
+}
+
+const getDeliveryLines = (details) => [
+  '*Deliver to*',
+  `Name: ${details.name}`,
+  `Phone: ${details.phone}`,
+  `Address: ${details.address}`,
+  ...(details.landmark ? [`Landmark: ${details.landmark}`] : []),
+  `City: ${details.city}`,
+  `State: ${details.state}`,
+  `PIN code: ${details.pin}`,
+];
 
 function getItemLines({ product, size, quantity, price }, label) {
   const amount = quantity > 1 ? `${formatMoney(price)} × ${quantity} = ${formatMoney(price * quantity)}` : formatMoney(price);

@@ -4,7 +4,7 @@ import { countOf, formatMoney } from '@/lib/format';
 import { getOrderTotals } from '@/lib/shopOrder';
 
 /** What the order costs, and the button that sends it. `isOpened` is true once WhatsApp was opened with it. */
-export default function CartSummary({ items, isOpened, onSent }) {
+export default function CartSummary({ items, hasPrescription, isOpened, onSent }) {
   const totals = getOrderTotals(items);
   const count = items.reduce((sum, { quantity }) => sum + quantity, 0);
 
@@ -34,7 +34,10 @@ export default function CartSummary({ items, isOpened, onSent }) {
         {isOpened && (
           <div className="mt-4 rounded-xl bg-white p-4">
             <p className="text-base font-semibold text-sage-900">Now press send in WhatsApp</p>
-            <p className="mt-1 text-[15px] leading-relaxed text-stone-700">Your order reaches us only when you send the message.</p>
+            <p className="mt-1 text-[15px] leading-relaxed text-stone-700">
+              Your order reaches us only when you send the message.
+              {hasPrescription && ' Then tap the paper clip or the + button in the chat and add a photo of your prescription.'}
+            </p>
             <Button type="button" variant="outline" onClick={onSent} className="mt-3 w-full">I have sent it</Button>
           </div>
         )}

@@ -11,6 +11,7 @@ const ICON = 'mt-0.5 h-[18px] w-[18px] shrink-0 text-sage-400';
 
 const HELP_LINKS = [
   { label: 'Your cart', to: '/cart' },
+  { label: 'Send a prescription', to: '/prescription' },
   { label: 'About us', to: '/about' },
   { label: 'Contact', to: '/contact' },
   { label: 'My account', to: '/profile' },

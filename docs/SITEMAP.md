@@ -7,6 +7,7 @@ Routes are declared in [App.jsx](../src/app/App.jsx) and [AdminRoutes.jsx](../sr
 ├─ /shop                Catalogue (?category=, ?concern=, ?brand=, ?dosage=, ?search=, ?sort=)
 │  └─ /product/:id      Product
 ├─ /cart                Cart, delivery details and the order button (also /checkout)
+├─ /prescription        Order from a prescription (also /prescriptions)
 ├─ /about  /contact
 ├─ /login  /signup
 ├─ /profile             (also /complete-profile)
@@ -34,6 +35,7 @@ Routes are declared in [App.jsx](../src/app/App.jsx) and [AdminRoutes.jsx](../sr
 | `/shop` | Everyone | Search with typo tolerance, filters (category, concern, brand, dosage form), sorting | - |
 | `/product/:id` | Everyone | Photos, sizes, price, details, reviews, recommendations, cart and call buttons | The cart, in the browser |
 | `/cart` | Everyone | Products, quantities, totals, name and address, and a button that opens WhatsApp with the whole order | Cart and delivery details, in the browser only |
+| `/prescription` | Everyone | Name, address and a note, and a button that opens WhatsApp with them typed. The photo is added in the chat | Delivery details, in the browser only |
 | `/about` | Everyone | Fixed text | - |
 | `/contact` | Everyone | Company details from Settings and a form that opens WhatsApp with the message typed in | - |
 | `/login`, `/signup` | Everyone | Customer sign-in. Sign-up continues to `/complete-profile`, or asks to confirm the email | Supabase login |
@@ -41,7 +43,7 @@ Routes are declared in [App.jsx](../src/app/App.jsx) and [AdminRoutes.jsx](../sr
 | `/order/:orderId` | Whoever the database lets read it | Status timeline, items, address, invoice link | - |
 | `/invoice/:orderId` | Whoever the database lets read it | Printable invoice. With `?type=advance` the bill for an advance, with `?type=return&id=` a return invoice | `invoices`, the first time staff open the invoice |
 
-`/payment`, `/offers`, `/blog`, `/consultation`, `/consult`, `/book-appointment`, `/prescriptions` and
+`/payment`, `/offers`, `/blog`, `/consultation`, `/consult`, `/book-appointment` and
 `/legacy` redirect to `/`. While the website is paused, all public pages except `/order` and `/invoice` show the notice.
 On `localhost` the pause is ignored.
 

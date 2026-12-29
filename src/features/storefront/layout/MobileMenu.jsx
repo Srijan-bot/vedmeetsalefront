@@ -44,6 +44,7 @@ export default function MobileMenu({ categories, onClose }) {
         </nav>
 
         <nav aria-label="More" className="mt-8 border-t border-sage-200">
+          <Link to="/prescription" onClick={onClose} className={ROW}>Send a prescription</Link>
           <Link to="/cart" onClick={onClose} className={ROW}>Your cart</Link>
           <Link to="/about" onClick={onClose} className={ROW}>About us</Link>
           <Link to="/contact" onClick={onClose} className={ROW}>Contact</Link>

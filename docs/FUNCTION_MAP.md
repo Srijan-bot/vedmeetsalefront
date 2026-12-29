@@ -18,7 +18,7 @@ Every exported function, component and constant. "Used in" counts the files that
 
 | Name | File | Used in | Purpose |
 | --- | --- | --- | --- |
-| `Button({ variant, size, className, ...props })` | [Button.jsx](../src/components/Button.jsx) | 70 | variant: primary \| whatsapp \| secondary \| outline \| ghost \| link. |
+| `Button({ variant, size, className, ...props })` | [Button.jsx](../src/components/Button.jsx) | 71 | variant: primary \| whatsapp \| secondary \| outline \| ghost \| link. |
 | `LocationPicker({ onSelectAddress, onCancel })` | [LocationPicker.jsx](../src/components/LocationPicker.jsx) | 2 | Map with address search. |
 | `Modal({ title, onClose, className, children })` | [Modal.jsx](../src/components/Modal.jsx) | 8 | Dialog with a title bar: centred on wide screens, at the bottom of the screen on phones. |
 | `PageLoader({ text = 'Loading…' })` | [PageLoader.jsx](../src/components/PageLoader.jsx) | 2 | A whole screen that is still on its way. |
@@ -39,13 +39,14 @@ Every exported function, component and constant. "Used in" counts the files that
 | `getWhatsAppUrl(message)` | [contact.js](../src/config/contact.js) | 4 | wa.me link that opens a chat with this message already typed. |
 | `getCustomerChatUrl` | [contact.js](../src/config/contact.js) | 5 | The same for staff writing to a customer. |
 | `getShareUrl` | [contact.js](../src/config/contact.js) | 1 | Opens WhatsApp with this message typed, to choose there who gets it. |
-| `getOrderMessage(orderItems, details)` | [contact.js](../src/config/contact.js) | 2 | The message a shopper sends to order everything in their cart. |
+| `getOrderMessage(orderItems, details, { hasPrescription = false } = {})` | [contact.js](../src/config/contact.js) | 2 | The message a shopper sends to order everything in their cart. |
+| `getPrescriptionMessage({ note, details })` | [contact.js](../src/config/contact.js) | 1 | The message that goes before the photo of a prescription. |
 | `getCallOrderUrl()` | [contact.js](../src/config/contact.js) | 8 | tel: link for ordering by phone. |
 | `getPhoneLabel()` | [contact.js](../src/config/contact.js) | 8 | The phone number spaced for reading: +91 81150 87103 |
 | `getProductUrl(productId)` | [contact.js](../src/config/contact.js) | 0 | Absolute URL of a product page, used inside the WhatsApp message. |
 | `getBlankOrderUrl()` | [contact.js](../src/config/contact.js) | 1 | WhatsApp link with an empty order form, for when the shop and its cart are closed. |
 | `getAvailabilityUrl` | [contact.js](../src/config/contact.js) | 1 | WhatsApp link to ask about a product that is not on sale at the moment. |
-| `getQuestionUrl` | [contact.js](../src/config/contact.js) | 7 | WhatsApp link for a question. |
+| `getQuestionUrl` | [contact.js](../src/config/contact.js) | 6 | WhatsApp link for a question. |
 | `env` | [env.js](../src/config/env.js) | 6 | The only file that reads import.meta.env. |
 | `FEATURES_KEY` | [features.js](../src/config/features.js) | 1 | Admin screens the shop does not need day to day. |
 | `EXTRA_SCREENS` | [features.js](../src/config/features.js) | 1 | - |
@@ -526,8 +527,8 @@ Every exported function, component and constant. "Used in" counts the files that
 | `CartItems({ items })` | [CartItems.jsx](../src/features/storefront/cart/CartItems.jsx) | 1 | The products in the cart. |
 | `CartLink()` | [CartLink.jsx](../src/features/storefront/cart/CartLink.jsx) | 1 | The cart in the header, with how many items are in it: an icon on phones, a button on larger screens. |
 | `CartPage()` | [CartPage.jsx](../src/features/storefront/cart/CartPage.jsx) | 1 | Everything the shopper wants, their address, and the button that sends both on WhatsApp. |
-| `CartSummary({ items, isOpened, onSent })` | [CartSummary.jsx](../src/features/storefront/cart/CartSummary.jsx) | 1 | What the order costs, and the button that sends it. |
-| `DeliveryForm({ form: { values, change, field }, problems })` | [DeliveryForm.jsx](../src/features/storefront/cart/DeliveryForm.jsx) | 1 | Who receives the order and where. |
+| `CartSummary({ items, hasPrescription, isOpened, onSent })` | [CartSummary.jsx](../src/features/storefront/cart/CartSummary.jsx) | 1 | What the order costs, and the button that sends it. |
+| `DeliveryForm({ form: { values, change, field }, problems })` | [DeliveryForm.jsx](../src/features/storefront/cart/DeliveryForm.jsx) | 2 | Who receives the order and where. |
 | `QuantityPicker({ value, onChange, min = 1, label = 'Quantity', className })` | [QuantityPicker.jsx](../src/features/storefront/cart/QuantityPicker.jsx) | 3 | How many to order, between a minus and a plus button. |
 | `MAX_QUANTITY` | [cart.js](../src/features/storefront/cart/cart.js) | 1 | - |
 | `setCartQuantity(productId, variantId = null, quantity)` | [cart.js](../src/features/storefront/cart/cart.js) | 2 | Puts exactly this many in the cart. |
@@ -545,6 +546,7 @@ Every exported function, component and constant. "Used in" counts the files that
 | `tidyDetails({ name, phone, address, landmark, pin, city, state })` | [deliveryDetails.js](../src/features/storefront/cart/deliveryDetails.js) | 1 | The details as staff read them in the message. |
 | `fillFromAccount(details, profile, saved)` | [deliveryDetails.js](../src/features/storefront/cart/deliveryDetails.js) | 1 | Fills the blanks from a customer's profile and their first saved address. |
 | `useDeliveryDetails()` | [useDeliveryDetails.js](../src/features/storefront/cart/useDeliveryDetails.js) | 1 | The delivery form: starts with what this browser remembers, and what a signed-in customer saved. |
+| `useWhatsAppOrder(getMessage)` | [useWhatsAppOrder.js](../src/features/storefront/cart/useWhatsAppOrder.js) | 2 | The delivery form and the button that sends it. |
 
 ## features/storefront/home
 
@@ -585,6 +587,12 @@ Every exported function, component and constant. "Used in" counts the files that
 | `AboutPage()` | [AboutPage.jsx](../src/features/storefront/pages/AboutPage.jsx) | 1 | - |
 | `ContactPage()` | [ContactPage.jsx](../src/features/storefront/pages/ContactPage.jsx) | 1 | - |
 | `NotFoundPage()` | [NotFoundPage.jsx](../src/features/storefront/pages/NotFoundPage.jsx) | 1 | - |
+
+## features/storefront/prescription
+
+| Name | File | Used in | Purpose |
+| --- | --- | --- | --- |
+| `PrescriptionPage()` | [PrescriptionPage.jsx](../src/features/storefront/prescription/PrescriptionPage.jsx) | 1 | For shoppers who order from a doctor's prescription. |
 
 ## features/storefront/product
 

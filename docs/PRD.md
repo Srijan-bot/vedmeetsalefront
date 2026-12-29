@@ -21,7 +21,7 @@ what is in use, on the same database.
 
 ## Included
 
-**Storefront:** home page, shop with search, filters and sorting, product page, cart with delivery details, WhatsApp and call buttons, about, contact,
+**Storefront:** home page, shop with search, filters and sorting, product page, cart with delivery details, ordering from a prescription, WhatsApp and call buttons, about, contact,
 sign-up and sign-in, profile and addresses, order tracking, invoices, maintenance page.
 
 **Admin:** a home page with what needs doing, orders and new sales, stock (arrivals, counts, history), products with AI drafting,
@@ -37,7 +37,7 @@ These are switched off on the original site and are not in this project. Their o
 - Online payment, and orders that reach the admin by themselves
 - Public offers page
 - Public blog (the admin can still write articles; the original site shows none of them either)
-- Doctor consultation booking and prescription upload by customers
+- Doctor consultation booking, and uploading a prescription to the website. Customers send the photo in the WhatsApp chat
 - Social media links
 
 Admin screens for blogs, doctors, appointments and prescriptions are kept as extra screens, because no customer can reach them now.

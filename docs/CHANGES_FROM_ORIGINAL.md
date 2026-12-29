@@ -21,6 +21,8 @@ The colours are the same sage green, saffron and cream. The comparison table fur
 
 - Shoppers put several products in a cart, give their name, phone number and address on the website, and send everything as one WhatsApp message.
   Before, each button ordered one product and the shopper had to type the address in the chat.
+- **Send a prescription:** a page that opens WhatsApp with the name and address typed; the shopper adds the photo in the chat. It replaces the
+  upload that was switched off.
 - The cart and the delivery details stay in the shopper's browser. Nothing is saved in the database, and there is still no online payment.
 
 ## Redesign of the admin (28 December 2026)

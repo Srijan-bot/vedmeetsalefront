@@ -20,7 +20,10 @@ flowchart LR
    every product with its quantity, price and link, then the amounts, then the delivery details. GST is shown as part of the price, not added to it.
 4. The order reaches the shop only when the shopper presses send in WhatsApp. The website cannot see that, so the cart stays until they press
    **I have sent it**.
-5. The website saves nothing in the database. Once the sale is agreed, staff record it under **New sale** (section 6).
+5. **With a prescription:** the page `/prescription` asks for the same details and an optional note, and opens the chat with `getPrescriptionMessage`.
+   A website cannot attach a file to a WhatsApp chat, so the page tells the shopper to add the photo there. In the cart, a tick adds the same line to
+   an order. The photo and the note are never stored by the website. These prescriptions do not appear under **Prescriptions** in the admin.
+6. The website saves nothing in the database. Once the sale is agreed, staff record it under **New sale** (section 6).
 
 ## 2. Sign-in and roles
 

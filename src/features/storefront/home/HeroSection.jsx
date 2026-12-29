@@ -1,9 +1,8 @@
+import { FileText } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import herbsImage from '@/assets/herbs.jpg';
 import { buttonClass } from '@/components/buttonStyles';
-import { getQuestionUrl } from '@/config/contact';
 import { useStore } from '@/features/storefront/catalog';
-import WhatsAppIcon from '@/features/storefront/WhatsAppIcon';
 import { cn } from '@/lib/cn';
 import { formatPrice } from '@/lib/format';
 import { getPhotos, getPricing } from '@/lib/products';
@@ -25,15 +24,10 @@ export default function HeroSection({ products, loading }) {
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
             <Link to="/shop" className={buttonClass({ size: 'lg' })}>Shop medicines</Link>
-            <a
-              href={getQuestionUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClass({ variant: 'outline', size: 'lg' })}
-            >
-              <WhatsAppIcon className="h-5 w-5 text-green-700" />
-              Ask on WhatsApp
-            </a>
+            <Link to="/prescription" className={buttonClass({ variant: 'outline', size: 'lg' })}>
+              <FileText className="h-5 w-5 text-sage-600" aria-hidden="true" />
+              Send a prescription
+            </Link>
           </div>
         </div>
 

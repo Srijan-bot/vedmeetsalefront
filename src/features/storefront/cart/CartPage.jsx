@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import Button from '@/components/Button';
 import { buttonClass } from '@/components/buttonStyles';
 import { PageSkeleton } from '@/components/Skeleton';
-import { getOrderMessage, getQuestionUrl, getWhatsAppUrl } from '@/config/contact';
+import { getOrderMessage, getQuestionUrl } from '@/config/contact';
 import { useCatalog } from '@/features/storefront/catalog';
 import Notice from '@/features/storefront/Notice';
 import { countOf } from '@/lib/format';
@@ -11,9 +11,8 @@ import { getCartItems } from '@/lib/shopOrder';
 import { emptyCart, removeFromCart, useCart } from './cart';
 import CartItems from './CartItems';
 import CartSummary from './CartSummary';
-import { getProblems, rememberDetails, tidyDetails } from './deliveryDetails';
 import DeliveryForm from './DeliveryForm';
-import { useDeliveryDetails } from './useDeliveryDetails';
+import { useWhatsAppOrder } from './useWhatsAppOrder';
 
 /** Everything the shopper wants, their address, and the button that sends both on WhatsApp. */
 export default function CartPage() {
@@ -50,24 +49,8 @@ export default function CartPage() {
 }
 
 function OrderForm({ items, onSent }) {
-  const form = useDeliveryDetails();
-  const [wasTried, setWasTried] = useState(false);
-  const [isOpened, setIsOpened] = useState(false);
-  const problems = getProblems(form.values);
-
-  /** Opens WhatsApp with the whole order typed. The website itself stores and sends nothing. */
-  function handleSubmit(event) {
-    event.preventDefault();
-    const [firstProblem] = Object.keys(problems);
-    if (firstProblem) {
-      setWasTried(true);
-      document.getElementById(form.field(firstProblem).id).focus();
-      return;
-    }
-    rememberDetails(form.values);
-    window.open(getWhatsAppUrl(getOrderMessage(items, tidyDetails(form.values))), '_blank', 'noopener');
-    setIsOpened(true);
-  }
+  const [hasPrescription, setHasPrescription] = useState(false);
+  const { form, problems, isOpened, handleSubmit } = useWhatsAppOrder((details) => getOrderMessage(items, details, { hasPrescription }));
 
   return (
     <form onSubmit={handleSubmit} noValidate className="mt-7 grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -75,11 +58,20 @@ function OrderForm({ items, onSent }) {
         <div>
           <CartItems items={items} />
           <Link to="/shop" className={buttonClass({ variant: 'outline', className: 'mt-5' })}>Add more medicines</Link>
+          <label className="mt-5 flex min-h-[44px] cursor-pointer items-center gap-3 text-base text-stone-700">
+            <input
+              type="checkbox"
+              checked={hasPrescription}
+              onChange={(event) => setHasPrescription(event.target.checked)}
+              className="focus-ring h-5 w-5 shrink-0 accent-sage-800"
+            />
+            I also have a doctor&apos;s prescription to send
+          </label>
         </div>
-        <DeliveryForm form={form} problems={wasTried ? problems : {}} />
+        <DeliveryForm form={form} problems={problems} />
       </div>
       <div className="lg:col-span-5">
-        <CartSummary items={items} isOpened={isOpened} onSent={onSent} />
+        <CartSummary items={items} hasPrescription={hasPrescription} isOpened={isOpened} onSent={onSent} />
       </div>
     </form>
   );

@@ -26,18 +26,22 @@ export default function CategoryNav({ categories }) {
       active: inShop && categoryId === String(id),
     })),
   ];
+  // These stay in view when the categories need more room than there is. About is also in the footer.
   const pages = [
-    { label: 'About', to: '/about', active: pathname === '/about' },
+    { label: 'Send a prescription', to: '/prescription', active: pathname === '/prescription' },
+    { label: 'About', to: '/about', active: pathname === '/about', className: 'hidden xl:flex' },
     { label: 'Contact', to: '/contact', active: pathname === '/contact' },
   ];
 
   return (
     <nav aria-label="Shop" className="hidden border-b border-sage-200 bg-cream md:block">
-      <div className="page-width no-scrollbar flex gap-6 overflow-x-auto whitespace-nowrap lg:gap-8">
-        {links.map((link) => (
-          <NavLink key={link.to} {...link} />
-        ))}
-        <div className="ml-auto flex gap-6 lg:gap-8">
+      <div className="page-width flex gap-5 whitespace-nowrap xl:gap-8">
+        <div className="no-scrollbar flex min-w-0 flex-1 gap-5 overflow-x-auto xl:gap-8">
+          {links.map((link) => (
+            <NavLink key={link.to} {...link} />
+          ))}
+        </div>
+        <div className="flex shrink-0 gap-5 xl:gap-8">
           {pages.map((link) => (
             <NavLink key={link.to} {...link} />
           ))}
@@ -47,12 +51,16 @@ export default function CategoryNav({ categories }) {
   );
 }
 
-function NavLink({ label, to, active }) {
+function NavLink({ label, to, active, className }) {
   return (
     <Link
       to={to}
       aria-current={active ? 'page' : undefined}
-      className={cn(LINK, active ? 'text-sage-900 after:bg-saffron-500' : 'text-stone-700 after:bg-transparent hover:text-sage-900 hover:after:bg-sage-300')}
+      className={cn(
+        LINK,
+        active ? 'text-sage-900 after:bg-saffron-500' : 'text-stone-700 after:bg-transparent hover:text-sage-900 hover:after:bg-sage-300',
+        className,
+      )}
     >
       {label}
     </Link>
