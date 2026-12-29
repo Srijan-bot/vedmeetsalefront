@@ -109,7 +109,7 @@ function ProductView({ product, categories, variants, reviews, brand, isComplete
       </div>
 
       {isComplete && <ProductRecommendations product={product} />}
-      <StickyOrderBar product={product} variant={variant} variantName={variantName} quantity={quantity} />
+      <StickyOrderBar product={product} variant={variant} quantity={quantity} />
     </div>
   );
 }

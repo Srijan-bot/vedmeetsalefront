@@ -1,14 +1,16 @@
-import { FlaskConical, Phone, ShieldCheck, Truck } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { FlaskConical, Phone, ShieldCheck, ShoppingBag, Truck } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import Button from '@/components/Button';
 import { buttonClass } from '@/components/buttonStyles';
 import { getCallOrderUrl, getPhoneLabel } from '@/config/contact';
+import { addToCart, ensureInCart, useCartQuantity } from '@/features/storefront/cart/cart';
+import QuantityPicker from '@/features/storefront/cart/QuantityPicker';
 import Price from '@/features/storefront/Price';
-import WhatsAppButton from '@/features/storefront/WhatsAppButton';
 import { cn } from '@/lib/cn';
 import { formatMoney } from '@/lib/format';
-import { DELIVERY_CHARGE, getSaleTotals } from '@/lib/orders';
+import { DELIVERY_CHARGE } from '@/lib/orders';
 import { getPackSize, getPricing } from '@/lib/products';
-import QuantityPicker from './QuantityPicker';
+import AskAvailability from './AskAvailability';
 import Stars from './Stars';
 
 const PROMISES = [
@@ -21,7 +23,6 @@ const PROMISES = [
 export default function ProductSummary({ product, categories, variants, variant, variantName, onSelectVariant, quantity, onChangeQuantity }) {
   const intro = product.meta_description || product.short_description;
   const pricing = getPricing(product, variant);
-  const { total } = getSaleTotals({ lines: [{ price: pricing.price, quantity }], delivery: DELIVERY_CHARGE });
   const packSize = variantName ?? getPackSize(product);
   const stock = (variant ?? product).stock_quantity;
   const isOutOfStock = typeof stock === 'number' && stock <= 0;
@@ -89,22 +90,25 @@ export default function ProductSummary({ product, categories, variants, variant,
           </span>
         </p>
 
-        <div className="mt-5 flex items-center justify-between gap-4">
-          <QuantityPicker value={quantity} onChange={onChangeQuantity} />
-          {pricing.price > 0 && (
-            <p className="text-right text-[15px] leading-snug text-stone-600">
-              <span className="block text-lg font-semibold text-sage-900">Total {formatMoney(total)}</span>
-              with {formatMoney(DELIVERY_CHARGE)} delivery
-            </p>
-          )}
-        </div>
-
-        <div className="mt-5 grid gap-3">
-          <WhatsAppButton product={product} variant={variant} variantName={variantName} quantity={quantity} size="lg" />
-          <a href={getCallOrderUrl()} className={buttonClass({ variant: 'outline', size: 'lg' })}>
-            <Phone className="h-5 w-5" aria-hidden="true" /> Call {getPhoneLabel()}
-          </a>
-        </div>
+        {product.is_archived ? (
+          <div className="mt-5"><AskAvailability product={product} /></div>
+        ) : (
+          <>
+            <div className="mt-5 flex items-center justify-between gap-4">
+              <QuantityPicker value={quantity} onChange={onChangeQuantity} />
+              {pricing.price > 0 && (
+                <p className="text-right text-[15px] leading-snug text-stone-600">
+                  <span className="block text-lg font-semibold text-sage-900">{formatMoney(pricing.price * quantity)}</span>
+                  plus {formatMoney(DELIVERY_CHARGE)} delivery per order
+                </p>
+              )}
+            </div>
+            <CartButtons product={product} variant={variant} quantity={quantity} />
+          </>
+        )}
+        <a href={getCallOrderUrl()} className={buttonClass({ variant: 'ghost', className: 'mt-2 w-full' })}>
+          <Phone className="h-[18px] w-[18px]" aria-hidden="true" /> Or call {getPhoneLabel()}
+        </a>
       </div>
 
       <ul className="mt-6 space-y-2.5">
@@ -116,6 +120,37 @@ export default function ProductSummary({ product, categories, variants, variant,
         ))}
       </ul>
     </div>
+  );
+}
+
+function CartButtons({ product, variant, quantity }) {
+  const navigate = useNavigate();
+  const inCart = useCartQuantity(product.id, variant?.id);
+
+  function orderNow() {
+    ensureInCart(product.id, variant?.id, quantity);
+    navigate('/cart');
+  }
+
+  return (
+    <>
+      <div className="mt-5 grid grid-cols-2 gap-3">
+        <Button type="button" size="lg" onClick={() => addToCart(product.id, variant?.id, quantity)}>
+          <ShoppingBag className="h-5 w-5 shrink-0" aria-hidden="true" /> Add to cart
+        </Button>
+        <Button type="button" variant="outline" size="lg" onClick={orderNow}>Order now</Button>
+      </div>
+      <p role="status" className="mt-3 text-center text-base text-sage-900 empty:hidden">
+        {inCart > 0 && (
+          <>
+            {inCart} in your cart.{' '}
+            <Link to="/cart" className="focus-ring rounded font-semibold underline decoration-sage-400 underline-offset-4 hover:decoration-sage-900">
+              Open cart
+            </Link>
+          </>
+        )}
+      </p>
+    </>
   );
 }
 

@@ -2,10 +2,9 @@ import { Menu, Phone, Search } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import logo from '@/assets/logo-full.svg';
-import { buttonClass } from '@/components/buttonStyles';
-import { getCallOrderUrl, getGeneralOrderUrl, getPhoneLabel } from '@/config/contact';
+import { getCallOrderUrl, getPhoneLabel } from '@/config/contact';
+import CartLink from '@/features/storefront/cart/CartLink';
 import { useCatalog } from '@/features/storefront/catalog';
-import WhatsAppIcon from '@/features/storefront/WhatsAppIcon';
 import AccountMenu from './AccountMenu';
 import CategoryNav from './CategoryNav';
 import DesktopSearch from './DesktopSearch';
@@ -60,16 +59,7 @@ export default function Navbar() {
               <span className="hidden lg:inline">{getPhoneLabel()}</span>
             </a>
             <AccountMenu />
-            <a
-              href={getGeneralOrderUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClass({ variant: 'whatsapp', className: 'hidden md:inline-flex' })}
-            >
-              <WhatsAppIcon className="h-[18px] w-[18px]" />
-              <span className="lg:hidden">Order</span>
-              <span className="hidden lg:inline">Order on WhatsApp</span>
-            </a>
+            <CartLink />
           </div>
         </div>
 

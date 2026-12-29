@@ -1,11 +1,17 @@
-import { useId, useState } from 'react';
+import { useCallback, useId, useState } from 'react';
 
-/** State of a form. Spread field('name') on an input, or call change({ name: value }). */
+/**
+ * State of a form. Spread field('name') on an input, or call change({ name: value }).
+ * change also takes a function, which gets the current values and returns the changes.
+ */
 export function useForm(initialValues) {
   const formId = useId();
   const [values, setValues] = useState(initialValues);
 
-  const change = (changes) => setValues((current) => ({ ...current, ...changes }));
+  const change = useCallback(
+    (changes) => setValues((current) => ({ ...current, ...(typeof changes === 'function' ? changes(current) : changes) })),
+    [],
+  );
 
   const field = (name) => ({
     id: `${formId}-${name}`,

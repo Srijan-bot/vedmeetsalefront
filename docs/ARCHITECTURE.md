@@ -22,7 +22,7 @@ flowchart LR
 | `src/lib` | Plain functions: prices, stock rules, shipping, CSV, dates | No database calls (except creating the client) |
 | `src/hooks` | Loading data, form state, paging | |
 | `src/components` | Building blocks used by more than one area | |
-| `src/features/storefront` | Home, shop, product, about, contact, header and footer | |
+| `src/features/storefront` | Home, shop, product, cart, about, contact, header and footer | |
 | `src/features/auth`, `account`, `orders` | Sign-in, profile, customer order and invoice | |
 | `src/features/admin` | One folder per admin screen | Loaded only when `/admin` is opened |
 | `src/features/inventory` | The stock screens of the admin | Loaded with the admin |
@@ -53,6 +53,7 @@ flowchart LR
 | --- | --- |
 | WhatsApp or phone number | `VITE_WHATSAPP_NUMBER`, `VITE_PHONE_NUMBER` |
 | WhatsApp message text | `src/config/contact.js` |
+| What the cart asks for before an order | `src/features/storefront/cart/deliveryDetails.js` and `DeliveryForm.jsx` |
 | Delivery charge | `DELIVERY_CHARGE` in `src/lib/orders.js` |
 | Header and footer links | `storefront/layout/CategoryNav.jsx`, `MobileMenu.jsx`, `Footer.jsx` |
 | Colours and fonts | `tailwind.config.js`; the font files are linked in `index.html` |

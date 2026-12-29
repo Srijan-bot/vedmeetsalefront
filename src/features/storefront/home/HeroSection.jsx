@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import herbsImage from '@/assets/herbs.jpg';
 import { buttonClass } from '@/components/buttonStyles';
-import { getGeneralOrderUrl } from '@/config/contact';
+import { getQuestionUrl } from '@/config/contact';
 import { useStore } from '@/features/storefront/catalog';
 import WhatsAppIcon from '@/features/storefront/WhatsAppIcon';
 import { cn } from '@/lib/cn';
@@ -26,13 +26,13 @@ export default function HeroSection({ products, loading }) {
           <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
             <Link to="/shop" className={buttonClass({ size: 'lg' })}>Shop medicines</Link>
             <a
-              href={getGeneralOrderUrl()}
+              href={getQuestionUrl()}
               target="_blank"
               rel="noopener noreferrer"
               className={buttonClass({ variant: 'outline', size: 'lg' })}
             >
               <WhatsAppIcon className="h-5 w-5 text-green-700" />
-              Order on WhatsApp
+              Ask on WhatsApp
             </a>
           </div>
         </div>

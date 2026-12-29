@@ -1,10 +1,8 @@
 import { formatMoney } from '@/lib/format';
-import { DELIVERY_CHARGE, getSaleTotals } from '@/lib/orders';
-import { getGstRate, getPackSize, getPricing } from '@/lib/products';
+import { getOrderTotals } from '@/lib/shopOrder';
 import { env } from './env';
 
-/** The blanks a shopper fills in before pressing send. Last in the message, where the cursor is. */
-const DELIVER_TO = ['*Deliver to*', 'Name: ', 'Phone: ', 'Address: ', 'PIN code: '];
+const ORDER_GREETING = 'Hi Vedmeet, here are my order details:';
 
 /** wa.me link that opens a chat with this message already typed. */
 export function getWhatsAppUrl(message) {
@@ -19,41 +17,49 @@ export const getCustomerChatUrl = (number, message) => `https://wa.me/${number}?
 export const getShareUrl = (message) => `https://wa.me/?text=${encodeURIComponent(message)}`;
 
 /**
- * The message a shopper sends to order a product. WhatsApp shows text between *stars* in bold.
- * `variantName` is only given when the product has sizes to choose from.
+ * The message a shopper sends to order everything in their cart. WhatsApp shows text between *stars* in bold.
+ * `orderItems` come from lib/shopOrder.js and `details` from tidyDetails in the cart's deliveryDetails.js.
  */
-export function getOrderMessage({ product, variant, variantName, quantity = 1 }) {
-  const size = variantName ?? getPackSize(product);
+export function getOrderMessage(orderItems, details) {
+  const isSeveral = orderItems.length > 1;
   return [
-    'Hi Vedmeet, here are my order details:',
+    ORDER_GREETING,
+    ...orderItems.flatMap((item, index) => ['', ...getItemLines(item, isSeveral ? `Product ${index + 1}` : 'Product')]),
     '',
-    '*My order*',
-    `Product: ${product.name}${size ? ` (${size})` : ''}`,
-    `Link: ${getProductUrl(product.id)}`,
-    `Quantity: ${quantity}`,
-    ...getAmountLines({ product, variant, quantity }),
+    '*Amount*',
+    ...getAmountLines(getOrderTotals(orderItems)),
     '',
-    ...DELIVER_TO,
+    '*Deliver to*',
+    `Name: ${details.name}`,
+    `Phone: ${details.phone}`,
+    `Address: ${details.address}`,
+    ...(details.landmark ? [`Landmark: ${details.landmark}`] : []),
+    `City: ${details.city}`,
+    `State: ${details.state}`,
+    `PIN code: ${details.pin}`,
   ].join('\n');
 }
 
-function getAmountLines({ product, variant, quantity }) {
-  const { price } = getPricing(product, variant);
-  if (price <= 0) return ['Price: please tell me', `Delivery charge: ${formatMoney(DELIVERY_CHARGE)}`];
-
-  const gstRate = getGstRate(product, variant ?? product.product_variants?.[0]);
-  const totals = getSaleTotals({ lines: [{ price, quantity, gstRate }], delivery: DELIVERY_CHARGE });
+function getItemLines({ product, size, quantity, price }, label) {
+  const amount = quantity > 1 ? `${formatMoney(price)} × ${quantity} = ${formatMoney(price * quantity)}` : formatMoney(price);
   return [
-    `Price: ${formatMoney(price)}${quantity > 1 ? ' each' : ''}`,
-    `Total price: ${formatMoney(totals.items)}`,
-    // Shop prices already contain GST, so it is shown but not added again.
-    gstRate > 0 ? `GST ${gstRate}% (included): ${formatMoney(totals.gst)}` : 'GST: included',
-    `Delivery charge: ${formatMoney(totals.delivery)}`,
-    `*Total amount: ${formatMoney(totals.total)}*`,
+    `*${label}: ${product.name}${size ? ` (${size})` : ''}*`,
+    `Quantity: ${quantity}`,
+    `Price: ${price > 0 ? amount : 'please tell me'}`,
+    `Link: ${getProductUrl(product.id)}`,
   ];
 }
 
-export const getWhatsAppOrderUrl = (order) => getWhatsAppUrl(getOrderMessage(order));
+function getAmountLines({ items, gstByRate, delivery, total, hasUnpriced }) {
+  if (items <= 0) return [`Delivery charge: ${formatMoney(delivery)}`, 'Total amount: please tell me'];
+  return [
+    `Total price: ${formatMoney(items)}`,
+    // Shop prices already contain GST, so it is shown but not added again.
+    ...(gstByRate.length > 0 ? gstByRate.map(({ rate, amount }) => `GST ${rate}% (included): ${formatMoney(amount)}`) : ['GST: included']),
+    `Delivery charge: ${formatMoney(delivery)}`,
+    `*Total amount: ${formatMoney(total)}*${hasUnpriced ? ' plus the products without a price' : ''}`,
+  ];
+}
 
 /** tel: link for ordering by phone. */
 export function getCallOrderUrl() {
@@ -70,10 +76,14 @@ export function getProductUrl(productId) {
   return `${window.location.origin}/product/${productId}`;
 }
 
-/** WhatsApp link for an order that is not about one product: the same message with the product left blank. */
-export function getGeneralOrderUrl() {
-  return getWhatsAppUrl(['Hi Vedmeet, here are my order details:', '', '*My order*', 'Product: ', 'Quantity: ', '', ...DELIVER_TO].join('\n'));
+/** WhatsApp link with an empty order form, for when the shop and its cart are closed. */
+export function getBlankOrderUrl() {
+  const blanks = ['Product: ', 'Quantity: ', '', '*Deliver to*', 'Name: ', 'Phone: ', 'Address: ', 'PIN code: '];
+  return getWhatsAppUrl([ORDER_GREETING, '', ...blanks].join('\n'));
 }
+
+/** WhatsApp link to ask about a product that is not on sale at the moment. */
+export const getAvailabilityUrl = ({ id, name }) => getWhatsAppUrl(`Hi Vedmeet, is ${name} available?\n${getProductUrl(id)}`);
 
 /** WhatsApp link for a question. */
 export const getQuestionUrl = () => getWhatsAppUrl('Hi Vedmeet, I have a question: ');

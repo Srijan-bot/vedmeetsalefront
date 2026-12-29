@@ -7,7 +7,7 @@ Every screen was rewritten. Text and saved data were kept, except for the points
 The colours are the same sage green, saffron and cream. The comparison table further down was made before the redesign.
 
 - **Look:** new fonts (Yrsa for headings, Hind for text), larger text and buttons, one page width, one style of card and form.
-- **Header and footer:** search, phone number and WhatsApp are always in view. Links for each health need come from the categories.
+- **Header and footer:** search, phone number and the cart are always in view. Links for each health need come from the categories.
 - **Home:** real products in the hero, shop by health need, all medicines, three steps to order, brands. The hero title and subtitle now come
   from Admin → Settings. The hero picture there is not used: the saved one is only 362 × 139 pixels.
 - **Shop:** filters are part of the page address, show how many products match, and can be shared or undone with the back button.
@@ -16,6 +16,12 @@ The colours are the same sage green, saffron and cream. The comparison table fur
 - **Contact:** shows the company details from Settings. The form opens WhatsApp with the message typed in. It used to send nothing.
 - **About:** the stock photo of a stranger shown as the founder is removed. The text is unchanged.
 - **Page not found**, the pause notice, login, account and order tracking follow the same style. What they save is unchanged.
+
+## Cart (29 December 2026)
+
+- Shoppers put several products in a cart, give their name, phone number and address on the website, and send everything as one WhatsApp message.
+  Before, each button ordered one product and the shopper had to type the address in the chat.
+- The cart and the delivery details stay in the shopper's browser. Nothing is saved in the database, and there is still no online payment.
 
 ## Redesign of the admin (28 December 2026)
 
@@ -105,5 +111,5 @@ Three product saves store a weight as "26 g" instead of "26  g" (one space inste
 
 ## Left out of the code
 
-Cart, checkout, payment, public offers, public blog, consultation booking, customer prescription upload, social links, the old
+Online payment, public offers, public blog, consultation booking, customer prescription upload, social links, the old
 `/legacy` pages, and database functions no screen used.

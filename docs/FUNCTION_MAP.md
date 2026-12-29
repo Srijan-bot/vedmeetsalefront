@@ -18,34 +18,34 @@ Every exported function, component and constant. "Used in" counts the files that
 
 | Name | File | Used in | Purpose |
 | --- | --- | --- | --- |
-| `Button({ variant, size, className, ...props })` | [Button.jsx](../src/components/Button.jsx) | 65 | variant: primary \| whatsapp \| secondary \| outline \| ghost \| link. |
+| `Button({ variant, size, className, ...props })` | [Button.jsx](../src/components/Button.jsx) | 70 | variant: primary \| whatsapp \| secondary \| outline \| ghost \| link. |
 | `LocationPicker({ onSelectAddress, onCancel })` | [LocationPicker.jsx](../src/components/LocationPicker.jsx) | 2 | Map with address search. |
 | `Modal({ title, onClose, className, children })` | [Modal.jsx](../src/components/Modal.jsx) | 8 | Dialog with a title bar: centred on wide screens, at the bottom of the screen on phones. |
 | `PageLoader({ text = 'Loading…' })` | [PageLoader.jsx](../src/components/PageLoader.jsx) | 2 | A whole screen that is still on its way. |
 | `Pagination({ pages, noun })` | [Pagination.jsx](../src/components/Pagination.jsx) | 4 | Footer of a long list; nothing when it fits on one page. |
 | `Photo({ isMain = false, className = '', alt = '', ...props })` | [Photo.jsx](../src/components/Photo.jsx) | 6 | A photo that is downloaded when it comes near the screen, and fades in over its tile. |
 | `SearchBox({ value, onChange, placeholder, label = 'Search', className })` | [SearchBox.jsx](../src/components/SearchBox.jsx) | 11 | Search field with a button that clears it. |
-| `Skeleton({ label = 'Loading…', className, children })` | [Skeleton.jsx](../src/components/Skeleton.jsx) | 8 | Grey shapes in the place of content that is on its way. |
+| `Skeleton({ label = 'Loading…', className, children })` | [Skeleton.jsx](../src/components/Skeleton.jsx) | 9 | Grey shapes in the place of content that is on its way. |
 | `Bone({ className })` | [Skeleton.jsx](../src/components/Skeleton.jsx) | 4 | One shape. |
 | `RowBones({ count = 6, hasPhoto = false })` | [Skeleton.jsx](../src/components/Skeleton.jsx) | 3 | Rows with a photo, two lines of text and a figure at the end. |
-| `PageSkeleton({ label })` | [Skeleton.jsx](../src/components/Skeleton.jsx) | 3 | A public page that is still being downloaded. |
-| `Thumbnail({ src, className })` | [Thumbnail.jsx](../src/components/Thumbnail.jsx) | 13 | Small product photo, or a leaf when the product has none. |
-| `buttonClass({ variant = 'primary', size = 'default', className } = {})` | [buttonStyles.js](../src/components/buttonStyles.js) | 40 | Button styling for anything that is not a <button>, such as a Link. |
+| `PageSkeleton({ label })` | [Skeleton.jsx](../src/components/Skeleton.jsx) | 4 | A public page that is still being downloaded. |
+| `Thumbnail({ src, className })` | [Thumbnail.jsx](../src/components/Thumbnail.jsx) | 14 | Small product photo, or a leaf when the product has none. |
+| `buttonClass({ variant = 'primary', size = 'default', className } = {})` | [buttonStyles.js](../src/components/buttonStyles.js) | 42 | Button styling for anything that is not a <button>, such as a Link. |
 
 ## config
 
 | Name | File | Used in | Purpose |
 | --- | --- | --- | --- |
-| `getWhatsAppUrl(message)` | [contact.js](../src/config/contact.js) | 3 | wa.me link that opens a chat with this message already typed. |
+| `getWhatsAppUrl(message)` | [contact.js](../src/config/contact.js) | 4 | wa.me link that opens a chat with this message already typed. |
 | `getCustomerChatUrl` | [contact.js](../src/config/contact.js) | 5 | The same for staff writing to a customer. |
 | `getShareUrl` | [contact.js](../src/config/contact.js) | 1 | Opens WhatsApp with this message typed, to choose there who gets it. |
-| `getOrderMessage({ product, variant, variantName, quantity = 1 })` | [contact.js](../src/config/contact.js) | 1 | The message a shopper sends to order a product. |
-| `getWhatsAppOrderUrl` | [contact.js](../src/config/contact.js) | 1 | - |
+| `getOrderMessage(orderItems, details)` | [contact.js](../src/config/contact.js) | 2 | The message a shopper sends to order everything in their cart. |
 | `getCallOrderUrl()` | [contact.js](../src/config/contact.js) | 8 | tel: link for ordering by phone. |
 | `getPhoneLabel()` | [contact.js](../src/config/contact.js) | 8 | The phone number spaced for reading: +91 81150 87103 |
 | `getProductUrl(productId)` | [contact.js](../src/config/contact.js) | 0 | Absolute URL of a product page, used inside the WhatsApp message. |
-| `getGeneralOrderUrl()` | [contact.js](../src/config/contact.js) | 5 | WhatsApp link for an order that is not about one product: the same message with the product left blank. |
-| `getQuestionUrl` | [contact.js](../src/config/contact.js) | 3 | WhatsApp link for a question. |
+| `getBlankOrderUrl()` | [contact.js](../src/config/contact.js) | 1 | WhatsApp link with an empty order form, for when the shop and its cart are closed. |
+| `getAvailabilityUrl` | [contact.js](../src/config/contact.js) | 1 | WhatsApp link to ask about a product that is not on sale at the moment. |
+| `getQuestionUrl` | [contact.js](../src/config/contact.js) | 7 | WhatsApp link for a question. |
 | `env` | [env.js](../src/config/env.js) | 6 | The only file that reads import.meta.env. |
 | `FEATURES_KEY` | [features.js](../src/config/features.js) | 1 | Admin screens the shop does not need day to day. |
 | `EXTRA_SCREENS` | [features.js](../src/config/features.js) | 1 | - |
@@ -405,7 +405,7 @@ Every exported function, component and constant. "Used in" counts the files that
 | `LoginPage()` | [LoginPage.jsx](../src/features/auth/LoginPage.jsx) | 1 | - |
 | `SignupPage()` | [SignupPage.jsx](../src/features/auth/SignupPage.jsx) | 1 | - |
 | `AuthContext` | [authContext.js](../src/features/auth/authContext.js) | 1 | - |
-| `useAuth` | [authContext.js](../src/features/auth/authContext.js) | 16 | { user, profile, loading, signIn, signUp, signOut, saveProfile, refreshProfile } `loading` is true until we know whether somebody is signed in. |
+| `useAuth` | [authContext.js](../src/features/auth/authContext.js) | 17 | { user, profile, loading, signIn, signUp, signOut, saveProfile, refreshProfile } `loading` is true until we know whether somebody is signed in. |
 
 ## features/inventory/components
 
@@ -507,17 +507,44 @@ Every exported function, component and constant. "Used in" counts the files that
 | --- | --- | --- | --- |
 | `BrandLogo({ logo, className, fallback = null })` | [BrandLogo.jsx](../src/features/storefront/BrandLogo.jsx) | 3 | A brand's logo. |
 | `Breadcrumb({ items })` | [Breadcrumb.jsx](../src/features/storefront/Breadcrumb.jsx) | 3 | items: [{ label, to }]. |
-| `Notice({ title, text, as: Heading = 'h2', children })` | [Notice.jsx](../src/features/storefront/Notice.jsx) | 10 | Message in place of content: nothing found, could not load, page missing. |
+| `Notice({ title, text, as: Heading = 'h2', children })` | [Notice.jsx](../src/features/storefront/Notice.jsx) | 11 | Message in place of content: nothing found, could not load, page missing. |
 | `Price({ price, original, size = 'md' })` | [Price.jsx](../src/features/storefront/Price.jsx) | 4 | Takes the result of getPricing. |
 | `ProductCard({ product })` | [ProductCard.jsx](../src/features/storefront/ProductCard.jsx) | 3 | One product in any grid or slider of the shop. |
 | `ProductGrid({ products, columns = 'md:grid-cols-3 lg:grid-cols-4' })` | [ProductGrid.jsx](../src/features/storefront/ProductGrid.jsx) | 2 | Products, then a tile for people who did not find theirs. |
 | `ProductGridSkeleton({ count = 8, columns = 'md:grid-cols-3 lg:grid-cols-4' })` | [ProductGrid.jsx](../src/features/storefront/ProductGrid.jsx) | 2 | - |
 | `SectionHeader({ id, title, text, linkTo, linkLabel, children })` | [SectionHeader.jsx](../src/features/storefront/SectionHeader.jsx) | 5 | Heading of a page section with an optional link on the right. |
-| `WhatsAppButton({ product, variant, variantName, quantity = 1, size = 'sm' })` | [WhatsAppButton.jsx](../src/features/storefront/WhatsAppButton.jsx) | 3 | "Order on WhatsApp" for one product. |
 | `WhatsAppIcon({ className })` | [WhatsAppIcon.jsx](../src/features/storefront/WhatsAppIcon.jsx) | 14 | The WhatsApp logo, in the colour of the text around it. |
 | `loadCatalog` | [catalog.js](../src/features/storefront/catalog.js) | 1 | The catalogue straight from the database, or from less than a minute ago. |
-| `useCatalog` | [catalog.js](../src/features/storefront/catalog.js) | 5 | - |
+| `useCatalog` | [catalog.js](../src/features/storefront/catalog.js) | 6 | - |
 | `useStore` | [catalog.js](../src/features/storefront/catalog.js) | 4 | - |
+
+## features/storefront/cart
+
+| Name | File | Used in | Purpose |
+| --- | --- | --- | --- |
+| `AddToCartButton({ product })` | [AddToCartButton.jsx](../src/features/storefront/cart/AddToCartButton.jsx) | 1 | On product cards. |
+| `CartItems({ items })` | [CartItems.jsx](../src/features/storefront/cart/CartItems.jsx) | 1 | The products in the cart. |
+| `CartLink()` | [CartLink.jsx](../src/features/storefront/cart/CartLink.jsx) | 1 | The cart in the header, with how many items are in it: an icon on phones, a button on larger screens. |
+| `CartPage()` | [CartPage.jsx](../src/features/storefront/cart/CartPage.jsx) | 1 | Everything the shopper wants, their address, and the button that sends both on WhatsApp. |
+| `CartSummary({ items, isOpened, onSent })` | [CartSummary.jsx](../src/features/storefront/cart/CartSummary.jsx) | 1 | What the order costs, and the button that sends it. |
+| `DeliveryForm({ form: { values, change, field }, problems })` | [DeliveryForm.jsx](../src/features/storefront/cart/DeliveryForm.jsx) | 1 | Who receives the order and where. |
+| `QuantityPicker({ value, onChange, min = 1, label = 'Quantity', className })` | [QuantityPicker.jsx](../src/features/storefront/cart/QuantityPicker.jsx) | 3 | How many to order, between a minus and a plus button. |
+| `MAX_QUANTITY` | [cart.js](../src/features/storefront/cart/cart.js) | 1 | - |
+| `setCartQuantity(productId, variantId = null, quantity)` | [cart.js](../src/features/storefront/cart/cart.js) | 2 | Puts exactly this many in the cart. |
+| `addToCart` | [cart.js](../src/features/storefront/cart/cart.js) | 2 | - |
+| `ensureInCart` | [cart.js](../src/features/storefront/cart/cart.js) | 1 | Puts at least this many in the cart: "Order now" after "Add to cart" does not add them twice. |
+| `removeFromCart` | [cart.js](../src/features/storefront/cart/cart.js) | 2 | - |
+| `emptyCart` | [cart.js](../src/features/storefront/cart/cart.js) | 1 | - |
+| `useCart` | [cart.js](../src/features/storefront/cart/cart.js) | 1 | The lines of the cart: { productId, variantId, quantity } |
+| `useCartCount` | [cart.js](../src/features/storefront/cart/cart.js) | 1 | - |
+| `useCartQuantity` | [cart.js](../src/features/storefront/cart/cart.js) | 3 | How many of this product and size are in the cart. |
+| `readDetails` | [deliveryDetails.js](../src/features/storefront/cart/deliveryDetails.js) | 1 | What was typed in this tab, or else what was remembered from the last order. |
+| `rememberDetails` | [deliveryDetails.js](../src/features/storefront/cart/deliveryDetails.js) | 1 | Keeps the details for the next order on this device, or forgets them when the shopper does not want that. |
+| `keepDraft(details)` | [deliveryDetails.js](../src/features/storefront/cart/deliveryDetails.js) | 1 | Keeps a half-filled form while the shopper goes back for another product. |
+| `getProblems({ name, phone, address, pin, city, state })` | [deliveryDetails.js](../src/features/storefront/cart/deliveryDetails.js) | 1 | What still has to be filled in or corrected, by field, in the order of the form. |
+| `tidyDetails({ name, phone, address, landmark, pin, city, state })` | [deliveryDetails.js](../src/features/storefront/cart/deliveryDetails.js) | 1 | The details as staff read them in the message. |
+| `fillFromAccount(details, profile, saved)` | [deliveryDetails.js](../src/features/storefront/cart/deliveryDetails.js) | 1 | Fills the blanks from a customer's profile and their first saved address. |
+| `useDeliveryDetails()` | [useDeliveryDetails.js](../src/features/storefront/cart/useDeliveryDetails.js) | 1 | The delivery form: starts with what this browser remembers, and what a signed-in customer saved. |
 
 ## features/storefront/home
 
@@ -563,14 +590,14 @@ Every exported function, component and constant. "Used in" counts the files that
 
 | Name | File | Used in | Purpose |
 | --- | --- | --- | --- |
+| `AskAvailability({ product })` | [AskAvailability.jsx](../src/features/storefront/product/AskAvailability.jsx) | 2 | In place of the cart buttons, for a hidden product that somebody opens from an old link. |
 | `ProductDetails({ product, item, brand, reviews })` | [ProductDetails.jsx](../src/features/storefront/product/ProductDetails.jsx) | 1 | Everything about the product, one section under another. |
 | `ProductGallery({ product })` | [ProductGallery.jsx](../src/features/storefront/product/ProductGallery.jsx) | 1 | One large photo. |
 | `ProductPage()` | [ProductPage.jsx](../src/features/storefront/product/ProductPage.jsx) | 1 | - |
 | `ProductRecommendations({ product })` | [ProductRecommendations.jsx](../src/features/storefront/product/ProductRecommendations.jsx) | 1 | - |
 | `ProductSummary({ product, categories, variants, variant, variantName, onSelectVariant, quantity, onChangeQuantity })` | [ProductSummary.jsx](../src/features/storefront/product/ProductSummary.jsx) | 1 | Name, sizes, price and the ways to order. |
-| `QuantityPicker({ value, onChange })` | [QuantityPicker.jsx](../src/features/storefront/product/QuantityPicker.jsx) | 1 | How many to order, between a minus and a plus button. |
 | `Stars({ rating, size })` | [Stars.jsx](../src/features/storefront/product/Stars.jsx) | 2 | - |
-| `StickyOrderBar({ product, variant, variantName, quantity })` | [StickyOrderBar.jsx](../src/features/storefront/product/StickyOrderBar.jsx) | 1 | Phones: keeps the price and the order button in reach while reading. |
+| `StickyOrderBar({ product, variant, quantity })` | [StickyOrderBar.jsx](../src/features/storefront/product/StickyOrderBar.jsx) | 1 | Phones: keeps the price and the cart in reach while reading. |
 
 ## features/storefront/shop
 
@@ -593,7 +620,7 @@ Every exported function, component and constant. "Used in" counts the files that
 | Name | File | Used in | Purpose |
 | --- | --- | --- | --- |
 | `useAsyncData(loader, initialData = null)` | [useAsyncData.js](../src/hooks/useAsyncData.js) | 48 | Loads data when the component mounts and again whenever `loader` changes. |
-| `useForm(initialValues)` | [useForm.js](../src/hooks/useForm.js) | 18 | State of a form. |
+| `useForm(initialValues)` | [useForm.js](../src/hooks/useForm.js) | 19 | State of a form. |
 | `usePagination(items, pageSize, filter)` | [usePagination.js](../src/hooks/usePagination.js) | 4 | Splits a list into pages. |
 | `useScrollLock()` | [useScrollLock.js](../src/hooks/useScrollLock.js) | 5 | Stops the page behind a full-screen panel from scrolling while the panel is open. |
 | `useSharedData(shared, empty)` | [useSharedData.js](../src/hooks/useSharedData.js) | 1 | Data made with lib/sharedData.js. |
@@ -608,7 +635,7 @@ Every exported function, component and constant. "Used in" counts the files that
 | `splitGst(gst, isOtherState)` | [bill.js](../src/lib/bill.js) | 4 | Within a state, half goes to the centre and half to the state. |
 | `getTaxSummary(lines, isOtherState)` | [bill.js](../src/lib/bill.js) | 2 | One row for each HSN code and rate. |
 | `buildBill({ order, company, buyer = getBuyer(order), items })` | [bill.js](../src/lib/bill.js) | 2 | Everything a bill prints besides names and dates. |
-| `cn(...inputs)` | [cn.js](../src/lib/cn.js) | 98 | Joins class names and lets later Tailwind utilities win over earlier ones. |
+| `cn(...inputs)` | [cn.js](../src/lib/cn.js) | 101 | Joins class names and lets later Tailwind utilities win over earlier ones. |
 | `parsePoint(value)` | [coordinates.js](../src/lib/coordinates.js) | 0 | Reads a point stored as "(lng,lat)" text, a { x, y } object or a [lng, lat] array. |
 | `getDistanceKm(from, to)` | [coordinates.js](../src/lib/coordinates.js) | 1 | Straight-line distance (haversine). |
 | `getMapsUrl(value)` | [coordinates.js](../src/lib/coordinates.js) | 1 | Google Maps link, or null when there is no point. |
@@ -619,7 +646,7 @@ Every exported function, component and constant. "Used in" counts the files that
 | `findByName(customers, name)` | [customers.js](../src/lib/customers.js) | 1 | The customer with exactly this name. |
 | `makeDraftStorage(key, makeDraft)` | [draftStorage.js](../src/lib/draftStorage.js) | 2 | Keeps a long form while the staff member looks something up, or reloads the page. |
 | `formatPrice` | [format.js](../src/lib/format.js) | 6 | Whole rupees with Indian digit groups, for shop prices: ₹4,560 |
-| `formatMoney(value)` | [format.js](../src/lib/format.js) | 41 | Paise only when there are some, for the admin: ₹4,560 or ₹4,560.50 |
+| `formatMoney(value)` | [format.js](../src/lib/format.js) | 43 | Paise only when there are some, for the admin: ₹4,560 or ₹4,560.50 |
 | `formatSigned` | [format.js](../src/lib/format.js) | 7 | For sums that can go below zero: −₹40 |
 | `formatAmount` | [format.js](../src/lib/format.js) | 4 | Two decimals, for invoices and accounts: ₹399.00 |
 | `shortId` | [format.js](../src/lib/format.js) | 20 | The first 8 characters of an order's id, as shown to customers. |
@@ -627,15 +654,15 @@ Every exported function, component and constant. "Used in" counts the files that
 | `formatWhen(value)` | [format.js](../src/lib/format.js) | 7 | "Today, 2:30 pm", "Yesterday, 2:30 pm" or "24 Dec 2026" |
 | `toDateInput(date)` | [format.js](../src/lib/format.js) | 19 | Date in local time for a date field: 2026-12-28 |
 | `dayToIso` | [format.js](../src/lib/format.js) | 4 | A date field as a point in time. |
-| `countOf` | [format.js](../src/lib/format.js) | 28 | "1 unit", "3 units" |
+| `countOf` | [format.js](../src/lib/format.js) | 31 | "1 unit", "3 units" |
 | `buildPrompt({ name, brand, categoryName, concernName })` | [gemini.js](../src/lib/gemini.js) | 0 | The model knows only the name, brand, category and concern. |
 | `parseDraft(answer)` | [gemini.js](../src/lib/gemini.js) | 0 | Reads the answer even when the model puts words or a code block around the JSON. |
 | `async generateProductContent(product)` | [gemini.js](../src/lib/gemini.js) | 1 | Drafts the texts of a product page from its name, brand, category and concern, as { field: text }. |
-| `STATE_NAMES` | [gst.js](../src/lib/gst.js) | 2 | - |
+| `STATE_NAMES` | [gst.js](../src/lib/gst.js) | 4 | - |
 | `getStateCode` | [gst.js](../src/lib/gst.js) | 2 | - |
 | `isGstNumber` | [gst.js](../src/lib/gst.js) | 4 | 2 digits for the state, the 10-character PAN, then 3 more characters. |
 | `getGstinState` | [gst.js](../src/lib/gst.js) | 4 | The state a GST number belongs to, or null. |
-| `getPinState(pin)` | [gst.js](../src/lib/gst.js) | 0 | The state a PIN code lies in, or null when that is not certain. |
+| `getPinState(pin)` | [gst.js](../src/lib/gst.js) | 2 | The state a PIN code lies in, or null when that is not certain. |
 | `getSellerState` | [gst.js](../src/lib/gst.js) | 3 | The seller's state, from the GST number or the address in Settings. |
 | `getBuyer(order)` | [gst.js](../src/lib/gst.js) | 5 | Details for a business bill are kept with the order, in its shipping_address column: { state, gstin, business_name }. |
 | `getBuyerState` | [gst.js](../src/lib/gst.js) | 2 | Where the goods go. |
@@ -675,9 +702,9 @@ Every exported function, component and constant. "Used in" counts the files that
 | `toPaise` | [orders.js](../src/lib/orders.js) | 16 | Rounds to whole paise. |
 | `getItemsTotal` | [orders.js](../src/lib/orders.js) | 0 | - |
 | `getIncludedGst` | [orders.js](../src/lib/orders.js) | 2 | Shop prices already contain GST. |
-| `getSaleTotals({ lines, delivery, discount })` | [orders.js](../src/lib/orders.js) | 4 | What the customer pays, and the GST inside it. |
+| `getSaleTotals({ lines, delivery, discount })` | [orders.js](../src/lib/orders.js) | 3 | What the customer pays, and the GST inside it. |
 | `describeTotals(order, lines)` | [orders.js](../src/lib/orders.js) | 3 | The amounts of a saved order, for the order page and the invoice. |
-| `toWhatsAppNumber(phone)` | [orders.js](../src/lib/orders.js) | 8 | Indian numbers get their country code: "98765 43210" becomes "919876543210". |
+| `toWhatsAppNumber(phone)` | [orders.js](../src/lib/orders.js) | 9 | Indian numbers get their country code: "98765 43210" becomes "919876543210". |
 | `getStatusMessage(order, { orderNumber, total })` | [orders.js](../src/lib/orders.js) | 1 | The message a customer gets at each stage. |
 | `getPaymentState(order, payments = [])` | [payments.js](../src/lib/payments.js) | 6 | `order.returns`, when there are any, lower what the customer has to pay: `due`. |
 | `groupPayments(payments)` | [payments.js](../src/lib/payments.js) | 2 | Payments by order: Map of order id to its rows. |
@@ -725,6 +752,9 @@ Every exported function, component and constant. "Used in" counts the files that
 | `getLineWeight` | [shipping.js](../src/lib/shipping.js) | 0 | - |
 | `getLineDimensions` | [shipping.js](../src/lib/shipping.js) | 0 | - |
 | `calculateShippingCost(lines, rates, boxes, distanceKm)` | [shipping.js](../src/lib/shipping.js) | 1 | The courier bills the actual weight; the volumetric weight is for information only. |
+| `toOrderItem({ product, variant = product.product_variants?.[0] ?? null, quantity = 1 })` | [shopOrder.js](../src/lib/shopOrder.js) | 1 | One product as it is ordered. |
+| `getCartItems(lines, products)` | [shopOrder.js](../src/lib/shopOrder.js) | 1 | Cart lines with today's names and prices. |
+| `getOrderTotals(orderItems)` | [shopOrder.js](../src/lib/shopOrder.js) | 2 | { items, delivery, total, gst, gstByRate, hasUnpriced }. |
 | `async shrinkPhoto(file)` | [shrinkPhoto.js](../src/lib/shrinkPhoto.js) | 3 | A smaller copy of a photo for the shop: usually a tenth of the size and no difference to the eye. |
 | `supabase` | [supabase.js](../src/lib/supabase.js) | 27 | - |
 | `getSupplierKey` | [suppliers.js](../src/lib/suppliers.js) | 1 | The same supplier has the same key, however the name was typed. |
@@ -763,7 +793,7 @@ Every exported function, component and constant. "Used in" counts the files that
 | `saveSupplierDetails` | [accounting.js](../src/services/accounting.js) | 1 | Phone, GST number and so on. |
 | `async renameSupplier(names, name)` | [accounting.js](../src/services/accounting.js) | 1 | Puts everything that is under any of these names under one name. |
 | `async removeEntry(id)` | [accounting.js](../src/services/accounting.js) | 3 | For something written down by mistake. |
-| `async getAddresses(userId)` | [addresses.js](../src/services/addresses.js) | 1 | A customer's saved addresses, the default one first. |
+| `async getAddresses(userId)` | [addresses.js](../src/services/addresses.js) | 2 | A customer's saved addresses, the default one first. |
 | `async addAddress(address)` | [addresses.js](../src/services/addresses.js) | 1 | - |
 | `async setDefaultAddress(id)` | [addresses.js](../src/services/addresses.js) | 1 | A database trigger clears the previous default. |
 | `async deleteAddress(id)` | [addresses.js](../src/services/addresses.js) | 1 | - |

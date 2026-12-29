@@ -1,7 +1,7 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import logo from '@/assets/logo-full.svg';
-import { getCallOrderUrl, getGeneralOrderUrl, getPhoneLabel } from '@/config/contact';
+import { getCallOrderUrl, getPhoneLabel, getQuestionUrl } from '@/config/contact';
 import { useCatalog, useStore } from '@/features/storefront/catalog';
 import WhatsAppIcon from '@/features/storefront/WhatsAppIcon';
 
@@ -10,6 +10,7 @@ const CONTACT_ROW = 'flex items-start gap-3 text-sage-200';
 const ICON = 'mt-0.5 h-[18px] w-[18px] shrink-0 text-sage-400';
 
 const HELP_LINKS = [
+  { label: 'Your cart', to: '/cart' },
   { label: 'About us', to: '/about' },
   { label: 'Contact', to: '/contact' },
   { label: 'My account', to: '/profile' },
@@ -43,8 +44,8 @@ export default function Footer() {
           <h2 className="text-xl font-semibold text-white">Order or ask</h2>
           <ul className="mt-3 space-y-3">
             <li>
-              <a href={getGeneralOrderUrl()} target="_blank" rel="noopener noreferrer" className={`${CONTACT_ROW} hover:text-white`}>
-                <WhatsAppIcon className={ICON} /> Order on WhatsApp
+              <a href={getQuestionUrl()} target="_blank" rel="noopener noreferrer" className={`${CONTACT_ROW} hover:text-white`}>
+                <WhatsAppIcon className={ICON} /> Ask on WhatsApp
               </a>
             </li>
             <li>

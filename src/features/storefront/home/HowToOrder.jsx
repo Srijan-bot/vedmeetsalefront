@@ -2,12 +2,23 @@ import Photo from '@/components/Photo';
 import { getOrderMessage } from '@/config/contact';
 import WhatsAppIcon from '@/features/storefront/WhatsAppIcon';
 import { getPhotos } from '@/lib/products';
+import { toOrderItem } from '@/lib/shopOrder';
 
 const STEPS = [
-  { title: 'Choose your medicine', text: 'Browse by health need, or search for a name or brand.' },
-  { title: 'Tap “Order on WhatsApp”', text: 'A chat with us opens with your order already typed. Add your name and address, then press send.' },
+  { title: 'Fill your cart', text: 'Add as many medicines as you need. Browse by health need, or search for a name or brand.' },
+  { title: 'Give your name and address', text: 'Then tap “Order on WhatsApp”. A chat with us opens with the whole order typed, and you press send.' },
   { title: 'We confirm with you', text: 'Our team replies about availability and delivery, then sends it to you.' },
 ];
+
+/** A made-up customer for the example message. */
+const EXAMPLE_DETAILS = {
+  name: 'Anita Sharma',
+  phone: '+91 98765 43210',
+  address: '12 Garden Road',
+  city: 'Varanasi',
+  state: 'Uttar Pradesh',
+  pin: '221005',
+};
 
 /** How ordering works, beside the message a shopper really sends for `product`. */
 export default function HowToOrder({ product }) {
@@ -52,7 +63,7 @@ function ChatPreview({ product }) {
       <div className="bg-earth-50 px-4 py-6">
         <div className="ml-auto max-w-[88%] rounded-xl rounded-tr-sm bg-green-100 p-3 text-[15px] leading-relaxed text-sage-900">
           <Photo src={getPhotos(product).styled} className="mb-2.5 aspect-[5/4] w-full rounded-lg object-cover" />
-          <p className="whitespace-pre-line break-words">{showBold(getOrderMessage({ product }))}</p>
+          <p className="whitespace-pre-line break-words">{showBold(getOrderMessage([toOrderItem({ product })], EXAMPLE_DETAILS))}</p>
         </div>
       </div>
     </figure>

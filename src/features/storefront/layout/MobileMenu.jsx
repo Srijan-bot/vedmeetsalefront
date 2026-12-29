@@ -3,7 +3,7 @@ import { Phone, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import logo from '@/assets/logo-full.svg';
 import { buttonClass } from '@/components/buttonStyles';
-import { getCallOrderUrl, getGeneralOrderUrl, getPhoneLabel } from '@/config/contact';
+import { getCallOrderUrl, getPhoneLabel, getQuestionUrl } from '@/config/contact';
 import { useAuth } from '@/features/auth/authContext';
 import WhatsAppIcon from '@/features/storefront/WhatsAppIcon';
 import { useScrollLock } from '@/hooks/useScrollLock';
@@ -44,6 +44,7 @@ export default function MobileMenu({ categories, onClose }) {
         </nav>
 
         <nav aria-label="More" className="mt-8 border-t border-sage-200">
+          <Link to="/cart" onClick={onClose} className={ROW}>Your cart</Link>
           <Link to="/about" onClick={onClose} className={ROW}>About us</Link>
           <Link to="/contact" onClick={onClose} className={ROW}>Contact</Link>
           {user ? (
@@ -73,8 +74,8 @@ export default function MobileMenu({ categories, onClose }) {
       </div>
 
       <div className="grid shrink-0 gap-2 border-t border-sage-200 p-4">
-        <a href={getGeneralOrderUrl()} target="_blank" rel="noopener noreferrer" className={buttonClass({ variant: 'whatsapp', size: 'lg' })}>
-          <WhatsAppIcon className="h-5 w-5" /> Order on WhatsApp
+        <a href={getQuestionUrl()} target="_blank" rel="noopener noreferrer" className={buttonClass({ variant: 'whatsapp', size: 'lg' })}>
+          <WhatsAppIcon className="h-5 w-5" /> Ask on WhatsApp
         </a>
         <a href={getCallOrderUrl()} className={buttonClass({ variant: 'outline', size: 'lg' })}>
           <Phone className="h-5 w-5" aria-hidden="true" /> Call {getPhoneLabel()}

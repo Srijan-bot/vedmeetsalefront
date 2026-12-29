@@ -3,8 +3,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Photo from '@/components/Photo';
 import { getDiscountPercent, getPackSize, getPhotos, getPricing } from '@/lib/products';
+import AddToCartButton from './cart/AddToCartButton';
 import Price from './Price';
-import WhatsAppButton from './WhatsAppButton';
 
 /** One product in any grid or slider of the shop. */
 export default function ProductCard({ product }) {
@@ -60,7 +60,7 @@ export default function ProductCard({ product }) {
       </Link>
 
       <div className="mt-3">
-        <WhatsAppButton product={product} />
+        <AddToCartButton product={product} />
       </div>
     </article>
   );

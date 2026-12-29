@@ -4,17 +4,23 @@
 
 ```mermaid
 flowchart LR
-  A[Home or Shop] --> B[Product page] --> C{Order button}
-  C -->|WhatsApp| D[wa.me chat with the order typed in]
-  C -->|Call| E[Phone dialler]
+  A[Home, shop or product page] -->|Add to cart| B[Cart]
+  B --> C[Name, phone and address]
+  C -->|Order on WhatsApp| D[wa.me chat with the whole order typed in]
+  A -->|Call| E[Phone dialler]
   D --> F[Staff agree payment and delivery in the chat]
   E --> F
 ```
 
-1. [WhatsAppButton.jsx](../src/features/storefront/WhatsAppButton.jsx) builds the link with `getWhatsAppOrderUrl` in
-   [contact.js](../src/config/contact.js). The message lists the product, link, quantity, price, GST,
-   delivery charge and total, then blanks for the name, phone, address and PIN code. GST is shown as part of the price, not added to it.
-2. The website saves nothing at this point. Once the sale is agreed, staff record it under **New sale** (section 6).
+1. [cart.js](../src/features/storefront/cart/cart.js) keeps the cart in the shopper's browser: only which products and how many. Names and prices
+   are read from the catalogue each time, so the cart never shows an old price. A product that is no longer on sale is named as such and left out.
+2. The shopper gives a name, mobile number and address. The form starts with what this browser remembers from the last order, or with the profile and
+   first saved address of a signed-in customer. The state follows from the PIN code.
+3. **Order on WhatsApp** checks the details, then opens the chat with the text from `getOrderMessage` in [contact.js](../src/config/contact.js):
+   every product with its quantity, price and link, then the amounts, then the delivery details. GST is shown as part of the price, not added to it.
+4. The order reaches the shop only when the shopper presses send in WhatsApp. The website cannot see that, so the cart stays until they press
+   **I have sent it**.
+5. The website saves nothing in the database. Once the sale is agreed, staff record it under **New sale** (section 6).
 
 ## 2. Sign-in and roles
 

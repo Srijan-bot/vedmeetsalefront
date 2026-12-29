@@ -41,7 +41,8 @@ the **Site URL**, which is shared by both sites. Change it only when this site r
 ## Check after deploying
 
 1. Open `/`, `/shop` and a product. Refresh the product page: it must not give a 404.
-2. Press the WhatsApp button and check the number, the product name and that the link uses the new address.
+2. Add two products to the cart, fill in the delivery details and press **Order on WhatsApp**. Check the number, the products, the total and the
+   address, and that the links use the new address.
 3. Sign in at `/admin/login` as an admin and open Products, Orders, Inventory and Settings **without saving**.
 4. Make the first save on one test product: change its SEO title, save, and check it in the original admin. Then change it back.
 5. Check that a customer account gets "Access Denied" at `/admin`.
