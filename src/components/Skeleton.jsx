@@ -1,7 +1,8 @@
+import { t } from '@/i18n/language';
 import { cn } from '@/lib/cn';
 
 /** Grey shapes in the place of content that is on its way. `label` is read out by screen readers. */
-export default function Skeleton({ label = 'Loading…', className, children }) {
+export default function Skeleton({ label = t('Loading…'), className, children }) {
   return (
     <div role="status" className={cn('animate-appear', className)}>
       <span className="sr-only">{label}</span>

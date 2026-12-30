@@ -17,7 +17,8 @@ export const PAID = { full: true, part: 'part', none: false };
 const newDraft = (customer = {}) => ({
   id: makeId(),
   paymentId: makeId(),
-  lines: [], // { variantId, quantity, price }
+  lines: [], // { variantId, quantity, price }. A price of null means the shop's price
+  source: null, // one of ORDER_SOURCES, null until chosen
   name: '',
   phone: '',
   isPaid: null, // one of PAID, null until chosen
@@ -31,17 +32,29 @@ const newDraft = (customer = {}) => ({
   notes: '',
   date: toDateInput(new Date()),
   isHandedOver: false,
+  asksCustomer: false, // stays New until the customer confirms it on WhatsApp
   leadId: null, // the call request this sale came from
+  requestId: null, // the WhatsApp order this sale came from
   known: null, // the customer whose details were filled in, see fillCustomer
   ...customer,
 });
 
 export const saleStorage = makeDraftStorage('vedmeet-new-sale', newDraft);
 
-/** The unfinished sale, or a new one. `customer` comes from a call request, { name, phone, leadId }, or from the list of customers. */
+/** Is the unfinished sale the one that is asked for now? */
+function isSameSale(draft, customer) {
+  if (customer.requestId) return draft.requestId === customer.requestId;
+  if (customer.leadId) return draft.leadId === customer.leadId;
+  return !draft.requestId && draft.phone === customer.phone && draft.name === customer.name;
+}
+
+/**
+ * The unfinished sale, or a new one. `customer` comes from a call request, { name, phone, leadId }, from a WhatsApp
+ * order (toSaleStart), or from the list of customers.
+ */
 export function openDraft(customer) {
   const draft = saleStorage.read();
-  const isSame = !customer || (customer.leadId ? draft?.leadId === customer.leadId : draft?.phone === customer.phone && draft?.name === customer.name);
+  const isSame = !customer || (draft && isSameSale(draft, customer));
   if (draft && isSame) return draft;
   return newDraft(customer?.key ? fillCustomer(newDraft(), customer) : customer);
 }
@@ -85,7 +98,7 @@ export const joinLines = (lines, variants) =>
   lines.flatMap((line) => {
     const variant = variants.find(({ id }) => id === line.variantId);
     if (!variant) return [];
-    return [{ ...line, variant, gstRate: getGstRate(variant.products, variant) }];
+    return [{ ...line, price: line.price ?? String(getShopPrice(variant)), variant, gstRate: getGstRate(variant.products, variant) }];
   });
 
 export const isShort = ({ variant, quantity }) => quantity > getStock(variant);
@@ -96,11 +109,15 @@ function toBillDetails({ known }) {
   return businessName || gstin || state ? { business_name: businessName, gstin, state } : null;
 }
 
+function getFirstStatus({ isHandedOver, asksCustomer }) {
+  if (isHandedOver) return 'Delivered';
+  return asksCustomer ? 'Pending' : 'Confirmed';
+}
+
 /** The rows to save. */
 export function toOrder(draft, lines) {
   const totals = getSaleTotals({ lines, delivery: draft.delivery, discount: draft.discount });
   const text = (value) => value.trim() || null;
-  const billDetails = toBillDetails(draft);
   return {
     id: draft.id,
     ...splitName(draft.name),
@@ -108,13 +125,13 @@ export function toOrder(draft, lines) {
     address: text(draft.address),
     city: text(draft.city),
     zip: text(draft.zip),
-    ...(billDetails && { shipping_address: billDetails }),
+    shipping_address: { ...toBillDetails(draft), source: draft.source },
     notes: text(draft.notes),
     total_amount: totals.total,
     tax_amount: totals.gst,
     shipping_amount: totals.delivery,
     discount_amount: totals.discount,
-    status: draft.isHandedOver ? 'Delivered' : 'Confirmed',
+    status: getFirstStatus(draft),
     payment_status: draft.isPaid === PAID.full ? 'Paid' : 'Pending',
     payment_method: draft.isPaid ? draft.paymentMethod : null,
     created_at: dayToIso(draft.date),
@@ -138,8 +155,10 @@ export function toPayment(draft, total) {
 export function findProblem(draft, lines, total) {
   if (!lines.length) return { field: 'products', text: 'Choose at least one product.' };
   if (lines.some(({ price }) => price === '' || !(Number(price) >= 0))) return { field: 'products', text: 'Enter a price for each product.' };
+  if (!draft.source) return { field: 'source', text: 'Choose how the customer ordered.' };
   if (!draft.name.trim()) return { field: 'name', text: "Enter the customer's name." };
   if (draft.phone.trim() && draft.phone.replace(/\D/g, '').length < 10) return { field: 'phone', text: 'The phone number is too short.' };
+  if (draft.asksCustomer && !draft.requestId && !toWhatsAppNumber(draft.phone)) return { field: 'phone', text: 'Enter the WhatsApp number of the customer who should confirm.' };
   if (draft.isPaid === null) return { field: 'paid', text: 'Choose whether the customer has paid.' };
   if (draft.isPaid === PAID.part && !(Number(draft.advance) > 0 && Number(draft.advance) < total)) {
     return { field: 'advance', text: 'Enter how much was paid: more than zero, and less than the total.' };

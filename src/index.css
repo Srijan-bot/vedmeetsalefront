@@ -1,4 +1,43 @@
 @tailwind base;
+
+/* The dark theme. Its colours are in tailwind.dark.js, and this is the rest of it.
+   Not in a layer: Tailwind would read "!dark" in the code as a class, and write broken copies of these rules. */
+@media screen {
+  /* Pack shots are multiplied into their tile, so in the dark theme it stays light: a warm sand instead of glaring white. */
+  .dark :has(> .mix-blend-multiply) {
+    @apply bg-sand;
+  }
+
+  @supports not selector(:has(*)) {
+    .dark .mix-blend-multiply {
+      mix-blend-mode: normal;
+    }
+  }
+
+  /* Menus and dialogs lie above the page: a lighter surface, a fine edge and a deep shadow. */
+  .dark :is(.shadow-lg, .shadow-xl) {
+    --bg-white: 30 40 33;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 24px 48px -12px rgb(0 0 0 / 0.7);
+  }
+
+  /* Soft green light behind the photos next to the headline. */
+  .dark .glow {
+    background-color: transparent;
+    background-image: radial-gradient(56rem 32rem at 74% 35%, rgb(92 140 92 / 0.26), transparent 74%);
+  }
+
+  /* The logo is dark green, except on a bill. */
+  .dark .logo {
+    filter: brightness(0) invert(0.95) sepia(0.12);
+  }
+
+  /* Colours that were pasted into a description from a white page. */
+  .dark .rich-text [style] {
+    color: inherit !important;
+    background-color: transparent !important;
+  }
+}
+
 @tailwind components;
 @tailwind utilities;
 
@@ -13,6 +52,23 @@
     @apply bg-cream text-stone-800 font-sans antialiased;
   }
 
+  /* How long a change of theme or language takes: see lib/fade.js. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease-in-out;
+  }
+
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  .is-fading *,
+  .is-fading ::before,
+  .is-fading ::after {
+    transition: none !important;
+  }
+
   h1,
   h2,
   h3,
@@ -21,6 +77,13 @@
   h6 {
     @apply font-serif text-sage-900;
     text-wrap: balance;
+  }
+
+  /* Hindi letters are larger than those of Yrsa, and have signs above and below the line. */
+  html[lang='hi'] :is(h1, h2, h3, h4, .font-serif):not(.font-sans) {
+    font-size-adjust: 0.45;
+    line-height: 1.2;
+    letter-spacing: 0;
   }
 
   ::selection {
@@ -109,6 +172,24 @@
   .blog-editor .ql-container {
     flex: 1;
     overflow-y: auto;
+  }
+
+  /* The buttons of both editors, and those on the map, have black icons. */
+  .dark .ql-snow.ql-toolbar :is(button, .ql-picker-label) > svg,
+  .dark .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+    filter: invert(0.85);
+  }
+
+  .dark .ql-snow :is(.ql-picker, .ql-picker-item) {
+    @apply text-stone-700;
+  }
+
+  .dark .ql-snow :is(.ql-picker-options, .ql-tooltip) {
+    @apply border-sage-300 bg-white text-stone-700 shadow-none;
+  }
+
+  .dark .maplibregl-ctrl-group {
+    @apply bg-white;
   }
 }
 

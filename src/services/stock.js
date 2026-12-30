@@ -1,3 +1,4 @@
+import { makeId, makeNumberedId } from '@/lib/id';
 import { toPaise } from '@/lib/orders';
 import { supabase } from '@/lib/supabase';
 import { requireUser } from './auth';
@@ -23,6 +24,7 @@ import { readAll, unwrap, unwrapOr } from './query';
  * so every change below first writes an adjustment that brings the storeroom in line with the shop.
  */
 
+const DUPLICATE_KEY = '23505';
 const SALE = 'sale';
 const RETURN = 'return';
 const DAMAGED = 'damaged';
@@ -458,7 +460,10 @@ export async function undoPurchaseStock({ referenceId, lines, isSentBack = false
 }
 
 // Orders
-/** What an order did to the stock, as Maps of variant id to units: `taken` and not put back, and `damaged` when it came back. */
+/**
+ * What an order did to the stock, as Maps of variant id to units: `taken` and not put back, and `damaged` when it came
+ * back. `count` is the number of movements behind it.
+ */
 async function readOrderMovements(orderId) {
   const rows = unwrap(
     await supabase
@@ -473,7 +478,21 @@ async function readOrderMovements(orderId) {
     const units = type === DAMAGED ? damaged : taken;
     units.set(id, (units.get(id) ?? 0) - change);
   }
-  return { taken, damaged };
+  return { taken, damaged, count: rows.length };
+}
+
+/**
+ * Saves the next movements of an order. When somebody else changed its stock since `before` was read, such as two
+ * people saving the same sale, the database refuses these rows and `again` works out what is still left to do.
+ */
+async function saveOrderMovements(orderId, before, rows, again) {
+  if (!rows.length) return;
+  const { error } = await supabase
+    .from('inventory_transactions')
+    .insert(rows.map((row, index) => ({ ...row, id: index ? makeId() : makeNumberedId(orderId, before.count) })));
+  if (!error) return;
+  if (error.code !== DUPLICATE_KEY || (await readOrderMovements(orderId)).count === before.count) throw error;
+  await again();
 }
 
 /** Units of each size that an order has taken and not put back: Map of variant id to units. */
@@ -491,9 +510,9 @@ export function getWantedUnits(lines) {
  * When more was sold than was counted, the count was wrong, so it is raised first and ends at zero.
  */
 export async function takeOrderStock(orderId, orderNumber, lines) {
-  const [user, taken] = await Promise.all([requireUser(), getTakenByOrder(orderId)]);
+  const [user, before] = await Promise.all([requireUser(), readOrderMovements(orderId)]);
   const missing = [...getWantedUnits(lines)]
-    .map(([id, units]) => [id, units - (taken.get(id) ?? 0)])
+    .map(([id, units]) => [id, units - (before.taken.get(id) ?? 0)])
     .filter(([, units]) => units > 0);
   if (!missing.length) return;
 
@@ -514,7 +533,7 @@ export async function takeOrderStock(orderId, orderNumber, lines) {
       ...buildChange(level, -units, { ...details, type: SALE }),
     ];
   });
-  await saveMovements(rows);
+  await saveOrderMovements(orderId, before, rows, () => takeOrderStock(orderId, orderNumber, lines));
 }
 
 /**
@@ -541,7 +560,7 @@ export async function returnOrderStock(orderId, { reason, kept = new Map(), dama
       ...(broken > 0 ? buildChange(level, -broken, { ...details, type: DAMAGED, reason: `${reason} damaged` }) : []),
     ];
   });
-  await saveMovements(rows);
+  await saveOrderMovements(orderId, before, rows, () => returnOrderStock(orderId, { reason, kept, damaged }));
 }
 
 /**

@@ -2,11 +2,12 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import Button from '@/components/Button';
 import { buttonClass } from '@/components/buttonStyles';
-import { getCallOrderUrl, getQuestionUrl } from '@/config/contact';
+import { getQuestionUrl } from '@/config/contact';
 import { useCatalog } from '@/features/storefront/catalog';
 import Notice from '@/features/storefront/Notice';
 import ProductGrid, { ProductGridSkeleton } from '@/features/storefront/ProductGrid';
 import SectionHeader from '@/features/storefront/SectionHeader';
+import { t } from '@/i18n/language';
 
 import BrandRow from './BrandRow';
 import CategoryTiles from './CategoryTiles';
@@ -31,14 +32,13 @@ export default function HomePage() {
       {!loading && catalog.products.length > 0 && <Catalog {...catalog} />}
       {!loading && catalog.products.length === 0 && (
         <Notice
-          title={error ? 'We could not load the medicines' : 'No medicines are listed right now'}
-          text={error ? 'Check your connection and try again, or order by phone or WhatsApp.' : 'Message or call us to check what is available.'}
+          title={error ? t('We could not load the medicines') : t('No medicines are listed right now')}
+          text={error ? t('Check your connection and try again, or order on WhatsApp.') : t('Message us to check what is available.')}
         >
-          {error && <Button onClick={reload}>Try again</Button>}
+          {error && <Button onClick={reload}>{t('Try again')}</Button>}
           <a href={getQuestionUrl()} target="_blank" rel="noopener noreferrer" className={buttonClass({ variant: 'whatsapp' })}>
-            Message on WhatsApp
+            {t('Message on WhatsApp')}
           </a>
-          <a href={getCallOrderUrl()} className={buttonClass({ variant: 'outline' })}>Call us</a>
         </Notice>
       )}
     </>
@@ -59,11 +59,11 @@ function Catalog({ products, categories, brands }) {
         ))}
 
         <section aria-labelledby="medicines">
-          <SectionHeader id="medicines" title="Our medicines" linkTo="/shop" linkLabel="Open the shop" />
+          <SectionHeader id="medicines" title={t('Our medicines')} linkTo="/shop" linkLabel={t('Open the shop')} />
           <ProductGrid products={products.slice(0, PAGE_SIZE)} />
           {products.length > PAGE_SIZE && (
             <div className="mt-12 text-center">
-              <Link to="/shop" className={buttonClass({ size: 'lg' })}>See all {products.length} medicines</Link>
+              <Link to="/shop" className={buttonClass({ size: 'lg' })}>{t('See all {count} medicines', { count: products.length })}</Link>
             </div>
           )}
         </section>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Button from '@/components/Button';
+import { t } from '@/i18n/language';
 import { cn } from '@/lib/cn';
 
 const LABELS = ['Home', 'Work', 'Other'];
@@ -50,44 +51,44 @@ export default function AddressForm({ place, onSave, onBack, onCancel }) {
   return (
     <div className="max-w-2xl rounded-2xl border border-sage-200 bg-white p-5 sm:p-8">
       <div className="mb-6 flex items-center justify-between gap-4">
-        <h2 className="text-[1.75rem] font-semibold leading-tight">Confirm the address</h2>
-        <Button variant="ghost" onClick={onBack}>Back to map</Button>
+        <h2 className="text-[1.75rem] font-semibold leading-tight">{t('Confirm the address')}</h2>
+        <Button variant="ghost" onClick={onBack}>{t('Back to map')}</Button>
       </div>
 
       <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <div className="md:col-span-2">
-          <span className="field-label">Place picked on the map</span>
+          <span className="field-label">{t('Place picked on the map')}</span>
           <p className="rounded-lg bg-sage-50 p-4 text-[15px] leading-relaxed text-stone-700">{place.full_address}</p>
         </div>
         <div className="md:col-span-2">
           <label htmlFor="address-house" className="field-label">
-            Flat, house number or building
+            {t('Flat, house number or building')}
           </label>
-          <input {...field('house')} required placeholder="e.g. Flat 402, Sunshine Apartments" />
+          <input {...field('house')} required placeholder={t('e.g. Flat 402, Sunshine Apartments')} />
         </div>
         <div className="md:col-span-2">
-          <label htmlFor="address-landmark" className="field-label">Landmark (optional)</label>
-          <input {...field('landmark')} placeholder="e.g. Near City Hospital" />
+          <label htmlFor="address-landmark" className="field-label">{t('Landmark (optional)')}</label>
+          <input {...field('landmark')} placeholder={t('e.g. Near City Hospital')} />
         </div>
         <div>
-          <label htmlFor="address-street" className="field-label">Street or area</label>
+          <label htmlFor="address-street" className="field-label">{t('Street or area')}</label>
           <input {...field('street')} required />
         </div>
         <div>
-          <label htmlFor="address-city" className="field-label">City</label>
+          <label htmlFor="address-city" className="field-label">{t('City')}</label>
           <input {...field('city')} required />
         </div>
         <div>
-          <label htmlFor="address-state" className="field-label">State</label>
+          <label htmlFor="address-state" className="field-label">{t('State')}</label>
           <input {...field('state')} required />
         </div>
         <div>
-          <label htmlFor="address-zip_code" className="field-label">Pincode</label>
+          <label htmlFor="address-zip_code" className="field-label">{t('Pincode')}</label>
           <input {...field('zip_code')} required />
         </div>
 
         <div className="md:col-span-2">
-          <span className="field-label">Save as</span>
+          <span className="field-label">{t('Save as')}</span>
           <div className="flex gap-3">
             {LABELS.map((label) => (
               <button
@@ -102,15 +103,15 @@ export default function AddressForm({ place, onSave, onBack, onCancel }) {
                     : 'border-sage-300 bg-white text-sage-900 hover:border-sage-600',
                 )}
               >
-                {label}
+                {t(label)}
               </button>
             ))}
           </div>
         </div>
 
         <div className="mt-2 flex justify-end gap-3 md:col-span-2">
-          <Button type="button" variant="ghost" onClick={onCancel}>Cancel</Button>
-          <Button type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save address'}</Button>
+          <Button type="button" variant="ghost" onClick={onCancel}>{t('Cancel')}</Button>
+          <Button type="submit" disabled={saving}>{saving ? t('Saving…') : t('Save address')}</Button>
         </div>
       </form>
     </div>

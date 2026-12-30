@@ -48,9 +48,9 @@ const NAV_GROUPS = [
   {
     title: 'Extra screens',
     items: [
-      { path: '/admin/prescriptions', label: 'Prescriptions', icon: FileText, roles: CONSULTATION_ROLES, feature: 'consultations' },
-      { path: '/admin/appointments', label: 'Appointments', icon: Calendar, roles: CONSULTATION_ROLES, feature: 'consultations' },
-      { path: '/admin/doctors', label: 'Doctors', icon: Stethoscope, roles: [ADMIN], feature: 'consultations' },
+      { path: '/admin/prescriptions', label: 'Prescriptions', icon: FileText, roles: CONSULTATION_ROLES, feature: 'prescriptions' },
+      { path: '/admin/appointments', label: 'Appointments', icon: Calendar, roles: CONSULTATION_ROLES, feature: 'appointments' },
+      { path: '/admin/doctors', label: 'Doctors', icon: Stethoscope, roles: [ADMIN], feature: 'doctors' },
       { path: '/admin/blogs', label: 'Blog articles', icon: Newspaper, roles: WRITER_ROLES, feature: 'blogs' },
       { path: '/admin/partners', label: 'Delivery partners', icon: Truck, roles: [ADMIN], feature: 'partners' },
       { path: '/admin/chat', label: 'Team chat', icon: MessageCircle, roles: EVERYONE, feature: 'teamChat' },

@@ -19,6 +19,7 @@ const ProductsPage = lazyPage(() => import('./products/ProductsPage'));
 const StockPage = lazyPage(() => import('@/features/inventory/stock/StockPage'));
 const DAILY_PAGES = [AdminHomePage, OrdersPage, OrderDetailsPage, NewSalePage, ProductsPage, StockPage];
 
+const RequestPage = lazyPage(() => import('./orders/whatsapp/RequestPage'));
 const ReturnsPage = lazyPage(() => import('./orders/returns/ReturnsPage'));
 const ReturnFormPage = lazyPage(() => import('./orders/returns/ReturnFormPage'));
 const CustomersPage = lazyPage(() => import('./customers/CustomersPage'));
@@ -38,6 +39,7 @@ const AccountsPage = lazyPage(() => import('./accounts/AccountsPage'));
 const SalesPage = lazyPage(() => import('./sales/SalesPage'));
 const UsersPage = lazyPage(() => import('./users/UsersPage'));
 const SettingsPage = lazyPage(() => import('./settings/SettingsPage'));
+const WhatsAppSettingsPage = lazyPage(() => import('./settings/whatsapp/WhatsAppSettingsPage'));
 
 const PrescriptionsPage = lazyPage(() => import('./prescriptions/PrescriptionsPage'));
 const PrescriptionReviewPage = lazyPage(() => import('./prescriptions/PrescriptionReviewPage'));
@@ -69,6 +71,7 @@ export default function AdminRoutes() {
             <Route path="orders" element={<OrdersPage />} />
             <Route path="orders/new" element={<NewSalePage />} />
             <Route path="orders/returns" element={<ReturnsPage />} />
+            <Route path="orders/request/:requestId" element={<RequestPage />} />
             <Route path="orders/:orderId" element={<OrderDetailsPage />} />
             <Route path="orders/:orderId/return" element={<ReturnFormPage />} />
             <Route path="customers" element={<CustomersPage />} />
@@ -97,15 +100,18 @@ export default function AdminRoutes() {
             <Route path="sales" element={<SalesPage />} />
             <Route path="users" element={<UsersPage />} />
             <Route path="settings" element={<SettingsPage />} />
+            <Route path="settings/whatsapp" element={<WhatsAppSettingsPage />} />
           </Route>
 
           {/* Extra screens: off until an admin turns them on in Settings. See config/features.js. */}
-          <Route element={<ScreenGate roles={CONSULTATION_ROLES} feature="consultations" />}>
+          <Route element={<ScreenGate roles={CONSULTATION_ROLES} feature="prescriptions" />}>
             <Route path="prescriptions" element={<PrescriptionsPage />} />
             <Route path="prescriptions/:id" element={<PrescriptionReviewPage />} />
+          </Route>
+          <Route element={<ScreenGate roles={CONSULTATION_ROLES} feature="appointments" />}>
             <Route path="appointments" element={<AppointmentsPage />} />
           </Route>
-          <Route element={<ScreenGate roles={ADMIN_ONLY} feature="consultations" />}>
+          <Route element={<ScreenGate roles={ADMIN_ONLY} feature="doctors" />}>
             <Route path="doctors" element={<DoctorsPage />} />
             <Route path="doctors/new" element={<DoctorFormPage />} />
             <Route path="doctors/edit/:id" element={<DoctorFormPage />} />

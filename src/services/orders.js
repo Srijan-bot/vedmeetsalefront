@@ -1,8 +1,11 @@
+import { makeNumberedId } from '@/lib/id';
+import { toPaise } from '@/lib/orders';
 import { supabase } from '@/lib/supabase';
 import { requireUser } from './auth';
 import { readAll, readByIds, unwrap, unwrapOr } from './query';
 
 const DUPLICATE_KEY = '23505';
+const NOT_AN_ID = '22P02';
 
 const WITH_ITEMS = `*,
   order_items (id, quantity, price, product_id, variant_id,
@@ -72,9 +75,16 @@ export const getUnpaidOrders = () =>
       .order('id'),
   );
 
-/** Null when the order does not exist or may not be seen. */
+/** Null when the order does not exist, may not be seen or could not be read. */
 export async function getOrder(id) {
   return unwrapOr(null, 'order', await supabase.from('orders').select('*').eq('id', id).single());
+}
+
+/** The same, but a broken connection throws, so that it does not look like an order that does not exist. */
+export async function findOrder(id) {
+  const { data, error } = await supabase.from('orders').select('*').eq('id', id).maybeSingle();
+  if (error?.code === NOT_AN_ID) return null;
+  return unwrap({ data, error });
 }
 
 /** An order's lines with each product's name and photos, and the size. */
@@ -96,21 +106,44 @@ export async function getOrderLines(orderId) {
   return unwrap(result);
 }
 
-/** A sale the shop made itself. `id` comes from the form, so sending it twice cannot make two orders. */
+/**
+ * A sale the shop made itself. `id` comes from the form, so sending it twice cannot make two orders.
+ * False when another sale was saved under this id first, such as by a colleague with the same WhatsApp order. That one is kept.
+ */
 export async function createOrder({ id, lines, ...order }) {
   const user = await requireUser();
   // An order without a user can be read by anyone, so it is kept under the staff member who recorded it.
   const { error } = await supabase.from('orders').insert({ ...order, id, user_id: user.id });
   if (error && error.code !== DUPLICATE_KEY) throw error;
+  if (error && (await getSavedLines(id)).length) return finishSavedOrder({ id, lines, order, user });
 
-  if (error) {
-    // An earlier attempt got through although its answer was lost: finish it instead of starting again.
-    const savedLines = unwrap(await supabase.from('order_items').select('id').eq('order_id', id));
-    if (savedLines.length) return;
-    await updateOrder(id, order);
-  }
-  unwrap(await supabase.from('order_items').insert(lines.map((line) => ({ ...line, order_id: id }))));
+  // Two people can save the same WhatsApp order at once. The lines that arrive first count.
+  const rows = lines.map((line, index) => ({ ...line, id: makeNumberedId(id, index), order_id: id }));
+  const result = await supabase.from('order_items').insert(rows);
+  if (result.error?.code === DUPLICATE_KEY) return finishSavedOrder({ id, lines, order, user });
+  unwrap(result);
+  if (error) await updateOrder(id, order);
   await addStatusHistory(id, null, order.status, user.id);
+  return true;
+}
+
+const getSavedLines = async (id) => unwrap(await supabase.from('order_items').select('variant_id, quantity, price').eq('order_id', id));
+
+const describeLines = (lines) => lines.map(({ variant_id: variantId, quantity, price }) => `${variantId} ${Number(quantity)} ${toPaise(Number(price))}`).sort().join();
+
+/** The order and its lines are there already. Is it this sale? One of our own that was cut short is finished here. */
+async function finishSavedOrder({ id, lines, order, user }) {
+  const [saved, savedLines, history] = await Promise.all([
+    supabase.from('orders').select('user_id, total_amount').eq('id', id).single().then(unwrap),
+    getSavedLines(id),
+    supabase.from('order_status_history').select('id').eq('order_id', id).limit(1).then(unwrap),
+  ]);
+  if (saved.user_id !== user.id || describeLines(savedLines) !== describeLines(lines)) return false;
+  // Its history is the last thing that is written, so with a history nothing is left to do.
+  if (history.length) return toPaise(saved.total_amount) === toPaise(order.total_amount);
+  await updateOrder(id, order);
+  await addStatusHistory(id, null, order.status, user.id);
+  return true;
 }
 
 /** A record for later. The order itself does not depend on it. */
@@ -127,11 +160,24 @@ export async function updateOrder(id, changes) {
   if (!rows.length) throw new Error('This account may not change orders.');
 }
 
+/**
+ * Moves an order on from the status it was read with. False when it has another one by now: a customer can confirm or
+ * cancel on WhatsApp while the order is open on a screen, and the later change must not hide the earlier one.
+ */
+export async function moveOrder(order, status, changes = {}) {
+  const user = await requireUser();
+  const rows = unwrap(await supabase.from('orders').update({ status, ...changes }).eq('id', order.id).eq('status', order.status).select('id'));
+  if (!rows.length) return false;
+  await addStatusHistory(order.id, order.status, status, user.id);
+  return true;
+}
+
 /** The tracking number is kept in the delivery_code column. */
 export async function updateOrderStatus(order, status, changes = {}) {
-  const user = await requireUser();
-  await updateOrder(order.id, { status, ...changes });
-  await addStatusHistory(order.id, order.status, status, user.id);
+  if (await moveOrder(order, status, changes)) return;
+  const now = await getOrder(order.id);
+  if (now && now.status !== order.status) throw new Error('This order was changed in the meantime. Reload the page to see how it is now.');
+  throw new Error('This account may not change orders.');
 }
 
 /** Every change of status, oldest first. */

@@ -11,6 +11,7 @@ Every exported function, component and constant. "Used in" counts the files that
 | `App()` | [App.jsx](../src/app/App.jsx) | 1 | - |
 | `ErrorBoundary` | [ErrorBoundary.jsx](../src/app/ErrorBoundary.jsx) | 1 | Last resort: shows a message instead of a blank page when rendering fails. |
 | `MaintenanceGate()` | [MaintenanceGate.jsx](../src/app/MaintenanceGate.jsx) | 1 | Replaces the public pages with a notice while the website is closed. |
+| `PageLanguage()` | [PageLanguage.jsx](../src/app/PageLanguage.jsx) | 1 | Tells browsers and screen readers which language the page is in. |
 | `ScrollToTop()` | [ScrollToTop.jsx](../src/app/ScrollToTop.jsx) | 1 | Starts every page at the top. |
 | `reloadAfterUpdate()` | [reloadAfterUpdate.js](../src/app/reloadAfterUpdate.js) | 1 | A new version of the website removes the old files. |
 
@@ -18,19 +19,20 @@ Every exported function, component and constant. "Used in" counts the files that
 
 | Name | File | Used in | Purpose |
 | --- | --- | --- | --- |
-| `Button({ variant, size, className, ...props })` | [Button.jsx](../src/components/Button.jsx) | 71 | variant: primary \| whatsapp \| secondary \| outline \| ghost \| link. |
+| `Button({ variant, size, className, ...props })` | [Button.jsx](../src/components/Button.jsx) | 81 | variant: primary \| whatsapp \| secondary \| outline \| ghost \| link. |
 | `LocationPicker({ onSelectAddress, onCancel })` | [LocationPicker.jsx](../src/components/LocationPicker.jsx) | 2 | Map with address search. |
-| `Modal({ title, onClose, className, children })` | [Modal.jsx](../src/components/Modal.jsx) | 8 | Dialog with a title bar: centred on wide screens, at the bottom of the screen on phones. |
-| `PageLoader({ text = 'Loading…' })` | [PageLoader.jsx](../src/components/PageLoader.jsx) | 2 | A whole screen that is still on its way. |
+| `Modal({ title, onClose, className, children })` | [Modal.jsx](../src/components/Modal.jsx) | 10 | Dialog with a title bar: centred on wide screens, at the bottom of the screen on phones. |
+| `PageLoader({ text = t('Loading…') })` | [PageLoader.jsx](../src/components/PageLoader.jsx) | 2 | A whole screen that is still on its way. |
 | `Pagination({ pages, noun })` | [Pagination.jsx](../src/components/Pagination.jsx) | 4 | Footer of a long list; nothing when it fits on one page. |
 | `Photo({ isMain = false, className = '', alt = '', ...props })` | [Photo.jsx](../src/components/Photo.jsx) | 6 | A photo that is downloaded when it comes near the screen, and fades in over its tile. |
 | `SearchBox({ value, onChange, placeholder, label = 'Search', className })` | [SearchBox.jsx](../src/components/SearchBox.jsx) | 11 | Search field with a button that clears it. |
-| `Skeleton({ label = 'Loading…', className, children })` | [Skeleton.jsx](../src/components/Skeleton.jsx) | 9 | Grey shapes in the place of content that is on its way. |
+| `Skeleton({ label = t('Loading…'), className, children })` | [Skeleton.jsx](../src/components/Skeleton.jsx) | 9 | Grey shapes in the place of content that is on its way. |
 | `Bone({ className })` | [Skeleton.jsx](../src/components/Skeleton.jsx) | 4 | One shape. |
 | `RowBones({ count = 6, hasPhoto = false })` | [Skeleton.jsx](../src/components/Skeleton.jsx) | 3 | Rows with a photo, two lines of text and a figure at the end. |
 | `PageSkeleton({ label })` | [Skeleton.jsx](../src/components/Skeleton.jsx) | 4 | A public page that is still being downloaded. |
+| `ThemeToggle({ toDark = 'Use dark colours', toLight = 'Use light colours', className })` | [ThemeToggle.jsx](../src/components/ThemeToggle.jsx) | 2 | Switches between light and dark colours. |
 | `Thumbnail({ src, className })` | [Thumbnail.jsx](../src/components/Thumbnail.jsx) | 14 | Small product photo, or a leaf when the product has none. |
-| `buttonClass({ variant = 'primary', size = 'default', className } = {})` | [buttonStyles.js](../src/components/buttonStyles.js) | 42 | Button styling for anything that is not a <button>, such as a Link. |
+| `buttonClass({ variant = 'primary', size = 'default', className } = {})` | [buttonStyles.js](../src/components/buttonStyles.js) | 46 | Button styling for anything that is not a <button>, such as a Link. |
 
 ## config
 
@@ -41,15 +43,14 @@ Every exported function, component and constant. "Used in" counts the files that
 | `getShareUrl` | [contact.js](../src/config/contact.js) | 1 | Opens WhatsApp with this message typed, to choose there who gets it. |
 | `getOrderMessage(orderItems, details, { hasPrescription = false } = {})` | [contact.js](../src/config/contact.js) | 2 | The message a shopper sends to order everything in their cart. |
 | `getPrescriptionMessage({ note, details })` | [contact.js](../src/config/contact.js) | 1 | The message that goes before the photo of a prescription. |
-| `getCallOrderUrl()` | [contact.js](../src/config/contact.js) | 8 | tel: link for ordering by phone. |
-| `getPhoneLabel()` | [contact.js](../src/config/contact.js) | 8 | The phone number spaced for reading: +91 81150 87103 |
 | `getProductUrl(productId)` | [contact.js](../src/config/contact.js) | 0 | Absolute URL of a product page, used inside the WhatsApp message. |
 | `getBlankOrderUrl()` | [contact.js](../src/config/contact.js) | 1 | WhatsApp link with an empty order form, for when the shop and its cart are closed. |
 | `getAvailabilityUrl` | [contact.js](../src/config/contact.js) | 1 | WhatsApp link to ask about a product that is not on sale at the moment. |
-| `getQuestionUrl` | [contact.js](../src/config/contact.js) | 6 | WhatsApp link for a question. |
+| `getQuestionUrl` | [contact.js](../src/config/contact.js) | 7 | WhatsApp link for a question. |
 | `env` | [env.js](../src/config/env.js) | 6 | The only file that reads import.meta.env. |
 | `FEATURES_KEY` | [features.js](../src/config/features.js) | 1 | Admin screens the shop does not need day to day. |
 | `EXTRA_SCREENS` | [features.js](../src/config/features.js) | 1 | - |
+| `isScreenOn(saved, key)` | [features.js](../src/config/features.js) | 1 | `saved` is the stored choice. |
 | `ROLES` | [roles.js](../src/config/roles.js) | 13 | Values stored in profiles.role. |
 | `ROLE_OPTIONS` | [roles.js](../src/config/roles.js) | 1 | Choices when giving someone a role, with what it lets them do. |
 | `getRoleLabel` | [roles.js](../src/config/roles.js) | 2 | - |
@@ -135,33 +136,33 @@ Every exported function, component and constant. "Used in" counts the files that
 | Name | File | Used in | Purpose |
 | --- | --- | --- | --- |
 | `CheckboxList({ label, hint, options, value, onChange, disabled, className })` | [CheckboxList.jsx](../src/features/admin/components/CheckboxList.jsx) | 2 | Pick any number of { id, name } options. |
-| `ChoiceButtons({ legend, options, value, onChange, className })` | [ChoiceButtons.jsx](../src/features/admin/components/ChoiceButtons.jsx) | 6 | A question with a few answers, as large buttons. |
+| `ChoiceButtons({ legend, options, value, onChange, className })` | [ChoiceButtons.jsx](../src/features/admin/components/ChoiceButtons.jsx) | 7 | A question with a few answers, as large buttons. |
 | `DateRangeFields({ startDate, endDate, onChange })` | [DateRangeFields.jsx](../src/features/admin/components/DateRangeFields.jsx) | 3 | Two date inputs. |
-| `DeleteButton({ label, onClick })` | [DeleteButton.jsx](../src/features/admin/components/DeleteButton.jsx) | 7 | - |
+| `DeleteButton({ label, onClick })` | [DeleteButton.jsx](../src/features/admin/components/DeleteButton.jsx) | 8 | - |
 | `FilterChips({ options, value, onChange, label, className })` | [FilterChips.jsx](../src/features/admin/components/FilterChips.jsx) | 12 | One choice out of a row of filters. |
-| `FormModal({ title, subtitle, submitLabel = 'Save', failure, save, onSaved, onClose, className, children })` | [FormModal.jsx](../src/features/admin/components/FormModal.jsx) | 13 | Dialog around a form. |
+| `FormModal({ title, subtitle, submitLabel = 'Save', failure, save, onSaved, onClose, className, children })` | [FormModal.jsx](../src/features/admin/components/FormModal.jsx) | 16 | Dialog around a form. |
 | `ImagePreview({ src, className })` | [ImagePreview.jsx](../src/features/admin/components/ImagePreview.jsx) | 3 | Shows the image behind a URL field. |
-| `PageHeader({ title, text, back, badge, children })` | [PageHeader.jsx](../src/features/admin/components/PageHeader.jsx) | 29 | Title of an admin screen. |
+| `PageHeader({ title, text, back, badge, children })` | [PageHeader.jsx](../src/features/admin/components/PageHeader.jsx) | 31 | Title of an admin screen. |
 | `PeriodPicker({ period, className })` | [PeriodPicker.jsx](../src/features/admin/components/PeriodPicker.jsx) | 4 | Ready-made periods next to two date fields. |
 | `PhotoField({ label, hint, value, onChange, className, previewClassName })` | [PhotoField.jsx](../src/features/admin/components/PhotoField.jsx) | 1 | One photo: a file picked from this device, or a link to one that is online. |
 | `RichTextEditor({ value, onChange, placeholder, className, modules = MODULES })` | [RichTextEditor.jsx](../src/features/admin/components/RichTextEditor.jsx) | 2 | Rich text editor. |
-| `Loading({ text, shape = 'list' })` | [ScreenState.jsx](../src/features/admin/components/ScreenState.jsx) | 28 | In place of a screen or a list while it loads, when it fails, and when there is nothing to show. |
-| `LoadFailed({ onRetry })` | [ScreenState.jsx](../src/features/admin/components/ScreenState.jsx) | 27 | - |
-| `Empty({ title, text, children })` | [ScreenState.jsx](../src/features/admin/components/ScreenState.jsx) | 30 | - |
+| `Loading({ text, shape = 'list' })` | [ScreenState.jsx](../src/features/admin/components/ScreenState.jsx) | 30 | In place of a screen or a list while it loads, when it fails, and when there is nothing to show. |
+| `LoadFailed({ onRetry })` | [ScreenState.jsx](../src/features/admin/components/ScreenState.jsx) | 29 | - |
+| `Empty({ title, text, children })` | [ScreenState.jsx](../src/features/admin/components/ScreenState.jsx) | 31 | - |
 | `Stepper({ value, onChange, name, min = 1, max = 9999 })` | [Stepper.jsx](../src/features/admin/components/Stepper.jsx) | 2 | A number with a button on each side. |
 | `SuggestInput({ options, onPick, onChange, onBlur, listLabel, className, ...input })` | [SuggestInput.jsx](../src/features/admin/components/SuggestInput.jsx) | 2 | A text field that offers known entries while typing. |
-| `Switch({ label, text, checked, disabled, onChange })` | [Switch.jsx](../src/features/admin/components/Switch.jsx) | 2 | An on/off setting that takes effect at once. |
-| `InputField({ label, hint, className, inputClassName, ...input })` | [fields.jsx](../src/features/admin/components/fields.jsx) | 20 | - |
-| `TextAreaField({ label, hint, className, ...textarea })` | [fields.jsx](../src/features/admin/components/fields.jsx) | 5 | - |
-| `SelectField({ label, hint, className, children, ...select })` | [fields.jsx](../src/features/admin/components/fields.jsx) | 8 | Pass the <option> elements as children. |
+| `Switch({ label, text, checked, disabled, onChange })` | [Switch.jsx](../src/features/admin/components/Switch.jsx) | 6 | An on/off setting that takes effect at once. |
+| `InputField({ label, hint, className, inputClassName, ...input })` | [fields.jsx](../src/features/admin/components/fields.jsx) | 23 | - |
+| `TextAreaField({ label, hint, className, ...textarea })` | [fields.jsx](../src/features/admin/components/fields.jsx) | 8 | - |
+| `SelectField({ label, hint, className, children, ...select })` | [fields.jsx](../src/features/admin/components/fields.jsx) | 9 | Pass the <option> elements as children. |
 | `LABEL` | [formStyles.js](../src/features/admin/components/formStyles.js) | 9 | Shared look of the admin screens, the same as the shop's. |
 | `INPUT` | [formStyles.js](../src/features/admin/components/formStyles.js) | 10 | - |
 | `HINT` | [formStyles.js](../src/features/admin/components/formStyles.js) | 5 | - |
-| `CARD` | [formStyles.js](../src/features/admin/components/formStyles.js) | 52 | - |
-| `CARD_TITLE` | [formStyles.js](../src/features/admin/components/formStyles.js) | 29 | - |
+| `CARD` | [formStyles.js](../src/features/admin/components/formStyles.js) | 62 | - |
+| `CARD_TITLE` | [formStyles.js](../src/features/admin/components/formStyles.js) | 39 | - |
 | `TABLE_HEAD` | [formStyles.js](../src/features/admin/components/formStyles.js) | 6 | On the row of a table's column titles. |
-| `ERROR_BOX` | [formStyles.js](../src/features/admin/components/formStyles.js) | 9 | - |
-| `NOTE_BOX` | [formStyles.js](../src/features/admin/components/formStyles.js) | 10 | - |
+| `ERROR_BOX` | [formStyles.js](../src/features/admin/components/formStyles.js) | 11 | - |
+| `NOTE_BOX` | [formStyles.js](../src/features/admin/components/formStyles.js) | 15 | - |
 | `AmountAndDate({ field, label = 'Amount (₹)' })` | [moneyFields.jsx](../src/features/admin/components/moneyFields.jsx) | 2 | Fields that every window about money has. |
 | `MethodField({ field, label = 'Paid by' })` | [moneyFields.jsx](../src/features/admin/components/moneyFields.jsx) | 2 | - |
 | `readAmount(text)` | [moneyForms.js](../src/features/admin/components/moneyForms.js) | 2 | A typed amount in rupees. |
@@ -187,14 +188,14 @@ Every exported function, component and constant. "Used in" counts the files that
 | --- | --- | --- | --- |
 | `FeedbackProvider({ children })` | [FeedbackProvider.jsx](../src/features/admin/feedback/FeedbackProvider.jsx) | 1 | - |
 | `FeedbackContext` | [feedbackContext.js](../src/features/admin/feedback/feedbackContext.js) | 1 | - |
-| `useFeedback` | [feedbackContext.js](../src/features/admin/feedback/feedbackContext.js) | 41 | Messages and questions, in place of the browser's alert and confirm boxes: notify(text) a short confirmation at the bottom of the screen notifyError(text) the same, for something that went wrong ask({ title, text, confirmLabel, cancelLabel, danger }) resolves to true or false |
+| `useFeedback` | [feedbackContext.js](../src/features/admin/feedback/feedbackContext.js) | 50 | Messages and questions, in place of the browser's alert and confirm boxes: notify(text) a short confirmation at the bottom of the screen notifyError(text) the same, for something that went wrong ask({ title, text, confirmLabel, cancelLabel, danger }) resolves to true or false |
 
 ## features/admin/home
 
 | Name | File | Used in | Purpose |
 | --- | --- | --- | --- |
 | `AdminHomePage()` | [AdminHomePage.jsx](../src/features/admin/home/AdminHomePage.jsx) | 1 | The first screen after signing in: what is waiting, how sales are going, and the latest orders. |
-| `getTasks({ orders, leads, variants, batches, suppliers })` | [homeTasks.js](../src/features/admin/home/homeTasks.js) | 1 | The work that is waiting, most urgent first: { path, count, label, note }. |
+| `getTasks({ orders, requests, leads, variants, batches, suppliers })` | [homeTasks.js](../src/features/admin/home/homeTasks.js) | 1 | The work that is waiting, most urgent first: { path, count, label, note }. |
 | `getMonthSales(orders, returns, now = new Date())` | [homeTasks.js](../src/features/admin/home/homeTasks.js) | 1 | Totals for this month so far, and for the same days of last month, to compare like with like. |
 | `describeChange({ current, previous })` | [homeTasks.js](../src/features/admin/home/homeTasks.js) | 1 | "₹2,400 more than by this day last month" |
 | `describeSales` | [homeTasks.js](../src/features/admin/home/homeTasks.js) | 1 | - |
@@ -240,10 +241,10 @@ Every exported function, component and constant. "Used in" counts the files that
 
 | Name | File | Used in | Purpose |
 | --- | --- | --- | --- |
-| `AdvanceModal({ order, balance, onClose })` | [AdvanceModal.jsx](../src/features/admin/orders/AdvanceModal.jsx) | 1 | Asks for money before the goods go out: a bill to print or save, and a WhatsApp message. |
+| `AdvanceModal({ order, balance, whatsapp, onClose, onChanged })` | [AdvanceModal.jsx](../src/features/admin/orders/AdvanceModal.jsx) | 1 | Asks for money before the goods go out: a bill to print or save, and a WhatsApp message. |
 | `BillCard({ order, invoiceNumber, onChanged })` | [BillCard.jsx](../src/features/admin/orders/BillCard.jsx) | 1 | The saved invoice of an order. |
 | `CustomerCard({ order, onChanged })` | [CustomerCard.jsx](../src/features/admin/orders/CustomerCard.jsx) | 1 | - |
-| `NextStepCard({ order, lines, taken, payment, onChanged })` | [NextStepCard.jsx](../src/features/admin/orders/NextStepCard.jsx) | 1 | What to do with the order now, with one main button. |
+| `NextStepCard({ order, lines, taken, payment, messages, whatsapp, onChanged })` | [NextStepCard.jsx](../src/features/admin/orders/NextStepCard.jsx) | 1 | What to do with the order now, with one main button. |
 | `OrderDetailsPage()` | [OrderDetailsPage.jsx](../src/features/admin/orders/OrderDetailsPage.jsx) | 1 | - |
 | `OrderItemsCard({ order, lines, taken, onChanged })` | [OrderItemsCard.jsx](../src/features/admin/orders/OrderItemsCard.jsx) | 1 | What was bought, what it cost, and whether it has left the stock count. |
 | `OrderList({ orders })` | [OrderList.jsx](../src/features/admin/orders/OrderList.jsx) | 2 | Orders as rows that open the order. |
@@ -251,17 +252,20 @@ Every exported function, component and constant. "Used in" counts the files that
 | `UnpaidBadge({ className })` | [OrderStatusBadge.jsx](../src/features/admin/orders/OrderStatusBadge.jsx) | 1 | - |
 | `OrderTabs()` | [OrderTabs.jsx](../src/features/admin/orders/OrderTabs.jsx) | 2 | The two parts of the orders screen. |
 | `OrdersPage()` | [OrdersPage.jsx](../src/features/admin/orders/OrdersPage.jsx) | 1 | - |
-| `PaymentCard({ order, payments, state, onChanged })` | [PaymentCard.jsx](../src/features/admin/orders/PaymentCard.jsx) | 1 | What was paid and what is still to come. |
-| `PaymentModal({ order, state, isRefund = false, onClose, onChanged })` | [PaymentModal.jsx](../src/features/admin/orders/PaymentModal.jsx) | 2 | Money received for an order, all of it or a part, or money given back. |
+| `PaymentCard({ order, payments, state, whatsapp, onChanged })` | [PaymentCard.jsx](../src/features/admin/orders/PaymentCard.jsx) | 1 | What was paid and what is still to come. |
+| `PaymentModal({ order, state, isRefund = false, whatsapp, onClose, onChanged })` | [PaymentModal.jsx](../src/features/admin/orders/PaymentModal.jsx) | 2 | Money received for an order, all of it or a part, or money given back. |
 | `SendOrderModal({ saving, onClose, onSubmit })` | [SendOrderModal.jsx](../src/features/admin/orders/SendOrderModal.jsx) | 1 | Asked when an order is sent. |
 | `ShippingCard({ order, lines })` | [ShippingCard.jsx](../src/features/admin/orders/ShippingCard.jsx) | 1 | Compares the estimated courier cost with what the customer paid for delivery. |
+| `SourceBadge({ source, className })` | [SourceBadge.jsx](../src/features/admin/orders/SourceBadge.jsx) | 4 | Where an order came from. |
 | `matchesSearch(order, search)` | [orderSearch.js](../src/features/admin/orders/orderSearch.js) | 2 | Finds an order by name, phone, order number or product. |
+| `matchesRequest(request, search)` | [orderSearch.js](../src/features/admin/orders/orderSearch.js) | 1 | The same for a WhatsApp order that is not recorded as a sale. |
 | `ReturnFormPage()` | [ReturnFormPage.jsx](../src/features/admin/orders/returns/ReturnFormPage.jsx) | 1 | /admin/orders/:orderId/return: which products came back. |
 | `ReturnsCard({ order, onChanged })` | [ReturnsCard.jsx](../src/features/admin/orders/returns/ReturnsCard.jsx) | 1 | What came back from an order, each time with its own return invoice. |
 | `ReturnsPage()` | [ReturnsPage.jsx](../src/features/admin/orders/returns/ReturnsPage.jsx) | 1 | The Returns tab of the orders screen: every return invoice, and what the returns did to the accounts. |
 | `NewSalePage()` | [NewSalePage.jsx](../src/features/admin/orders/sale/NewSalePage.jsx) | 1 | Records a sale agreed on WhatsApp, by phone or in person, and takes it out of stock. |
 | `ProductPicker({ variants, onPick, getPrice = getShopPrice, emptyText = 'No product on sale has that name.' })` | [ProductPicker.jsx](../src/features/admin/orders/sale/ProductPicker.jsx) | 2 | A list of products, one row per size. |
 | `SaleLines({ lines, onChange, onRemove })` | [SaleLines.jsx](../src/features/admin/orders/sale/SaleLines.jsx) | 1 | The products chosen so far, with their quantity and price. |
+| `SaleRequest({ requestId })` | [SaleRequest.jsx](../src/features/admin/orders/sale/SaleRequest.jsx) | 1 | Above a sale that comes from a WhatsApp order: what the customer asked for, and the prescription. |
 | `PAID` | [saleDraft.js](../src/features/admin/orders/sale/saleDraft.js) | 1 | What the customer has paid so far. |
 | `saleStorage` | [saleDraft.js](../src/features/admin/orders/sale/saleDraft.js) | 1 | - |
 | `openDraft(customer)` | [saleDraft.js](../src/features/admin/orders/sale/saleDraft.js) | 1 | The unfinished sale, or a new one. |
@@ -274,6 +278,16 @@ Every exported function, component and constant. "Used in" counts the files that
 | `toOrder(draft, lines)` | [saleDraft.js](../src/features/admin/orders/sale/saleDraft.js) | 1 | The rows to save. |
 | `toPayment(draft, total)` | [saleDraft.js](../src/features/admin/orders/sale/saleDraft.js) | 1 | The payment to write down with the sale, or null. |
 | `findProblem(draft, lines, total)` | [saleDraft.js](../src/features/admin/orders/sale/saleDraft.js) | 1 | What still has to be filled in, as { field, text }, or null. |
+| `ChatCard({ request, messages, isOn, onChanged })` | [ChatCard.jsx](../src/features/admin/orders/whatsapp/ChatCard.jsx) | 2 | The WhatsApp conversation about an order, with a box to answer. |
+| `FilesCard({ requestId, files, className })` | [FilesCard.jsx](../src/features/admin/orders/whatsapp/FilesCard.jsx) | 3 | Prescriptions a customer sent on WhatsApp. |
+| `RequestBadge({ request })` | [RequestBadge.jsx](../src/features/admin/orders/whatsapp/RequestBadge.jsx) | 2 | - |
+| `ProductsCard({ lines, variants })` | [RequestCards.jsx](../src/features/admin/orders/whatsapp/RequestCards.jsx) | 1 | What the customer asked for, next to what is in stock now. |
+| `CustomerDetails({ request })` | [RequestCards.jsx](../src/features/admin/orders/whatsapp/RequestCards.jsx) | 1 | - |
+| `WebsiteMessage({ text })` | [RequestCards.jsx](../src/features/admin/orders/whatsapp/RequestCards.jsx) | 1 | The cart of the website in the customer's own message, to compare with. |
+| `RequestList({ requests })` | [RequestList.jsx](../src/features/admin/orders/whatsapp/RequestList.jsx) | 1 | WhatsApp orders that staff still have to check, as rows above the recorded orders and in the same look. |
+| `RequestPage()` | [RequestPage.jsx](../src/features/admin/orders/whatsapp/RequestPage.jsx) | 1 | One order or question from WhatsApp, for staff to check before they record the sale. |
+| `TellCustomerButton({ order, whatsapp, onChanged })` | [TellCustomerButton.jsx](../src/features/admin/orders/whatsapp/TellCustomerButton.jsx) | 1 | Tells the customer how the order stands. |
+| `async tellAutomatically({ settings, orderId, key, amount, notifyError })` | [tellAutomatically.js](../src/features/admin/orders/whatsapp/tellAutomatically.js) | 3 | Sends the message that belongs to something staff just saved, when the owner switched it on. |
 
 ## features/admin/partners
 
@@ -339,7 +353,15 @@ Every exported function, component and constant. "Used in" counts the files that
 | `PhotosCard()` | [PhotosCard.jsx](../src/features/admin/settings/PhotosCard.jsx) | 1 | Makes the photos that are already in the shop small. |
 | `SettingsPage()` | [SettingsPage.jsx](../src/features/admin/settings/SettingsPage.jsx) | 1 | - |
 | `ShopDetailsForm({ settings })` | [ShopDetailsForm.jsx](../src/features/admin/settings/ShopDetailsForm.jsx) | 1 | Texts of the front page, and the company details in the website's footer and on invoices. |
+| `WhatsAppCard()` | [WhatsAppCard.jsx](../src/features/admin/settings/WhatsAppCard.jsx) | 1 | - |
 | `async shrinkShopPhotos(onProgress)` | [shrinkShopPhotos.js](../src/features/admin/settings/shrinkShopPhotos.js) | 1 | Gives every product photo a small copy and points the products at the copies. |
+| `AnswersCard({ settings, onSave })` | [AnswersCard.jsx](../src/features/admin/settings/whatsapp/AnswersCard.jsx) | 1 | Whom the website answers by itself, and how it says hello. |
+| `ConnectionCard({ isOn, isInstalled, onChange })` | [ConnectionCard.jsx](../src/features/admin/settings/whatsapp/ConnectionCard.jsx) | 1 | The main switch, and whether the WhatsApp server and the number are ready. |
+| `MessagesCard({ messages, onSave })` | [MessagesCard.jsx](../src/features/admin/settings/whatsapp/MessagesCard.jsx) | 1 | The messages about an order: their texts, and which ones go out by themselves. |
+| `QuestionModal({ question, others, onSave, onClose })` | [QuestionModal.jsx](../src/features/admin/settings/whatsapp/QuestionModal.jsx) | 1 | Adds or changes one question. |
+| `QuestionsCard({ questions, onSave })` | [QuestionsCard.jsx](../src/features/admin/settings/whatsapp/QuestionsCard.jsx) | 1 | What a customer is asked when they order in the chat. |
+| `TemplatesCard()` | [TemplatesCard.jsx](../src/features/admin/settings/whatsapp/TemplatesCard.jsx) | 1 | Meta's approval of the texts, which WhatsApp wants once a customer has been silent for 24 hours. |
+| `WhatsAppSettingsPage()` | [WhatsAppSettingsPage.jsx](../src/features/admin/settings/whatsapp/WhatsAppSettingsPage.jsx) | 1 | Taking orders on WhatsApp: the connection, what customers are asked, and what they are told. |
 
 ## features/admin/suppliers
 
@@ -406,7 +428,7 @@ Every exported function, component and constant. "Used in" counts the files that
 | `LoginPage()` | [LoginPage.jsx](../src/features/auth/LoginPage.jsx) | 1 | - |
 | `SignupPage()` | [SignupPage.jsx](../src/features/auth/SignupPage.jsx) | 1 | - |
 | `AuthContext` | [authContext.js](../src/features/auth/authContext.js) | 1 | - |
-| `useAuth` | [authContext.js](../src/features/auth/authContext.js) | 17 | { user, profile, loading, signIn, signUp, signOut, saveProfile, refreshProfile } `loading` is true until we know whether somebody is signed in. |
+| `useAuth` | [authContext.js](../src/features/auth/authContext.js) | 18 | { user, profile, loading, signIn, signUp, signOut, saveProfile, refreshProfile } `loading` is true until we know whether somebody is signed in. |
 
 ## features/inventory/components
 
@@ -514,8 +536,8 @@ Every exported function, component and constant. "Used in" counts the files that
 | `ProductGrid({ products, columns = 'md:grid-cols-3 lg:grid-cols-4' })` | [ProductGrid.jsx](../src/features/storefront/ProductGrid.jsx) | 2 | Products, then a tile for people who did not find theirs. |
 | `ProductGridSkeleton({ count = 8, columns = 'md:grid-cols-3 lg:grid-cols-4' })` | [ProductGrid.jsx](../src/features/storefront/ProductGrid.jsx) | 2 | - |
 | `SectionHeader({ id, title, text, linkTo, linkLabel, children })` | [SectionHeader.jsx](../src/features/storefront/SectionHeader.jsx) | 5 | Heading of a page section with an optional link on the right. |
-| `WhatsAppIcon({ className })` | [WhatsAppIcon.jsx](../src/features/storefront/WhatsAppIcon.jsx) | 14 | The WhatsApp logo, in the colour of the text around it. |
-| `loadCatalog` | [catalog.js](../src/features/storefront/catalog.js) | 1 | The catalogue straight from the database, or from less than a minute ago. |
+| `WhatsAppIcon({ className })` | [WhatsAppIcon.jsx](../src/features/storefront/WhatsAppIcon.jsx) | 16 | The WhatsApp logo, in the colour of the text around it. |
+| `loadCatalog` | [catalog.js](../src/features/storefront/catalog.js) | 2 | The catalogue straight from the database, or from less than a minute ago. |
 | `useCatalog` | [catalog.js](../src/features/storefront/catalog.js) | 6 | - |
 | `useStore` | [catalog.js](../src/features/storefront/catalog.js) | 4 | - |
 
@@ -529,7 +551,7 @@ Every exported function, component and constant. "Used in" counts the files that
 | `CartPage()` | [CartPage.jsx](../src/features/storefront/cart/CartPage.jsx) | 1 | Everything the shopper wants, their address, and the button that sends both on WhatsApp. |
 | `CartSummary({ items, hasPrescription, isOpened, onSent })` | [CartSummary.jsx](../src/features/storefront/cart/CartSummary.jsx) | 1 | What the order costs, and the button that sends it. |
 | `DeliveryForm({ form: { values, change, field }, problems })` | [DeliveryForm.jsx](../src/features/storefront/cart/DeliveryForm.jsx) | 2 | Who receives the order and where. |
-| `QuantityPicker({ value, onChange, min = 1, label = 'Quantity', className })` | [QuantityPicker.jsx](../src/features/storefront/cart/QuantityPicker.jsx) | 3 | How many to order, between a minus and a plus button. |
+| `QuantityPicker({ value, onChange, min = 1, label = t('Quantity'), className })` | [QuantityPicker.jsx](../src/features/storefront/cart/QuantityPicker.jsx) | 3 | How many to order, between a minus and a plus button. |
 | `MAX_QUANTITY` | [cart.js](../src/features/storefront/cart/cart.js) | 1 | - |
 | `setCartQuantity(productId, variantId = null, quantity)` | [cart.js](../src/features/storefront/cart/cart.js) | 2 | Puts exactly this many in the cart. |
 | `addToCart` | [cart.js](../src/features/storefront/cart/cart.js) | 2 | - |
@@ -557,13 +579,20 @@ Every exported function, component and constant. "Used in" counts the files that
 | `HeroSection({ products, loading })` | [HeroSection.jsx](../src/features/storefront/home/HeroSection.jsx) | 1 | Headline from the admin Settings page beside photos of three products that can be opened. |
 | `HomePage()` | [HomePage.jsx](../src/features/storefront/home/HomePage.jsx) | 1 | - |
 | `HowToOrder({ product })` | [HowToOrder.jsx](../src/features/storefront/home/HowToOrder.jsx) | 1 | How ordering works, beside the message a shopper really sends for `product`. |
-| `ProductSlider({ title, items, viewAllTo })` | [ProductSlider.jsx](../src/features/storefront/home/ProductSlider.jsx) | 1 | Swipeable row of products with arrows and screen reader announcements. |
+| `ProductSlider({ title: englishTitle, items, viewAllTo })` | [ProductSlider.jsx](../src/features/storefront/home/ProductSlider.jsx) | 1 | Swipeable row of products with arrows and screen reader announcements. |
 | `TrustStrip()` | [TrustStrip.jsx](../src/features/storefront/home/TrustStrip.jsx) | 1 | The three things people ask before ordering medicine from a new shop. |
 | `PAGE_SIZE` | [homeSections.js](../src/features/storefront/home/homeSections.js) | 1 | Products shown on the home page before "See all". |
 | `getHeroProducts(products)` | [homeSections.js](../src/features/storefront/home/homeSections.js) | 2 | Products with a styled photo for the hero: in stock first, and from different categories where possible. |
 | `getCategoryTiles(categories, products)` | [homeSections.js](../src/features/storefront/home/homeSections.js) | 1 | Each category with the photo of one of its products, using a different product each time where possible. |
 | `getSliders(products)` | [homeSections.js](../src/features/storefront/home/homeSections.js) | 1 | Sliders above the product grid: discounts when there are a few, then the most reviewed products once the catalogue is too big for the grid to show all of it. |
 | `useCarousel({ itemCount, onSettle })` | [useCarousel.js](../src/features/storefront/home/useCarousel.js) | 1 | Pages through a horizontally scrolling track that uses CSS scroll snap. |
+
+## features/storefront/language
+
+| Name | File | Used in | Purpose |
+| --- | --- | --- | --- |
+| `LanguageButton()` | [LanguageButton.jsx](../src/features/storefront/language/LanguageButton.jsx) | 1 | In the header: shows the other language, and switches to it. |
+| `LanguageChoice()` | [LanguageChoice.jsx](../src/features/storefront/language/LanguageChoice.jsx) | 1 | Asks for a language on the first visit, and keeps the account of a signed-in person and this device on the same one: whichever was chosen last goes to the other. |
 
 ## features/storefront/layout
 
@@ -572,6 +601,7 @@ Every exported function, component and constant. "Used in" counts the files that
 | `AccountMenu()` | [AccountMenu.jsx](../src/features/storefront/layout/AccountMenu.jsx) | 1 | Desktop: a login link, or the signed-in person's menu. |
 | `CategoryNav({ categories })` | [CategoryNav.jsx](../src/features/storefront/layout/CategoryNav.jsx) | 1 | Desktop: the row of links under the header. |
 | `DesktopSearch({ query, onQueryChange, onSubmit, onClose })` | [DesktopSearch.jsx](../src/features/storefront/layout/DesktopSearch.jsx) | 1 | - |
+| `DisplayChoices()` | [DisplayChoices.jsx](../src/features/storefront/layout/DisplayChoices.jsx) | 1 | The phone menu's choices for how the website looks: its language and its colours. |
 | `Footer()` | [Footer.jsx](../src/features/storefront/layout/Footer.jsx) | 1 | - |
 | `MobileMenu({ categories, onClose })` | [MobileMenu.jsx](../src/features/storefront/layout/MobileMenu.jsx) | 1 | Full-screen menu on phones. |
 | `MobileSearch({ query, onQueryChange, onSubmit, onClose, categories })` | [MobileSearch.jsx](../src/features/storefront/layout/MobileSearch.jsx) | 1 | Full-screen search on phones. |
@@ -627,11 +657,26 @@ Every exported function, component and constant. "Used in" counts the files that
 
 | Name | File | Used in | Purpose |
 | --- | --- | --- | --- |
-| `useAsyncData(loader, initialData = null)` | [useAsyncData.js](../src/hooks/useAsyncData.js) | 48 | Loads data when the component mounts and again whenever `loader` changes. |
-| `useForm(initialValues)` | [useForm.js](../src/hooks/useForm.js) | 19 | State of a form. |
+| `useAsyncData(loader, initialData = null)` | [useAsyncData.js](../src/hooks/useAsyncData.js) | 52 | Loads data when the component mounts and again whenever `loader` changes. |
+| `useForm(initialValues)` | [useForm.js](../src/hooks/useForm.js) | 24 | State of a form. |
 | `usePagination(items, pageSize, filter)` | [usePagination.js](../src/hooks/usePagination.js) | 4 | Splits a list into pages. |
+| `useQuietRefresh(refresh, isActive, { everyMs = 15000, merge } = {})` | [useQuietRefresh.js](../src/hooks/useQuietRefresh.js) | 3 | Loads again every few seconds while something is awaited, and swaps the new data in without a loading screen. |
 | `useScrollLock()` | [useScrollLock.js](../src/hooks/useScrollLock.js) | 5 | Stops the page behind a full-screen panel from scrolling while the panel is open. |
 | `useSharedData(shared, empty)` | [useSharedData.js](../src/hooks/useSharedData.js) | 1 | Data made with lib/sharedData.js. |
+
+## i18n
+
+| Name | File | Used in | Purpose |
+| --- | --- | --- | --- |
+| `hasHindi` | [hindiSearch.js](../src/i18n/hindiSearch.js) | 1 | - |
+| `matchesHindi(product, query)` | [hindiSearch.js](../src/i18n/hindiSearch.js) | 2 | Whether a search typed in Hindi is in the Hindi name, description or benefits of a product. |
+| `LANGUAGES` | [language.js](../src/i18n/language.js) | 1 | - |
+| `async startLanguage()` | [language.js](../src/i18n/language.js) | 1 | Called once, before the first page is drawn. |
+| `async setLanguage(language, chosenAt = getChoiceTime())` | [language.js](../src/i18n/language.js) | 3 | Shows the website in this language from now on, and remembers it on this device. |
+| `useLanguageChoice` | [language.js](../src/i18n/language.js) | 1 | { language, chosenAt } |
+| `useLanguage` | [language.js](../src/i18n/language.js) | 4 | - |
+| `t(text, values)` | [language.js](../src/i18n/language.js) | 57 | This text in the shopper's language. |
+| `sayWhen` | [language.js](../src/i18n/language.js) | 3 | "Today, 2:30 pm" or "28 Dec 2026" |
 
 ## lib
 
@@ -643,7 +688,8 @@ Every exported function, component and constant. "Used in" counts the files that
 | `splitGst(gst, isOtherState)` | [bill.js](../src/lib/bill.js) | 4 | Within a state, half goes to the centre and half to the state. |
 | `getTaxSummary(lines, isOtherState)` | [bill.js](../src/lib/bill.js) | 2 | One row for each HSN code and rate. |
 | `buildBill({ order, company, buyer = getBuyer(order), items })` | [bill.js](../src/lib/bill.js) | 2 | Everything a bill prints besides names and dates. |
-| `cn(...inputs)` | [cn.js](../src/lib/cn.js) | 101 | Joins class names and lets later Tailwind utilities win over earlier ones. |
+| `cn(...inputs)` | [cn.js](../src/lib/cn.js) | 115 | Joins class names and lets later Tailwind utilities win over earlier ones. |
+| `withoutPhone` | [contactLine.js](../src/lib/contactLine.js) | 2 | The company's contact line without its phone number: "support@… \| +91…" becomes "support@…". |
 | `parsePoint(value)` | [coordinates.js](../src/lib/coordinates.js) | 0 | Reads a point stored as "(lng,lat)" text, a { x, y } object or a [lng, lat] array. |
 | `getDistanceKm(from, to)` | [coordinates.js](../src/lib/coordinates.js) | 1 | Straight-line distance (haversine). |
 | `getMapsUrl(value)` | [coordinates.js](../src/lib/coordinates.js) | 1 | Google Maps link, or null when there is no point. |
@@ -653,13 +699,14 @@ Every exported function, component and constant. "Used in" counts the files that
 | `findByPhone(customers, phone)` | [customers.js](../src/lib/customers.js) | 1 | The customer with this full number, or undefined. |
 | `findByName(customers, name)` | [customers.js](../src/lib/customers.js) | 1 | The customer with exactly this name. |
 | `makeDraftStorage(key, makeDraft)` | [draftStorage.js](../src/lib/draftStorage.js) | 2 | Keeps a long form while the staff member looks something up, or reloads the page. |
+| `fade(change)` | [fade.js](../src/lib/fade.js) | 2 | Makes a change to the whole page, such as another theme or language, and fades from the old look to the new one. |
 | `formatPrice` | [format.js](../src/lib/format.js) | 6 | Whole rupees with Indian digit groups, for shop prices: ₹4,560 |
-| `formatMoney(value)` | [format.js](../src/lib/format.js) | 43 | Paise only when there are some, for the admin: ₹4,560 or ₹4,560.50 |
+| `formatMoney(value)` | [format.js](../src/lib/format.js) | 47 | Paise only when there are some, for the admin: ₹4,560 or ₹4,560.50 |
 | `formatSigned` | [format.js](../src/lib/format.js) | 7 | For sums that can go below zero: −₹40 |
 | `formatAmount` | [format.js](../src/lib/format.js) | 4 | Two decimals, for invoices and accounts: ₹399.00 |
-| `shortId` | [format.js](../src/lib/format.js) | 20 | The first 8 characters of an order's id, as shown to customers. |
-| `formatDate` | [format.js](../src/lib/format.js) | 22 | 28 Dec 2026 |
-| `formatWhen(value)` | [format.js](../src/lib/format.js) | 7 | "Today, 2:30 pm", "Yesterday, 2:30 pm" or "24 Dec 2026" |
+| `shortId` | [format.js](../src/lib/format.js) | 25 | The first 8 characters of an order's id, as shown to customers. |
+| `formatDate` | [format.js](../src/lib/format.js) | 21 | 28 Dec 2026 |
+| `formatWhen(value, words = {})` | [format.js](../src/lib/format.js) | 11 | "Today, 2:30 pm", "Yesterday, 2:30 pm" or "24 Dec 2026". |
 | `toDateInput(date)` | [format.js](../src/lib/format.js) | 19 | Date in local time for a date field: 2026-12-28 |
 | `dayToIso` | [format.js](../src/lib/format.js) | 4 | A date field as a point in time. |
 | `countOf` | [format.js](../src/lib/format.js) | 31 | "1 unit", "3 units" |
@@ -674,13 +721,14 @@ Every exported function, component and constant. "Used in" counts the files that
 | `getSellerState` | [gst.js](../src/lib/gst.js) | 3 | The seller's state, from the GST number or the address in Settings. |
 | `getBuyer(order)` | [gst.js](../src/lib/gst.js) | 5 | Details for a business bill are kept with the order, in its shipping_address column: { state, gstin, business_name }. |
 | `getBuyerState` | [gst.js](../src/lib/gst.js) | 2 | Where the goods go. |
-| `makeId()` | [id.js](../src/lib/id.js) | 6 | A new uuid, made before saving so that sending the same thing twice cannot store it twice. |
+| `makeId()` | [id.js](../src/lib/id.js) | 7 | A new uuid, made before saving so that sending the same thing twice cannot store it twice. |
+| `makeNumberedId` | [id.js](../src/lib/id.js) | 2 | The id of the first, second, third… row that belongs to something, made from that thing's own id. |
 | `EXPIRY_WARNING_DAYS` | [inventory.js](../src/lib/inventory.js) | 3 | Batches that expire within this many days are pointed out. |
 | `getMinStock` | [inventory.js](../src/lib/inventory.js) | 4 | - |
-| `getStock` | [inventory.js](../src/lib/inventory.js) | 7 | - |
+| `getStock` | [inventory.js](../src/lib/inventory.js) | 8 | - |
 | `isSoldOut` | [inventory.js](../src/lib/inventory.js) | 1 | - |
 | `isLowStock` | [inventory.js](../src/lib/inventory.js) | 1 | At or below the minimum. |
-| `getSizeName` | [inventory.js](../src/lib/inventory.js) | 6 | A size's name, or '' when it only says "Standard". |
+| `getSizeName` | [inventory.js](../src/lib/inventory.js) | 7 | A size's name, or '' when it only says "Standard". |
 | `getItemName` | [inventory.js](../src/lib/inventory.js) | 8 | "Neem Soap, 100 g" for a variant row that carries its product as `products`. |
 | `daysFromNow(days)` | [inventory.js](../src/lib/inventory.js) | 3 | - |
 | `expiresBefore` | [inventory.js](../src/lib/inventory.js) | 0 | - |
@@ -693,6 +741,8 @@ Every exported function, component and constant. "Used in" counts the files that
 | `readTag` | [ledger.js](../src/lib/ledger.js) | 3 | What is written after "bill:", "gst:" and so on. |
 | `readJsonTag(entry, name)` | [ledger.js](../src/lib/ledger.js) | 2 | A tag that holds several details. |
 | `jsonTag` | [ledger.js](../src/lib/ledger.js) | 2 | - |
+| `ORDER_SOURCES` | [orderSource.js](../src/lib/orderSource.js) | 2 | Where an order came from. |
+| `getOrderSource({ shipping_address: saved })` | [orderSource.js](../src/lib/orderSource.js) | 2 | One of ORDER_SOURCES, or null for older orders that nobody marked. |
 | `getStatusLabel` | [orders.js](../src/lib/orders.js) | 6 | - |
 | `isNew` | [orders.js](../src/lib/orders.js) | 5 | - |
 | `isToSend` | [orders.js](../src/lib/orders.js) | 4 | - |
@@ -704,15 +754,15 @@ Every exported function, component and constant. "Used in" counts the files that
 | `isUnpaid` | [orders.js](../src/lib/orders.js) | 3 | - |
 | `getNextStep(order)` | [orders.js](../src/lib/orders.js) | 1 | What usually happens next: the status to move to, and the words on the button. |
 | `PAYMENT_METHODS` | [orders.js](../src/lib/orders.js) | 6 | - |
-| `getCustomerName` | [orders.js](../src/lib/orders.js) | 12 | - |
+| `getCustomerName` | [orders.js](../src/lib/orders.js) | 13 | - |
 | `splitName(name)` | [orders.js](../src/lib/orders.js) | 2 | The database keeps two names; the form asks for one. |
-| `DELIVERY_CHARGE` | [orders.js](../src/lib/orders.js) | 2 | What a shopper pays for delivery, in rupees. |
-| `toPaise` | [orders.js](../src/lib/orders.js) | 16 | Rounds to whole paise. |
-| `getItemsTotal` | [orders.js](../src/lib/orders.js) | 0 | - |
+| `DELIVERY_CHARGE` | [orders.js](../src/lib/orders.js) | 3 | What a shopper pays for delivery, in rupees. |
+| `toPaise` | [orders.js](../src/lib/orders.js) | 17 | Rounds to whole paise. |
+| `getItemsTotal` | [orders.js](../src/lib/orders.js) | 1 | - |
 | `getIncludedGst` | [orders.js](../src/lib/orders.js) | 2 | Shop prices already contain GST. |
 | `getSaleTotals({ lines, delivery, discount })` | [orders.js](../src/lib/orders.js) | 3 | What the customer pays, and the GST inside it. |
-| `describeTotals(order, lines)` | [orders.js](../src/lib/orders.js) | 3 | The amounts of a saved order, for the order page and the invoice. |
-| `toWhatsAppNumber(phone)` | [orders.js](../src/lib/orders.js) | 9 | Indian numbers get their country code: "98765 43210" becomes "919876543210". |
+| `describeTotals(order, lines)` | [orders.js](../src/lib/orders.js) | 4 | The amounts of a saved order, for the order page and the invoice. |
+| `toWhatsAppNumber(phone)` | [orders.js](../src/lib/orders.js) | 10 | Indian numbers get their country code: "98765 43210" becomes "919876543210". |
 | `getStatusMessage(order, { orderNumber, total })` | [orders.js](../src/lib/orders.js) | 1 | The message a customer gets at each stage. |
 | `getPaymentState(order, payments = [])` | [payments.js](../src/lib/payments.js) | 6 | `order.returns`, when there are any, lower what the customer has to pay: `due`. |
 | `groupPayments(payments)` | [payments.js](../src/lib/payments.js) | 2 | Payments by order: Map of order id to its rows. |
@@ -724,8 +774,8 @@ Every exported function, component and constant. "Used in" counts the files that
 | `getPackSize` | [products.js](../src/lib/products.js) | 4 | What the pack holds, such as "100 ml". |
 | `tidyProduct` | [products.js](../src/lib/products.js) | 2 | Names and brands are often saved with stray spaces around them. |
 | `getPhotos(product)` | [products.js](../src/lib/products.js) | 10 | Photos are uploaded in this order: pack shot, styled shots, printed label. |
-| `splitItems(text)` | [products.js](../src/lib/products.js) | 1 | Splits text typed as lines or bullets into items. |
-| `stripHtml(value)` | [products.js](../src/lib/products.js) | 4 | - |
+| `splitItems(text)` | [products.js](../src/lib/products.js) | 2 | Splits text typed as lines or bullets into items. |
+| `stripHtml(value)` | [products.js](../src/lib/products.js) | 5 | - |
 | `getProductStock({ product_variants: sizes, stock_quantity: ownStock })` | [products.js](../src/lib/products.js) | 2 | Units of all sizes together. |
 | `getGstRate` | [products.js](../src/lib/products.js) | 5 | GST percentage of a size. |
 | `toOfferColumns(price, percentage)` | [products.js](../src/lib/products.js) | 3 | The offer columns that products and sizes both have. |
@@ -764,7 +814,8 @@ Every exported function, component and constant. "Used in" counts the files that
 | `getCartItems(lines, products)` | [shopOrder.js](../src/lib/shopOrder.js) | 1 | Cart lines with today's names and prices. |
 | `getOrderTotals(orderItems)` | [shopOrder.js](../src/lib/shopOrder.js) | 2 | { items, delivery, total, gst, gstByRate, hasUnpriced }. |
 | `async shrinkPhoto(file)` | [shrinkPhoto.js](../src/lib/shrinkPhoto.js) | 3 | A smaller copy of a photo for the shop: usually a tenth of the size and no difference to the eye. |
-| `supabase` | [supabase.js](../src/lib/supabase.js) | 27 | - |
+| `isStaffPath` | [staffPath.js](../src/lib/staffPath.js) | 3 | Pages for staff, and bills: always in English, and without the shop's header. |
+| `supabase` | [supabase.js](../src/lib/supabase.js) | 28 | - |
 | `getSupplierKey` | [suppliers.js](../src/lib/suppliers.js) | 1 | The same supplier has the same key, however the name was typed. |
 | `getSupplierPath` | [suppliers.js](../src/lib/suppliers.js) | 4 | - |
 | `getBillPath` | [suppliers.js](../src/lib/suppliers.js) | 3 | - |
@@ -785,6 +836,38 @@ Every exported function, component and constant. "Used in" counts the files that
 | `getStatement({ bills, payments, returns })` | [suppliers.js](../src/lib/suppliers.js) | 1 | Bills, payments and goods sent back in one list, newest first, with what was owed after each. |
 | `STATEMENT_HEADERS` | [suppliers.js](../src/lib/suppliers.js) | 1 | - |
 | `toStatementCsv` | [suppliers.js](../src/lib/suppliers.js) | 1 | - |
+| `setTheme(theme)` | [theme.js](../src/lib/theme.js) | 2 | - |
+| `useTheme` | [theme.js](../src/lib/theme.js) | 3 | 'light' or 'dark' |
+| `QUESTION_TYPES` | [whatsappQuestions.js](../src/lib/whatsappQuestions.js) | 1 | The questions a customer gets when they order in the WhatsApp chat. |
+| `getQuestionType` | [whatsappQuestions.js](../src/lib/whatsappQuestions.js) | 2 | - |
+| `MAX_OPTIONS` | [whatsappQuestions.js](../src/lib/whatsappQuestions.js) | 0 | WhatsApp shows ten rows in a list at most, and one of them is "Skip". |
+| `MAX_OPTION_LENGTH` | [whatsappQuestions.js](../src/lib/whatsappQuestions.js) | 0 | - |
+| `MAX_QUESTION_LENGTH` | [whatsappQuestions.js](../src/lib/whatsappQuestions.js) | 0 | - |
+| `DEFAULT_QUESTIONS` | [whatsappQuestions.js](../src/lib/whatsappQuestions.js) | 0 | - |
+| `toQuestions(saved)` | [whatsappQuestions.js](../src/lib/whatsappQuestions.js) | 1 | The saved questions, made safe to use: a missing part gets a sensible value. |
+| `makeKey(label, questions)` | [whatsappQuestions.js](../src/lib/whatsappQuestions.js) | 1 | A field name made from the label, such as "delivery_time", that no other question has yet. |
+| `findQuestionProblem(question, others)` | [whatsappQuestions.js](../src/lib/whatsappQuestions.js) | 1 | What is wrong with one question, or null. |
+| `findListProblem(questions)` | [whatsappQuestions.js](../src/lib/whatsappQuestions.js) | 1 | What is wrong with the list as a whole, or null. |
+| `readAnswers(answers)` | [whatsappQuestions.js](../src/lib/whatsappQuestions.js) | 1 | What the answers mean for the order. |
+| `isUnfinished` | [whatsappRequests.js](../src/lib/whatsappRequests.js) | 2 | The customer has not finished answering the questions. |
+| `isWaiting` | [whatsappRequests.js](../src/lib/whatsappRequests.js) | 2 | Ready for staff to check. |
+| `isClosed` | [whatsappRequests.js](../src/lib/whatsappRequests.js) | 4 | - |
+| `isQuestion` | [whatsappRequests.js](../src/lib/whatsappRequests.js) | 2 | - |
+| `getRequestLineName` | [whatsappRequests.js](../src/lib/whatsappRequests.js) | 1 | "Triphala Juice (500 ml)" |
+| `describeRequestLines` | [whatsappRequests.js](../src/lib/whatsappRequests.js) | 2 | - |
+| `getRequestCustomer({ answers, contact })` | [whatsappRequests.js](../src/lib/whatsappRequests.js) | 3 | Who asks, by what they answered or else by their WhatsApp profile. |
+| `toSaleStart(request)` | [whatsappRequests.js](../src/lib/whatsappRequests.js) | 1 | What New sale starts with. |
+| `ANSWER_CHOICES` | [whatsappSettings.js](../src/lib/whatsappSettings.js) | 1 | Whom the shop answers by itself. |
+| `toWhatsAppSettings(saved)` | [whatsappSettings.js](../src/lib/whatsappSettings.js) | 1 | The saved settings, with a sensible value for everything that is missing. |
+| `MESSAGES` | [whatsappTexts.js](../src/lib/whatsappTexts.js) | 2 | The messages a customer gets about an order. |
+| `getMessageInfo` | [whatsappTexts.js](../src/lib/whatsappTexts.js) | 1 | - |
+| `PLACEHOLDERS` | [whatsappTexts.js](../src/lib/whatsappTexts.js) | 1 | What can stand between { } in a text. |
+| `getPlaceholders` | [whatsappTexts.js](../src/lib/whatsappTexts.js) | 0 | The placeholders of a text in order, without repeats. |
+| `fillText(text, values)` | [whatsappTexts.js](../src/lib/whatsappTexts.js) | 2 | Puts the details into a text. |
+| `findTextProblem(key, text)` | [whatsappTexts.js](../src/lib/whatsappTexts.js) | 1 | What is wrong with a text the owner typed, or null. |
+| `getOrderDetails(order, lines, { received = 0 } = {})` | [whatsappTexts.js](../src/lib/whatsappTexts.js) | 0 | The products, amounts and address of an order, as the customer gets them. |
+| `getOrderValues` | [whatsappTexts.js](../src/lib/whatsappTexts.js) | 1 | The values for fillText that every order has. |
+| `getStatusEvent` | [whatsappTexts.js](../src/lib/whatsappTexts.js) | 2 | The message that belongs to an order's status, or undefined. |
 | `amountInWords(amount)` | [words.js](../src/lib/words.js) | 3 | "Rupees one lakh two thousand and fifty paise only", as written on Indian bills. |
 
 ## services
@@ -813,6 +896,8 @@ Every exported function, component and constant. "Used in" counts the files that
 | `signUp` | [auth.js](../src/services/auth.js) | 1 | - |
 | `signIn` | [auth.js](../src/services/auth.js) | 2 | - |
 | `signOut` | [auth.js](../src/services/auth.js) | 2 | - |
+| `getAccountLanguage(user)` | [auth.js](../src/services/auth.js) | 2 | The language somebody chose for the website, kept with their login: { language, chosenAt }, or null. |
+| `async saveAccountLanguage(language, chosenAt)` | [auth.js](../src/services/auth.js) | 2 | - |
 | `onUserChange(callback)` | [auth.js](../src/services/auth.js) | 2 | Calls back with the user (or null) now and on every sign-in or sign-out. |
 | `async getBlogs()` | [blogs.js](../src/services/blogs.js) | 2 | - |
 | `async getBlog(id)` | [blogs.js](../src/services/blogs.js) | 1 | - |
@@ -857,11 +942,13 @@ Every exported function, component and constant. "Used in" counts the files that
 | `getOrdersById` | [orders.js](../src/services/orders.js) | 1 | These orders, without their lines. |
 | `getReturnedOrders` | [orders.js](../src/services/orders.js) | 1 | Orders marked as returned, newest first. |
 | `getUnpaidOrders` | [orders.js](../src/services/orders.js) | 1 | Orders that are not marked as paid, without cancelled and returned ones. |
-| `async getOrder(id)` | [orders.js](../src/services/orders.js) | 4 | Null when the order does not exist or may not be seen. |
+| `async getOrder(id)` | [orders.js](../src/services/orders.js) | 3 | Null when the order does not exist, may not be seen or could not be read. |
+| `async findOrder(id)` | [orders.js](../src/services/orders.js) | 1 | The same, but a broken connection throws, so that it does not look like an order that does not exist. |
 | `async getOrderItems(orderId)` | [orders.js](../src/services/orders.js) | 1 | An order's lines with each product's name and photos, and the size. |
-| `async getOrderLines(orderId)` | [orders.js](../src/services/orders.js) | 1 | An order's lines with the stock, size and tax details that staff need. |
+| `async getOrderLines(orderId)` | [orders.js](../src/services/orders.js) | 3 | An order's lines with the stock, size and tax details that staff need. |
 | `async createOrder({ id, lines, ...order })` | [orders.js](../src/services/orders.js) | 1 | A sale the shop made itself. |
 | `async updateOrder(id, changes)` | [orders.js](../src/services/orders.js) | 3 | Saves changes and reports when the database silently refused them. |
+| `async moveOrder(order, status, changes = {})` | [orders.js](../src/services/orders.js) | 0 | Moves an order on from the status it was read with. |
 | `async updateOrderStatus(order, status, changes = {})` | [orders.js](../src/services/orders.js) | 2 | The tracking number is kept in the delivery_code column. |
 | `async getStatusHistory(orderId)` | [orders.js](../src/services/orders.js) | 1 | Every change of status, oldest first. |
 | `async getOrderPayments(orderId)` | [payments.js](../src/services/payments.js) | 3 | Oldest first. |
@@ -898,7 +985,7 @@ Every exported function, component and constant. "Used in" counts the files that
 | `async sendGoodsBack({ id, bill, chosen, date, note })` | [purchases.js](../src/services/purchases.js) | 1 | Goods that go back to the supplier: less to pay, and out of stock. |
 | `async removeSentBack(row, bill)` | [purchases.js](../src/services/purchases.js) | 1 | For goods sent back that was written down by mistake. |
 | `async saveSupplier({ id, name, details, names = [] })` | [purchases.js](../src/services/purchases.js) | 2 | Saves the details of a supplier. |
-| `unwrap({ data, error })` | [query.js](../src/services/query.js) | 24 | Two ways to finish a Supabase call: unwrap - writes and must-have reads: throw, so the screen can report it. |
+| `unwrap({ data, error })` | [query.js](../src/services/query.js) | 25 | Two ways to finish a Supabase call: unwrap - writes and must-have reads: throw, so the screen can report it. |
 | `unwrapOr(fallback, label, { data, error })` | [query.js](../src/services/query.js) | 17 | - |
 | `async readOr(fallback, label, reading)` | [query.js](../src/services/query.js) | 5 | For something this account may not be allowed to read, so that the rest of the screen still opens. |
 | `async readAll(makeQuery)` | [query.js](../src/services/query.js) | 5 | Every row of a long list, in parts. |
@@ -913,8 +1000,8 @@ Every exported function, component and constant. "Used in" counts the files that
 | `getAllReturns` | [returns.js](../src/services/returns.js) | 3 | Every return, newest first. |
 | `getReturnsBetween` | [returns.js](../src/services/returns.js) | 2 | Returns of a period, oldest first. |
 | `async getReturn(id)` | [returns.js](../src/services/returns.js) | 1 | Null when there is none with this id. |
-| `async withReturns(orders)` | [returns.js](../src/services/returns.js) | 3 | The orders, each with its `returns`, oldest first. |
-| `withReturnsIfAllowed` | [returns.js](../src/services/returns.js) | 2 | The same for someone who may not read the accounts: their orders then have no returns. |
+| `async withReturns(orders)` | [returns.js](../src/services/returns.js) | 4 | The orders, each with its `returns`, oldest first. |
+| `withReturnsIfAllowed` | [returns.js](../src/services/returns.js) | 1 | The same for someone who may not read the accounts: their orders then have no returns. |
 | `async getProductReviews(productId)` | [reviews.js](../src/services/reviews.js) | 1 | A product's reviews with each reviewer's name, newest first. |
 | `async getSiteSettings()` | [settings.js](../src/services/settings.js) | 5 | - |
 | `async getSiteSettingsToEdit()` | [settings.js](../src/services/settings.js) | 2 | For the settings form and the shop's saved copy: an error when they cannot be read, so that blanks never replace them. |
@@ -951,7 +1038,7 @@ Every exported function, component and constant. "Used in" counts the files that
 | `async deleteTaxonomy(table, id)` | [taxonomy.js](../src/services/taxonomy.js) | 1 | - |
 | `async updateBrand(brand, row, usedNames)` | [taxonomy.js](../src/services/taxonomy.js) | 1 | Saves a brand, and its new name on the products that use the old one. |
 | `async getVariants(productId)` | [variants.js](../src/services/variants.js) | 3 | - |
-| `async getAllVariants()` | [variants.js](../src/services/variants.js) | 8 | Every variant with the product fields that the stock, sale and report screens show. |
+| `async getAllVariants()` | [variants.js](../src/services/variants.js) | 9 | Every variant with the product fields that the stock, sale and report screens show. |
 | `async getCostPrices(ids)` | [variants.js](../src/services/variants.js) | 1 | What these sizes cost at present: Map of id to cost price. |
 | `async getVariantIds(productId)` | [variants.js](../src/services/variants.js) | 1 | The ids of a product's sizes, oldest first. |
 | `async addVariant(row)` | [variants.js](../src/services/variants.js) | 1 | Adds a size and returns its id. |
@@ -962,3 +1049,19 @@ Every exported function, component and constant. "Used in" counts the files that
 | `async addWarehouse(warehouse)` | [warehouses.js](../src/services/warehouses.js) | 1 | - |
 | `async updateWarehouse(id, changes)` | [warehouses.js](../src/services/warehouses.js) | 1 | - |
 | `async deleteWarehouse(id)` | [warehouses.js](../src/services/warehouses.js) | 1 | - |
+| `async getWhatsAppSettings()` | [whatsapp.js](../src/services/whatsapp.js) | 4 | `isInstalled` is false while the tables are not there yet. |
+| `getWhatsAppIfOn` | [whatsapp.js](../src/services/whatsapp.js) | 1 | For screens that only want to know whether WhatsApp can be used. |
+| `async changeWhatsAppSettings({ messages = {}, ...changes })` | [whatsapp.js](../src/services/whatsapp.js) | 1 | Saves some of the settings on top of what is saved now, so that a change made on another screen stays. |
+| `async getOpenRequests()` | [whatsapp.js](../src/services/whatsapp.js) | 2 | Orders and questions from WhatsApp that are not recorded as a sale, newest first. |
+| `getRequest` | [whatsapp.js](../src/services/whatsapp.js) | 3 | - |
+| `async getMessages({ requestId, orderId })` | [whatsapp.js](../src/services/whatsapp.js) | 1 | The messages about a request or an order, oldest first. |
+| `async getOrderChat(orderId)` | [whatsapp.js](../src/services/whatsapp.js) | 1 | What WhatsApp has about an order: { request, messages }. |
+| `markRequestRead` | [whatsapp.js](../src/services/whatsapp.js) | 2 | - |
+| `markRequestRecorded` | [whatsapp.js](../src/services/whatsapp.js) | 2 | The sale is saved: from now on everything about it is on the order page. |
+| `closeRequest` | [whatsapp.js](../src/services/whatsapp.js) | 1 | - |
+| `reopenRequest` | [whatsapp.js](../src/services/whatsapp.js) | 1 | - |
+| `async askServer(action, details = {})` | [whatsapp.js](../src/services/whatsapp.js) | 2 | Asks the server for something. |
+| `sendOrderSummary` | [whatsapp.js](../src/services/whatsapp.js) | 1 | The final order with the buttons Confirm Order and Cancel Order. |
+| `tellCustomer` | [whatsapp.js](../src/services/whatsapp.js) | 3 | One of the MESSAGES in lib/whatsappTexts.js. |
+| `replyToCustomer` | [whatsapp.js](../src/services/whatsapp.js) | 1 | - |
+| `getRequestFiles` | [whatsapp.js](../src/services/whatsapp.js) | 1 | Prescriptions with links that work for an hour: [{ id, name, type, at, url, downloadUrl }]. |

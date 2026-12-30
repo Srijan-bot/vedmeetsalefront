@@ -5,6 +5,7 @@
 | [PRD.md](PRD.md) | What the product does, for whom, and what is left out |
 | [SITEMAP.md](SITEMAP.md) | Every page, who can open it, what it shows and what it saves |
 | [WORKFLOWS.md](WORKFLOWS.md) | How ordering, products, stock, offers, prescriptions and staff access work, step by step |
+| [WHATSAPP.md](WHATSAPP.md) | Orders on WhatsApp: how they run, setting it up, costs and rules |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | How the code is organised and where to change things |
 | [VARIABLES.md](VARIABLES.md) | Environment variables, saved settings, roles, statuses and important constants |
 
@@ -29,6 +30,7 @@
 | Batch | One purchase of a variant, with its cost and expiry date |
 | Movement | One change in stock: a delivery, sale, return, count or correction |
 | Lead | "Call request" on screen: a visitor's name and phone number, followed up by an admin |
+| Request | An order or question that arrived on WhatsApp and is not recorded as a sale yet. "To check" on screen |
 | Referral | The medicines staff choose in answer to a customer's prescription |
 | Snapshot | The company and item details stored with an invoice when it is first opened |
 | Maintenance mode | "Close the website" on screen: public pages show a notice, the admin stays open |

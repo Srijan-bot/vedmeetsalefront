@@ -1,3 +1,4 @@
+import { t } from '@/i18n/language';
 import { cn } from '@/lib/cn';
 import { getPinState, STATE_NAMES } from '@/lib/gst';
 
@@ -13,25 +14,25 @@ export default function DeliveryForm({ form: { values, change, field }, problems
 
   return (
     <section aria-labelledby="delivery-details">
-      <h2 id="delivery-details" className="text-[1.75rem] font-semibold leading-tight">Delivery details</h2>
+      <h2 id="delivery-details" className="text-[1.75rem] font-semibold leading-tight">{t('Delivery details')}</h2>
       <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-5">
-        <Field label="Full name" autoComplete="name" {...input('name')} className="col-span-2 sm:col-span-1" />
-        <Field label="Mobile number" type="tel" autoComplete="tel" {...input('phone')} className="col-span-2 sm:col-span-1" />
+        <Field label={t('Full name')} autoComplete="name" {...input('name')} className="col-span-2 sm:col-span-1" />
+        <Field label={t('Mobile number')} type="tel" autoComplete="tel" {...input('phone')} className="col-span-2 sm:col-span-1" />
         <Field
-          label="House number, street and area"
+          label={t('House number, street and area')}
           as="textarea"
           rows="2"
           autoComplete="street-address"
           {...input('address')}
           className="col-span-2"
         />
-        <Field label="Landmark (optional)" autoComplete="off" placeholder="e.g. Near City Hospital" {...input('landmark')} className="col-span-2" />
-        <Field label="PIN code" inputMode="numeric" autoComplete="postal-code" maxLength="7" {...input('pin')} onChange={changePin} />
-        <Field label="City or town" autoComplete="address-level2" {...input('city')} />
-        <Field label="State" as="select" autoComplete="address-level1" {...input('state')} className="col-span-2">
-          <option value="">Choose</option>
+        <Field label={t('Landmark (optional)')} autoComplete="off" placeholder={t('e.g. Near City Hospital')} {...input('landmark')} className="col-span-2" />
+        <Field label={t('PIN code')} inputMode="numeric" autoComplete="postal-code" maxLength="7" {...input('pin')} onChange={changePin} />
+        <Field label={t('City or town')} autoComplete="address-level2" {...input('city')} />
+        <Field label={t('State')} as="select" autoComplete="address-level1" {...input('state')} className="col-span-2">
+          <option value="">{t('Choose')}</option>
           {STATE_NAMES.map((name) => (
-            <option key={name}>{name}</option>
+            <option key={name} value={name}>{t(name)}</option>
           ))}
         </Field>
       </div>
@@ -42,7 +43,7 @@ export default function DeliveryForm({ form: { values, change, field }, problems
           onChange={(event) => change({ isRemembered: event.target.checked })}
           className="focus-ring h-5 w-5 shrink-0 accent-sage-800"
         />
-        Remember these details on this device
+        {t('Remember these details on this device')}
       </label>
     </section>
   );
@@ -59,7 +60,7 @@ function Field({ label, problem, className, id, as: Input = 'input', ...props })
         className={cn('field', problem && 'border-red-700 hover:border-red-700')}
         {...props}
       />
-      {problem && <p id={`${id}-problem`} className="mt-1.5 text-[15px] leading-snug text-red-700">{problem}</p>}
+      {problem && <p id={`${id}-problem`} className="mt-1.5 text-[15px] leading-snug text-red-700">{t(problem)}</p>}
     </div>
   );
 }

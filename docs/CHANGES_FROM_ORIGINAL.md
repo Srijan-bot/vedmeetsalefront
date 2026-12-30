@@ -7,7 +7,7 @@ Every screen was rewritten. Text and saved data were kept, except for the points
 The colours are the same sage green, saffron and cream. The comparison table further down was made before the redesign.
 
 - **Look:** new fonts (Yrsa for headings, Hind for text), larger text and buttons, one page width, one style of card and form.
-- **Header and footer:** search, phone number and the cart are always in view. Links for each health need come from the categories.
+- **Header and footer:** search and the cart are always in view. Links for each health need come from the categories.
 - **Home:** real products in the hero, shop by health need, all medicines, three steps to order, brands. The hero title and subtitle now come
   from Admin → Settings. The hero picture there is not used: the saved one is only 362 × 139 pixels.
 - **Shop:** filters are part of the page address, show how many products match, and can be shared or undone with the back button.
@@ -24,6 +24,26 @@ The colours are the same sage green, saffron and cream. The comparison table fur
 - **Send a prescription:** a page that opens WhatsApp with the name and address typed; the shopper adds the photo in the chat. It replaces the
   upload that was switched off.
 - The cart and the delivery details stay in the shopper's browser. Nothing is saved in the database, and there is still no online payment.
+
+## Orders on WhatsApp (29 December 2026)
+
+Off until it is set up: see [WHATSAPP.md](WHATSAPP.md).
+
+- Orders and prescriptions sent on WhatsApp appear in the admin's order list. Customers can also order in the chat without the website.
+- Staff record them with **New sale**. The customer confirms or cancels with a button, and the order and stock follow.
+- Questions, texts and which messages go out by themselves are set in the admin.
+- Every order shows where it came from: Website, WhatsApp, Phone or In person.
+- **Fixed:** saving the same sale twice at the same moment took its products out of stock twice.
+
+## Hindi, dark theme and no phone number (30 December 2026)
+
+- **Hindi or English:** the first visit asks, the browser and the customer's login remember it. The search finds medicines by their Hindi names too.
+- **Light and dark:** follows the device until somebody picks one. The admin has it as well. Switching fades from one to the other.
+- **Phone number:** the shop's number and the call buttons are gone from every page and from new invoices. The WhatsApp buttons stay.
+
+## Extra screens (30 December 2026)
+
+- **Doctors, Appointments and Prescriptions** each have their own switch under Settings → Extra screens. They used to share one, and start as that one was set.
 
 ## Redesign of the admin (28 December 2026)
 

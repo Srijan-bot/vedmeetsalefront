@@ -1,4 +1,5 @@
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { t } from '@/i18n/language';
 import { cn } from '@/lib/cn';
 
 const MAX_CATEGORIES = 6;
@@ -19,22 +20,22 @@ export default function CategoryNav({ categories }) {
     .sort((a, b) => a.name.localeCompare(b.name));
 
   const links = [
-    { label: 'All medicines', to: '/shop', active: inShop && !categoryId },
+    { label: t('All medicines'), to: '/shop', active: inShop && !categoryId },
     ...shown.map(({ id, name }) => ({
-      label: name,
+      label: t(name),
       to: `/shop?category=${encodeURIComponent(id)}`,
       active: inShop && categoryId === String(id),
     })),
   ];
   // These stay in view when the categories need more room than there is. About is also in the footer.
   const pages = [
-    { label: 'Send a prescription', to: '/prescription', active: pathname === '/prescription' },
-    { label: 'About', to: '/about', active: pathname === '/about', className: 'hidden xl:flex' },
-    { label: 'Contact', to: '/contact', active: pathname === '/contact' },
+    { label: t('Send a prescription'), to: '/prescription', active: pathname === '/prescription' },
+    { label: t('About'), to: '/about', active: pathname === '/about', className: 'hidden xl:flex' },
+    { label: t('Contact'), to: '/contact', active: pathname === '/contact' },
   ];
 
   return (
-    <nav aria-label="Shop" className="hidden border-b border-sage-200 bg-cream md:block">
+    <nav aria-label={t('Shop')} className="hidden border-b border-sage-200 bg-cream md:block">
       <div className="page-width flex gap-5 whitespace-nowrap xl:gap-8">
         <div className="no-scrollbar flex min-w-0 flex-1 gap-5 overflow-x-auto xl:gap-8">
           {links.map((link) => (

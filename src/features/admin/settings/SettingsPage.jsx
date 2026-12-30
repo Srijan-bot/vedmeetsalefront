@@ -6,6 +6,7 @@ import ExtraScreensCard from './ExtraScreensCard';
 import OpenClosedCard from './OpenClosedCard';
 import PhotosCard from './PhotosCard';
 import ShopDetailsForm from './ShopDetailsForm';
+import WhatsAppCard from './WhatsAppCard';
 
 export default function SettingsPage() {
   const { data: settings, error, reload } = useAsyncData(getSiteSettingsToEdit);
@@ -18,6 +19,7 @@ export default function SettingsPage() {
       {settings && (
         <div className="space-y-6">
           <ShopDetailsForm settings={settings} />
+          <WhatsAppCard />
           <PhotosCard />
           <OpenClosedCard initiallyClosed={settings.maintenance_mode === 'true'} />
           <ExtraScreensCard />

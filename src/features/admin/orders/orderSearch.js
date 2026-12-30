@@ -1,5 +1,6 @@
 import { shortId } from '@/lib/format';
 import { getCustomerName } from '@/lib/orders';
+import { getRequestCustomer } from '@/lib/whatsappRequests';
 
 /** Finds an order by name, phone, order number or product. */
 export function matchesSearch(order, search) {
@@ -11,4 +12,10 @@ export function matchesSearch(order, search) {
     words.some((word) => word?.toLowerCase().includes(text.replace(/^#/, ''))) ||
     (digits.length >= 3 && order.phone?.replace(/\D/g, '').includes(digits))
   );
+}
+
+/** The same for a WhatsApp order that is not recorded as a sale. */
+export function matchesRequest(request, search) {
+  const { name, phone } = getRequestCustomer(request);
+  return matchesSearch({ id: request.id, first_name: name, phone, order_items: request.lines.map((line) => ({ product: line })) }, search);
 }

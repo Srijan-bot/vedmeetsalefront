@@ -1,6 +1,7 @@
 import { Trash2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Thumbnail from '@/components/Thumbnail';
+import { t } from '@/i18n/language';
 import { formatMoney } from '@/lib/format';
 import { removeFromCart, setCartQuantity } from './cart';
 import QuantityPicker from './QuantityPicker';
@@ -8,7 +9,7 @@ import QuantityPicker from './QuantityPicker';
 /** The products in the cart. `items` come from getCartItems. */
 export default function CartItems({ items }) {
   return (
-    <ul aria-label="Products in your cart" className="divide-y divide-sage-200 border-y border-sage-200">
+    <ul aria-label={t('Products in your cart')} className="divide-y divide-sage-200 border-y border-sage-200">
       {items.map((item) => (
         <CartItem key={`${item.line.productId}-${item.line.variantId}`} {...item} />
       ))}
@@ -17,7 +18,8 @@ export default function CartItems({ items }) {
 }
 
 function CartItem({ product, size, price, quantity, line }) {
-  const name = size ? `${product.name}, ${size}` : product.name;
+  const productName = t(product.name);
+  const name = size ? `${productName}, ${size}` : productName;
 
   return (
     <li className="flex gap-4 py-5">
@@ -29,30 +31,30 @@ function CartItem({ product, size, price, quantity, line }) {
               to={`/product/${product.id}`}
               className="focus-ring line-clamp-2 rounded text-[17px] font-semibold leading-snug text-sage-900 decoration-sage-400 underline-offset-4 hover:underline"
             >
-              {product.name}
+              {productName}
             </Link>
             <p className="mt-0.5 text-[15px] text-stone-600">
-              {[size, price > 0 && `${formatMoney(price)} each`].filter(Boolean).join(' · ')}
+              {[size, price > 0 && t('{price} each', { price: formatMoney(price) })].filter(Boolean).join(' · ')}
             </p>
           </div>
           <p className="shrink-0 text-[17px] font-semibold tabular-nums text-sage-900">
-            {price > 0 ? formatMoney(price * quantity) : 'Price on request'}
+            {price > 0 ? formatMoney(price * quantity) : t('Price on request')}
           </p>
         </div>
         <div className="mt-auto flex items-center justify-between gap-3 pt-3">
           <QuantityPicker
             value={quantity}
             onChange={(next) => setCartQuantity(line.productId, line.variantId, next)}
-            label={`Quantity of ${name}`}
+            label={t('Quantity of {name}', { name })}
           />
           <button
             type="button"
             onClick={() => removeFromCart([line])}
-            aria-label={`Remove ${name}`}
+            aria-label={t('Remove {name}', { name })}
             className="focus-ring -mr-2 inline-flex h-11 items-center gap-1.5 rounded-lg px-2 text-[15px] font-medium text-stone-600 hover:text-red-700"
           >
             <Trash2 className="h-[18px] w-[18px]" aria-hidden="true" />
-            Remove
+            {t('Remove')}
           </button>
         </div>
       </div>

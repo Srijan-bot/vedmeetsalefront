@@ -8,10 +8,11 @@ import { formatMoney, shortId, toDateInput } from '@/lib/format';
 import { makeId } from '@/lib/id';
 import { PAYMENT_METHODS } from '@/lib/orders';
 import { savePayment } from '@/services/payments';
+import { tellAutomatically } from './whatsapp/tellAutomatically';
 
 /** Money received for an order, all of it or a part, or money given back. `state` comes from getPaymentState. */
-export default function PaymentModal({ order, state, isRefund = false, onClose, onChanged }) {
-  const { notify } = useFeedback();
+export default function PaymentModal({ order, state, isRefund = false, whatsapp, onClose, onChanged }) {
+  const { notify, notifyError } = useFeedback();
   const [id] = useState(makeId);
   const known = PAYMENT_METHODS.find((method) => method.toLowerCase() === order.payment_method?.toLowerCase());
   const [method, setMethod] = useState(isRefund && known === 'Cash on delivery' ? null : (known ?? null));
@@ -26,6 +27,7 @@ export default function PaymentModal({ order, state, isRefund = false, onClose, 
     if (!method) throw new Error(isRefund ? 'Choose how you gave the money back.' : 'Choose how the customer paid.');
     await savePayment({ id, order, orderNumber: shortId(order.id), state, amount, method, date: values.date, isRefund });
     notify(isRefund ? `${formatMoney(amount)} given back.` : `${formatMoney(amount)} received.`);
+    if (!isRefund) await tellAutomatically({ settings: whatsapp, orderId: order.id, key: 'payment_received', amount, notifyError });
   }
 
   return (

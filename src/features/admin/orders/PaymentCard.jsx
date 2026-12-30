@@ -13,7 +13,7 @@ import PaymentModal from './PaymentModal';
 const TEXT_BUTTON = 'focus-ring rounded text-[15px] font-medium text-stone-700 underline underline-offset-4 hover:text-sage-900 disabled:opacity-50';
 
 /** What was paid and what is still to come. `state` comes from getPaymentState. */
-export default function PaymentCard({ order, payments, state, onChanged }) {
+export default function PaymentCard({ order, payments, state, whatsapp, onChanged }) {
   const { notify, notifyError, ask } = useFeedback();
   const [openModal, setOpenModal] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -93,9 +93,9 @@ export default function PaymentCard({ order, payments, state, onChanged }) {
         )}
       </div>
 
-      {openModal === 'advance' && <AdvanceModal order={order} balance={state.balance} onClose={() => setOpenModal(null)} />}
+      {openModal === 'advance' && <AdvanceModal order={order} balance={state.balance} whatsapp={whatsapp} onClose={() => setOpenModal(null)} onChanged={onChanged} />}
       {(openModal === 'payment' || openModal === 'refund') && (
-        <PaymentModal order={order} state={state} isRefund={openModal === 'refund'} onClose={() => setOpenModal(null)} onChanged={onChanged} />
+        <PaymentModal order={order} state={state} isRefund={openModal === 'refund'} whatsapp={whatsapp} onClose={() => setOpenModal(null)} onChanged={onChanged} />
       )}
     </section>
   );

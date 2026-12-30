@@ -1,3 +1,4 @@
+import { withoutPhone } from '@/lib/contactLine';
 import { shortId } from '@/lib/format';
 import { getBuyer } from '@/lib/gst';
 import { supabase } from '@/lib/supabase';
@@ -49,7 +50,7 @@ export const toCompany = (settings) => ({
   address1: settings?.company_address_line1 || 'Viswnath puram Colony, Awaleshpur',
   address2: settings?.company_address_line2 || 'Varanasi, Uttar Pradesh, 221106',
   gstin: settings?.company_gstin || '',
-  contact: settings?.company_contact || 'support@vedmeet.com | +91 8115087103',
+  contact: withoutPhone(settings?.company_contact) || 'support@vedmeet.com',
   terms: settings?.invoice_terms || '',
 });
 

@@ -20,6 +20,7 @@ import { readOr } from '@/services/query';
 import { getAllReturns } from '@/services/returns';
 import { getAllBatches } from '@/services/stock';
 import { getAllVariants } from '@/services/variants';
+import { getOpenRequests } from '@/services/whatsapp';
 import { describeChange, describeSales, getMonthSales, getTasks } from './homeTasks';
 
 const RECENT_ORDERS = 5;
@@ -38,12 +39,13 @@ function SalesHome() {
 
   // Agents handle orders. Stock, suppliers and call requests are for admins.
   const loadHome = useCallback(async () => {
-    const [orders, returns, leads, variants, batches, supplierEntries] = await Promise.all([
+    const [orders, returns, requests, leads, variants, batches, supplierEntries] = await Promise.all([
       getOrders(),
       readOr([], 'the returns', getAllReturns()),
+      readOr([], 'the WhatsApp orders', getOpenRequests()),
       ...(isAdmin ? [getLeads(), getAllVariants(), getAllBatches(), readOr([], 'the suppliers', getSupplierEntries())] : [[], [], [], []]),
     ]);
-    return { orders: attachReturns(orders, returns), returns, leads, variants, batches, suppliers: getSuppliers(supplierEntries) };
+    return { orders: attachReturns(orders, returns), returns, requests, leads, variants, batches, suppliers: getSuppliers(supplierEntries) };
   }, [isAdmin]);
   const { data, loading, error, reload } = useAsyncData(loadHome);
 

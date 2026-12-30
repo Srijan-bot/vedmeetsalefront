@@ -7,8 +7,11 @@ import StorefrontLayout from '@/features/storefront/layout/StorefrontLayout';
 
 import ProductPage from '@/features/storefront/product/ProductPage';
 import ShopPage from '@/features/storefront/shop/ShopPage';
+import { useLanguage } from '@/i18n/language';
 import { lazyPage, preloadWhenIdle } from '@/lib/lazyPage';
+import { isStaffPath } from '@/lib/staffPath';
 import MaintenanceGate from './MaintenanceGate';
+import PageLanguage from './PageLanguage';
 import ScrollToTop from './ScrollToTop';
 
 // Home, the shop and product pages are where people arrive, so they come with the first download.
@@ -50,16 +53,17 @@ const MOVED_INVENTORY_PATHS = {
   '/inventory/*': '/admin/stock',
 };
 
-const isStaffPage = () => /^\/(admin|invoice|inventory)\b/.test(window.location.pathname);
-
 export default function App() {
+  const language = useLanguage();
+
   useEffect(() => {
-    if (!isStaffPage()) preloadWhenIdle(SHOPPER_PAGES);
+    if (!isStaffPath(window.location.pathname)) preloadWhenIdle(SHOPPER_PAGES);
   }, []);
 
   return (
     <>
       <ScrollToTop />
+      <PageLanguage />
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/admin/*" element={<AdminRoutes />} />
@@ -68,7 +72,8 @@ export default function App() {
           ))}
           <Route path="/invoice/:orderId" element={<InvoicePage />} />
 
-          <Route element={<MaintenanceGate />}>
+          {/* The keys draw the public pages again in the other language. Staff screens keep what is typed in them. */}
+          <Route element={<MaintenanceGate key={language} />}>
             {RETIRED_PATHS.map((path) => (
               <Route key={path} path={path} element={<Navigate to="/" replace />} />
             ))}
@@ -91,7 +96,7 @@ export default function App() {
             </Route>
           </Route>
 
-          <Route element={<StorefrontLayout />}>
+          <Route element={<StorefrontLayout key={language} />}>
             <Route path="/order/:orderId" element={<OrderPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>

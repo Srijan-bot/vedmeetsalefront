@@ -2,6 +2,7 @@ import { Printer } from 'lucide-react';
 import logo from '@/assets/logo-full.svg';
 import Button from '@/components/Button';
 import { cn } from '@/lib/cn';
+import { withoutPhone } from '@/lib/contactLine';
 import { formatAmount } from '@/lib/format';
 import { SHEET_HEADING } from './billStyles';
 
@@ -23,7 +24,7 @@ export function PrintButton(props) {
 /** The sheet of paper, with the shop at the top left. `children` come below the header, `details` are its HeaderLines. */
 export function Sheet({ title, subtitle, company, details, children }) {
   return (
-    <div className="mx-auto max-w-[210mm] rounded-2xl border border-sage-200 bg-white p-6 text-[15px] leading-normal text-stone-700 sm:p-10 print:max-w-none print:rounded-none print:border-0 print:p-0 print:text-[12px]">
+    <div className="always-light mx-auto max-w-[210mm] rounded-2xl border border-sage-200 bg-white p-6 text-[15px] leading-normal text-stone-700 sm:p-10 print:max-w-none print:rounded-none print:border-0 print:p-0 print:text-[12px]">
       <style>{PRINT_STYLES}</style>
       <header className="flex flex-wrap items-start justify-between gap-6 border-b-2 border-sage-800 pb-6 print:pb-4">
         <div>
@@ -31,7 +32,7 @@ export function Sheet({ title, subtitle, company, details, children }) {
           <p className="mt-4 font-semibold text-sage-900 print:mt-3">{company.name}</p>
           <p>{company.address1}</p>
           <p>{company.address2}</p>
-          <p>{company.contact}</p>
+          <p>{withoutPhone(company.contact)}</p>
           {company.gstin && <p>GSTIN: {company.gstin}</p>}
         </div>
         <div className="sm:text-right print:text-right">

@@ -26,7 +26,7 @@ export default function AdminLoginPage() {
     <div className="min-h-screen">
       <header className="border-b border-sage-200">
         <div className="page-width flex h-14 items-center md:h-20">
-          <Link to="/" className="focus-ring rounded"><img src={logo} alt="Vedmeet, go to the shop" className="h-[30px] w-auto md:h-10" /></Link>
+          <Link to="/" className="focus-ring rounded"><img src={logo} alt="Vedmeet, go to the shop" className="logo h-[30px] w-auto md:h-10" /></Link>
         </div>
       </header>
       <AuthCard title="Staff sign in" subtitle="Orders, stock and products for the Vedmeet shop." error={error}>

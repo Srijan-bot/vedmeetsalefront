@@ -23,7 +23,7 @@ export default function MoreMenu({ groups, onSignOut, onClose }) {
       className="fixed inset-0 z-[60] flex animate-from-below flex-col bg-cream md:hidden"
     >
       <div className="flex h-14 shrink-0 items-center justify-between border-b border-sage-200 pl-4 pr-1.5">
-        <img src={logo} alt="Vedmeet admin" className="h-[30px] w-auto" />
+        <img src={logo} alt="Vedmeet admin" className="logo h-[30px] w-auto" />
         <button
           type="button"
           onClick={onClose}

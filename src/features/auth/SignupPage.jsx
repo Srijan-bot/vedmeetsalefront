@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Button from '@/components/Button';
 import { buttonClass } from '@/components/buttonStyles';
+import { t } from '@/i18n/language';
 import { useAuth } from './authContext';
 import { AuthCard, AuthField } from './AuthForm';
 
@@ -36,22 +37,22 @@ export default function SignupPage() {
 
   return (
     <AuthCard
-      title="Create an account"
-      subtitle="Save your details and delivery addresses for next time."
-      error={error}
+      title={t('Create an account')}
+      subtitle={t('Save your details and delivery addresses for next time.')}
+      error={t(error)}
       footer={
         <>
-          Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-sage-900 underline underline-offset-4">Log in</Link>
+          {t('Already have an account?')}{' '}
+          <Link to="/login" className="font-semibold text-sage-900 underline underline-offset-4">{t('Log in')}</Link>
         </>
       }
     >
       <form onSubmit={handleSubmit} className="space-y-5">
-        <AuthField label="Email" type="email" value={email} onChange={setEmail} autoComplete="email" />
-        <AuthField label="Password" type="password" value={password} onChange={setPassword} autoComplete="new-password" />
-        <AuthField label="Type the password again" type="password" value={confirmation} onChange={setConfirmation} autoComplete="new-password" />
+        <AuthField label={t('Email')} type="email" value={email} onChange={setEmail} autoComplete="email" />
+        <AuthField label={t('Password')} type="password" value={password} onChange={setPassword} autoComplete="new-password" />
+        <AuthField label={t('Type the password again')} type="password" value={confirmation} onChange={setConfirmation} autoComplete="new-password" />
         <Button type="submit" size="lg" className="w-full" disabled={submitting}>
-          {submitting ? 'Creating account…' : 'Create account'}
+          {submitting ? t('Creating account…') : t('Create account')}
         </Button>
       </form>
     </AuthCard>
@@ -60,14 +61,15 @@ export default function SignupPage() {
 
 function CheckYourEmail({ email, onBack }) {
   return (
-    <AuthCard title="Check your email" subtitle="One more step to finish your account.">
-      <p className="text-base leading-relaxed text-stone-700">
-        We sent a link to <span className="break-words font-semibold text-sage-900">{email}</span>. Open it to confirm your
-        address, then log in to complete your profile.
-      </p>
+    <AuthCard title={t('Check your email')} subtitle={t('One more step to finish your account.')}>
+      <div className="space-y-1 text-base leading-relaxed text-stone-700">
+        <p>{t('We sent a link to this address:')}</p>
+        <p className="break-words font-semibold text-sage-900">{email}</p>
+        <p>{t('Open it to confirm your address, then log in to complete your profile.')}</p>
+      </div>
       <div className="mt-6 grid gap-2">
-        <Link to="/login" className={buttonClass({ size: 'lg' })}>Log in</Link>
-        <Button variant="ghost" onClick={onBack}>Use a different email</Button>
+        <Link to="/login" className={buttonClass({ size: 'lg' })}>{t('Log in')}</Link>
+        <Button variant="ghost" onClick={onBack}>{t('Use a different email')}</Button>
       </div>
     </AuthCard>
   );

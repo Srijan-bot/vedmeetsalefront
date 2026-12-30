@@ -16,13 +16,13 @@ Routes are declared in [App.jsx](../src/app/App.jsx) and [AdminRoutes.jsx](../sr
 └─ /admin
    ├─ /login
    ├─ /dashboard        Home
-   ├─ /orders           /new  /returns  /:orderId  /:orderId/return
+   ├─ /orders           /new  /returns  /request/:requestId  /:orderId  /:orderId/return
    ├─ /customers
    ├─ /stock            /count  /history  /plan  /register
    ├─ /suppliers        /purchase (?supplier=)  /bills/:billId  /:supplierKey
    ├─ /products         /new  /edit/:id
    ├─ /leads  /offers  /categories
-   ├─ /accounting  /sales  /users  /settings
+   ├─ /accounting  /sales  /users  /settings  /settings/whatsapp
    └─ Extra screens, off by default: /prescriptions  /appointments  /doctors  /blogs  /partners  /chat
                           /warehouses  /shipping  /reports
 ```
@@ -33,7 +33,7 @@ Routes are declared in [App.jsx](../src/app/App.jsx) and [AdminRoutes.jsx](../sr
 | --- | --- | --- | --- |
 | `/` | Everyone | Hero (text from Settings, photos of three products), health needs, product sliders and grid, how to order, brands | - |
 | `/shop` | Everyone | Search with typo tolerance, filters (category, concern, brand, dosage form), sorting | - |
-| `/product/:id` | Everyone | Photos, sizes, price, details, reviews, recommendations, cart and call buttons | The cart, in the browser |
+| `/product/:id` | Everyone | Photos, sizes, price, details, reviews, recommendations, cart button | The cart, in the browser |
 | `/cart` | Everyone | Products, quantities, totals, name and address, and a button that opens WhatsApp with the whole order | Cart and delivery details, in the browser only |
 | `/prescription` | Everyone | Name, address and a note, and a button that opens WhatsApp with them typed. The photo is added in the chat | Delivery details, in the browser only |
 | `/about` | Everyone | Fixed text | - |
@@ -54,9 +54,10 @@ Each role sees and can open only its own screens. Other addresses show a short n
 | Page | Who | What it does | Saves |
 | --- | --- | --- | --- |
 | `/admin/dashboard` | All staff | What needs doing today, sales this month, latest orders | - |
-| `/admin/orders` | Admin, agent | List by status, search | - |
-| `/admin/orders/new` | Admin, agent | Record a sale agreed on WhatsApp, by phone or in person | `orders`, `order_items`, `order_status_history`, `inventory_transactions`, `leads` |
-| `/admin/orders/:orderId` | Admin, agent | Next step, payments, WhatsApp message, customer, items, bill, returns; cancel | The same without `leads`, `accounting_ledger` (payments) |
+| `/admin/orders` | Admin, agent | List by status, search, where each order came from. Orders from WhatsApp that wait for a check are on top | - |
+| `/admin/orders/request/:requestId` | Admin, agent | An order or question from WhatsApp: customer, products, prescription, chat; record the sale or close it | `whatsapp_requests` |
+| `/admin/orders/new` | Admin, agent | Record a sale agreed on WhatsApp, by phone or in person | `orders`, `order_items`, `order_status_history`, `inventory_transactions`, `leads`, `whatsapp_requests` |
+| `/admin/orders/:orderId` | Admin, agent | Next step, payments, WhatsApp message, customer, items, bill, returns; cancel. For an order from WhatsApp also the prescription, the chat and the order summary | The same without `leads`, `accounting_ledger` (payments) |
 | `/admin/orders/:orderId/return` | Admin, agent | Which products came back; makes the return invoice | `accounting_ledger`, `inventory_transactions` |
 | `/admin/orders/returns` | Admin, agent | The Returns tab: every return invoice, with its GST and the money given back; CSV | - |
 | `/admin/customers` | Admin, agent | Everyone with an order, search by name or number, start a sale for them | - |
@@ -77,6 +78,7 @@ Each role sees and can open only its own screens. Other addresses show a short n
 | `/admin/sales` | Admin | Sales, GST, unpaid orders, what sold; CSV | - |
 | `/admin/users` | Admin | Add staff, change a role, delete an account | Supabase login, `profiles` |
 | `/admin/settings` | Admin | Front page text, company details, close the website, extra screens | `site_settings` |
+| `/admin/settings/whatsapp` | Admin | Connection, questions, messages and approvals for orders on WhatsApp | `whatsapp_settings` |
 
 The bell (notifications) is on every admin page.
 

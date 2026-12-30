@@ -27,7 +27,7 @@ export default function WarehouseModal({ warehouse, onSaved, onClose }) {
 
   if (isPicking) {
     return (
-      <div className="fixed inset-0 z-[70] flex items-center justify-center bg-sage-900/50 p-4">
+      <div className="fixed inset-0 z-[70] flex items-center justify-center bg-sage-900/50 dark:bg-black/60 p-4">
         <Suspense fallback={<Skeleton label="Loading the map…" className="w-full max-w-2xl"><Bone className="h-[60vh] rounded-2xl" /></Skeleton>}>
           <LocationPicker onSelectAddress={handleAddressPicked} onCancel={() => setIsPicking(false)} />
         </Suspense>

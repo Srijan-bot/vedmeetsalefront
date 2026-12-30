@@ -1,3 +1,4 @@
+import { matchesHindi } from '@/i18n/hindiSearch';
 import { getDiscountPercent, getPricing, isInCategory, toList } from '@/lib/products';
 
 export const ALL = 'All';
@@ -142,8 +143,11 @@ function getDosage(productName) {
 /** Matches on text first; if nothing is found, treats the search as a symptom. */
 function searchIn(products, query) {
   const matches = products.filter(
-    ({ name, meta_keywords: keywords, description }) =>
-      includesText(name, query) || includesText(keywords, query) || includesText(description, query),
+    (product) =>
+      includesText(product.name, query) ||
+      includesText(product.meta_keywords, query) ||
+      includesText(product.description, query) ||
+      matchesHindi(product, query),
   );
   if (matches.length > 0) return matches;
 

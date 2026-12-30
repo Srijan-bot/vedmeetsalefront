@@ -3,15 +3,16 @@ import { Link } from 'react-router-dom';
 import Photo from '@/components/Photo';
 import Skeleton, { RowBones } from '@/components/Skeleton';
 import Price from '@/features/storefront/Price';
+import { t } from '@/i18n/language';
 import { getPricing } from '@/lib/products';
 
 /** Matches for the search box, on desktop and phones. */
 export default function SearchResults({ query, searching, results, onSelect }) {
-  if (searching) return <Skeleton label="Searching…"><RowBones count={4} hasPhoto /></Skeleton>;
+  if (searching) return <Skeleton label={t('Searching…')}><RowBones count={4} hasPhoto /></Skeleton>;
   if (results.length === 0) {
     return (
       <p role="status" className="px-4 py-5 text-[15px] text-stone-600">
-        Nothing matches “{query}”. Check the spelling, or press Enter to search by symptom.
+        {t('Nothing matches “{query}”. Check the spelling, or press Enter to search by symptom.', { query })}
       </p>
     );
   }
@@ -33,7 +34,7 @@ export default function SearchResults({ query, searching, results, onSelect }) {
               )}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate font-medium text-sage-900">{product.name}</span>
+              <span className="block truncate font-medium text-sage-900">{t(product.name)}</span>
               <span className="block truncate text-sm text-stone-600">{product.brand}</span>
             </span>
             <Price {...getPricing(product)} size="sm" />
