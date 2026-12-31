@@ -12,7 +12,7 @@ import { t } from '@/i18n/language';
 import BrandRow from './BrandRow';
 import CategoryTiles from './CategoryTiles';
 import HeroSection from './HeroSection';
-import { getHeroProducts, getSliders, PAGE_SIZE } from './homeSections';
+import { getExampleProducts, getSliders, PAGE_SIZE } from './homeSections';
 import HowToOrder from './HowToOrder';
 import ProductSlider from './ProductSlider';
 import TrustStrip from './TrustStrip';
@@ -22,7 +22,7 @@ export default function HomePage() {
 
   return (
     <>
-      <HeroSection products={catalog.products} loading={loading} />
+      <HeroSection categories={catalog.categories} />
       <TrustStrip />
       {loading && (
         <div className="page-width py-14 sm:py-20">
@@ -47,7 +47,7 @@ export default function HomePage() {
 
 function Catalog({ products, categories, brands }) {
   const sliders = useMemo(() => getSliders(products), [products]);
-  const [example = products[0]] = useMemo(() => getHeroProducts(products), [products]);
+  const examples = useMemo(() => getExampleProducts(products), [products]);
 
   return (
     <>
@@ -69,7 +69,7 @@ function Catalog({ products, categories, brands }) {
         </section>
       </div>
 
-      <HowToOrder product={example} />
+      {examples.length > 0 && <HowToOrder products={examples} />}
 
       {brands.length > 0 && (
         <div className="page-width py-14 sm:py-20">

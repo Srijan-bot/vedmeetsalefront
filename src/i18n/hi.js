@@ -115,6 +115,8 @@ export default {
   'We confirm with you': 'हम आपसे पुष्टि करेंगे',
   'Our team replies about availability and delivery, then sends it to you.':
     'हमारी टीम उपलब्धता और डिलीवरी के बारे में जवाब देगी, फिर दवाइयाँ आपको भेज देगी।',
+  'Yes, we have everything. Your order is confirmed.': 'जी हाँ, सब उपलब्ध है। आपका ऑर्डर पक्का हो गया है।',
+  'On its way to you': 'आपके पास आ रहा है',
   'Why order from us': 'हमसे ही क्यों मँगाएँ',
   '100% authentic, sourced directly from brands': '100% असली, सीधे ब्रांड से',
   'Lab tested for safety': 'सुरक्षा के लिए लैब में जाँची हुई',
