@@ -6,6 +6,7 @@ import Breadcrumb from '@/features/storefront/Breadcrumb';
 import { useCatalog } from '@/features/storefront/catalog';
 import Notice from '@/features/storefront/Notice';
 import { useAsyncData } from '@/hooks/useAsyncData';
+import { t } from '@/i18n/language';
 import { isInCategory, tidyProduct } from '@/lib/products';
 import { getProduct } from '@/services/products';
 import { getProductReviews } from '@/services/reviews';
@@ -81,9 +82,9 @@ function ProductView({ product, categories, variants, reviews, brand, isComplete
       <div className="page-width py-6 sm:py-8">
         <Breadcrumb
           items={[
-            { label: 'Shop', to: '/shop' },
-            ...(category ? [{ label: category.name, to: `/shop?category=${encodeURIComponent(category.id)}` }] : []),
-            { label: product.name },
+            { label: t('Shop'), to: '/shop' },
+            ...(category ? [{ label: t(category.name), to: `/shop?category=${encodeURIComponent(category.id)}` }] : []),
+            { label: t(product.name) },
           ]}
         />
 
@@ -116,10 +117,10 @@ function ProductView({ product, categories, variants, reviews, brand, isComplete
 
 function ProductNotFound() {
   return (
-    <Notice as="h1" title="We can't find that medicine" text="It may have been removed, or the link may be wrong.">
-      <Link to="/shop" className={buttonClass()}>See all medicines</Link>
+    <Notice as="h1" title={t("We can't find that medicine")} text={t('It may have been removed, or the link may be wrong.')}>
+      <Link to="/shop" className={buttonClass()}>{t('See all medicines')}</Link>
       <a href={getQuestionUrl()} target="_blank" rel="noopener noreferrer" className={buttonClass({ variant: 'outline' })}>
-        Ask on WhatsApp
+        {t('Ask on WhatsApp')}
       </a>
     </Notice>
   );
@@ -127,7 +128,7 @@ function ProductNotFound() {
 
 function ProductSkeleton() {
   return (
-    <div role="status" aria-label="Loading medicine" className="page-width animate-pulse py-6 sm:py-8">
+    <div role="status" aria-label={t('Loading medicine')} className="page-width animate-pulse py-6 sm:py-8">
       <div className="h-5 w-48 rounded bg-sage-100" />
       <div className="mt-5 grid gap-8 md:grid-cols-2 md:gap-10 lg:mt-7 lg:grid-cols-12 lg:gap-16">
         <div className="aspect-[4/5] rounded-2xl bg-sage-100/70 lg:col-span-7" />

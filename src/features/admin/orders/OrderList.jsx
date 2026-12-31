@@ -2,7 +2,9 @@ import { Link } from 'react-router-dom';
 import { formatMoney, formatWhen } from '@/lib/format';
 import { getSizeName } from '@/lib/inventory';
 import { getCustomerName, isUnpaid } from '@/lib/orders';
+import { getOrderSource } from '@/lib/orderSource';
 import OrderStatusBadge, { UnpaidBadge } from './OrderStatusBadge';
+import SourceBadge from './SourceBadge';
 
 /** "2 × Triphala Juice, 1 × Neem Soap (100 g)" */
 function describeItems({ order_items: items }) {
@@ -36,6 +38,7 @@ export default function OrderList({ orders }) {
             <span className="col-span-2 flex flex-wrap items-center gap-2 md:order-2 md:col-span-1">
               <OrderStatusBadge order={order} />
               {isUnpaid(order) && <UnpaidBadge />}
+              <SourceBadge source={getOrderSource(order)} />
               <span className="hidden w-full text-[15px] text-stone-600 md:block">{formatWhen(order.created_at)}</span>
             </span>
           </Link>

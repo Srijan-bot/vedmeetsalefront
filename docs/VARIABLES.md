@@ -11,8 +11,10 @@ Set them in `.env` on your computer and in the host's settings for the live site
 | `VITE_SUPABASE_ANON_KEY` | Yes | Supabase public key. What it can reach depends on the database policies |
 | `VITE_GEMINI_API_KEY` | No | "AI Fill" on the product form |
 | `VITE_MAPTILER_KEY` | No | Map and address search. It was written into the original's code; here it is a variable |
-| `VITE_WHATSAPP_NUMBER` | No | WhatsApp order number, with country code. Default `918115087103` |
-| `VITE_PHONE_NUMBER` | No | Call button. Default `+918115087103` |
+| `VITE_WHATSAPP_NUMBER` | No | WhatsApp order number, with country code. Default `919335067519` |
+
+The secrets of the WhatsApp server (`WHATSAPP_TOKEN` and others) are **not** set here. They belong in Supabase, under Edge Functions → Secrets, and never in
+`.env`: see [WHATSAPP.md](WHATSAPP.md).
 
 Found in the original project but not used here:
 
@@ -38,6 +40,17 @@ The `.env.txt` file belongs to a different Supabase project that has none of the
 The table also holds `enable_doctor_consultation`, `bogo_products`, `flash_sale_config`, `flash_sale_products` and `coupons`.
 They belong to switched-off features and this site leaves them alone.
 
+Everything about orders on WhatsApp is in a table of its own, `whatsapp_settings`, which visitors cannot read.
+
+## Kept in the visitor's browser
+
+| Key | Holds |
+| --- | --- |
+| `vedmeet-language-1` | The chosen language, and when it was chosen |
+| `vedmeet-theme-1` | `light` or `dark`. Missing means the same as the device |
+
+The language is also kept with a customer's login, as `language` and `language_chosen_at` in the user data of Supabase's login. No table is changed for it.
+
 ## Fixed values
 
 | Value | Where | Meaning |
@@ -58,6 +71,7 @@ They belong to switched-off features and this site leaves them alone.
 | Column | Values used by the screens |
 | --- | --- |
 | `orders.status` | `Pending` (New), `Confirmed`, `Processing`, `Shipped` (Sent), `Out for Delivery`, `Delivered`, `Cancelled`, `Returned` |
+| `whatsapp_requests.status` | `collecting` (questions still being asked), `new` (To check), `recorded` (is an order now), `closed` |
 | `appointments.status` | `completed`, `cancelled`; anything else counts as open |
 | `prescriptions.status` | `pending`, `referred` |
 | `inventory_transactions.transaction_type` | `purchase`, `sale`, `return`, `audit` (counted), `adjustment`, `damaged`, `expired`, `transfer_in`, `transfer_out` |

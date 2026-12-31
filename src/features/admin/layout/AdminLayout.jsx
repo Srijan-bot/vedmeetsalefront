@@ -3,6 +3,7 @@ import { ExternalLink, LogOut, Menu } from 'lucide-react';
 import { Suspense, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import logo from '@/assets/logo-full.svg';
+import ThemeToggle from '@/components/ThemeToggle';
 import { useAccess } from '@/features/admin/access/accessContext';
 import { Loading } from '@/features/admin/components/ScreenState';
 import FeedbackProvider from '@/features/admin/feedback/FeedbackProvider';
@@ -37,7 +38,7 @@ export default function AdminLayout() {
         <div className="min-w-0 flex-1">
           <header className="sticky top-0 z-40 flex h-14 items-center justify-between gap-3 border-b border-sage-200 bg-cream pl-4 pr-2 md:h-16 md:justify-end md:px-8 print:hidden">
             <Link to="/admin/dashboard" className="focus-ring rounded md:hidden">
-              <img src={logo} alt="Vedmeet admin" className="h-[30px] w-auto" />
+              <img src={logo} alt="Vedmeet admin" className="logo h-[30px] w-auto" />
             </Link>
             <div className="flex items-center gap-1 md:gap-3">
               <a
@@ -48,6 +49,7 @@ export default function AdminLayout() {
               >
                 View the shop <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
+              <ThemeToggle />
               <NotificationBell />
             </div>
           </header>
@@ -73,7 +75,7 @@ function Sidebar({ groups, onSignOut }) {
   return (
     <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-sage-200 bg-white md:flex print:hidden">
       <Link to="/admin/dashboard" className="focus-ring mx-3 mt-4 flex h-12 items-center rounded-lg px-3">
-        <img src={logo} alt="Vedmeet admin" className="h-9 w-auto" />
+        <img src={logo} alt="Vedmeet admin" className="logo h-9 w-auto" />
       </Link>
 
       <nav aria-label="Admin" className="flex-1 overflow-y-auto px-3 py-4">

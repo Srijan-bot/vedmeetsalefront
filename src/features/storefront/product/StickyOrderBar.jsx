@@ -4,6 +4,7 @@ import Button from '@/components/Button';
 import { buttonClass } from '@/components/buttonStyles';
 import { addToCart, useCartQuantity } from '@/features/storefront/cart/cart';
 import Price from '@/features/storefront/Price';
+import { t } from '@/i18n/language';
 import { getPricing } from '@/lib/products';
 import AskAvailability from './AskAvailability';
 
@@ -29,10 +30,10 @@ export default function StickyOrderBar({ product, variant, quantity }) {
 
 function BarButton({ product, variant, quantity, inCart }) {
   if (product.is_archived) return <AskAvailability product={product} />;
-  if (inCart > 0) return <Link to="/cart" className={buttonClass({ size: 'lg', className: 'w-full' })}>Open cart</Link>;
+  if (inCart > 0) return <Link to="/cart" className={buttonClass({ size: 'lg', className: 'w-full' })}>{t('Open cart')}</Link>;
   return (
     <Button type="button" size="lg" onClick={() => addToCart(product.id, variant?.id, quantity)} className="w-full">
-      <ShoppingBag className="h-5 w-5 shrink-0" aria-hidden="true" /> Add to cart
+      <ShoppingBag className="h-5 w-5 shrink-0" aria-hidden="true" /> {t('Add to cart')}
     </Button>
   );
 }

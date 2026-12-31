@@ -1,8 +1,8 @@
 import { Check } from 'lucide-react';
 import { useState } from 'react';
 import Button from '@/components/Button';
+import { sayWhen, t } from '@/i18n/language';
 import { cn } from '@/lib/cn';
-import { formatWhen } from '@/lib/format';
 
 const STEPS = ['Order placed', 'Confirmed', 'Sent', 'Out for delivery', 'Delivered'];
 
@@ -20,11 +20,11 @@ const STEPS_REACHED = {
 export default function OrderTimeline({ order }) {
   const reached = STEPS_REACHED[order.status] ?? 0;
   // Only the first step has a date in the orders table.
-  const dates = [formatWhen(order.created_at)];
+  const dates = [sayWhen(order.created_at)];
 
   return (
     <section className="rounded-2xl border border-sage-200 bg-white p-5 sm:p-7">
-      <h2 className="text-[1.625rem] font-semibold leading-tight">Order status</h2>
+      <h2 className="text-[1.625rem] font-semibold leading-tight">{t('Order status')}</h2>
       {order.delivery_code && <TrackingNumber code={order.delivery_code} />}
 
       <ol className="mt-6 md:grid md:grid-cols-5">
@@ -56,7 +56,7 @@ export default function OrderTimeline({ order }) {
                 {isDone && <Check className="h-4 w-4" strokeWidth={3} />}
               </span>
               <div className="md:mt-3">
-                <p className={cn('text-base', isDone ? 'font-semibold text-sage-900' : 'text-stone-600')}>{label}</p>
+                <p className={cn('text-base', isDone ? 'font-semibold text-sage-900' : 'text-stone-600')}>{t(label)}</p>
                 {dates[index] && <p className="mt-0.5 text-[15px] text-stone-600">{dates[index]}</p>}
               </div>
             </li>
@@ -83,10 +83,10 @@ function TrackingNumber({ code }) {
   return (
     <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-sage-100/70 p-4">
       <div>
-        <p className="text-[15px] text-stone-700">Tracking number</p>
+        <p className="text-[15px] text-stone-700">{t('Tracking number')}</p>
         <p className="break-all text-xl font-semibold tabular-nums text-sage-900">{code}</p>
       </div>
-      <Button type="button" variant="outline" size="sm" onClick={handleCopy}>{copied ? 'Copied' : 'Copy'}</Button>
+      <Button type="button" variant="outline" size="sm" onClick={handleCopy}>{copied ? t('Copied') : t('Copy')}</Button>
     </div>
   );
 }

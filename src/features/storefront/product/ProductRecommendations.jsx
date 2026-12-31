@@ -3,6 +3,7 @@ import { loadCatalog } from '@/features/storefront/catalog';
 import ProductCard from '@/features/storefront/ProductCard';
 import SectionHeader from '@/features/storefront/SectionHeader';
 import { useAsyncData } from '@/hooks/useAsyncData';
+import { t } from '@/i18n/language';
 import { toList } from '@/lib/products';
 
 const LIMIT = 4;
@@ -38,7 +39,7 @@ export default function ProductRecommendations({ product }) {
 
   return (
     <section aria-labelledby="more-medicines" className="page-width py-14 sm:py-20">
-      <SectionHeader id="more-medicines" title="You may also like" linkTo="/shop" linkLabel="See all" />
+      <SectionHeader id="more-medicines" title={t('You may also like')} linkTo="/shop" linkLabel={t('See all')} />
       <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
         {products.map((item) => (
           <li key={item.id} className="min-w-0">

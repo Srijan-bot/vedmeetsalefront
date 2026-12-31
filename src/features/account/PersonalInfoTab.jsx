@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import Button from '@/components/Button';
 import { useAuth } from '@/features/auth/authContext';
+import { t } from '@/i18n/language';
 import { updateProfile } from '@/services/profiles';
-
 
 export default function PersonalInfoTab() {
   const { user, profile, refreshProfile } = useAuth();
@@ -29,29 +29,29 @@ export default function PersonalInfoTab() {
       await updateProfile(user.id, { ...form, age: form.age || null });
       await refreshProfile();
       setIsEditing(false);
-      alert('Profile updated!');
+      alert(t('Your details are saved.'));
     } catch (error) {
       console.error(error);
-      alert('Failed to update profile');
+      alert(t('We could not save your details. Try again.'));
     }
   }
 
   return (
     <div className="rounded-2xl border border-sage-200 bg-white p-5 sm:p-8">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-[1.75rem] font-semibold leading-tight">My details</h2>
+        <h2 className="text-[1.75rem] font-semibold leading-tight">{t('My details')}</h2>
         {!isEditing && (
-          <Button variant="outline" size="sm" onClick={() => setIsEditing(true)}>Edit</Button>
+          <Button variant="outline" size="sm" onClick={() => setIsEditing(true)}>{t('Edit')}</Button>
         )}
       </div>
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="profile-full_name" className="field-label">Full name</label>
+          <label htmlFor="profile-full_name" className="field-label">{t('Full name')}</label>
           <input type="text" {...field('full_name')} />
         </div>
         <div>
-          <label htmlFor="profile-email" className="field-label">Email</label>
+          <label htmlFor="profile-email" className="field-label">{t('Email')}</label>
           <input
             id="profile-email"
             type="text"
@@ -61,21 +61,21 @@ export default function PersonalInfoTab() {
           />
         </div>
         <div>
-          <label htmlFor="profile-phone_number" className="field-label">Phone</label>
+          <label htmlFor="profile-phone_number" className="field-label">{t('Mobile number')}</label>
           <input type="tel" {...field('phone_number')} />
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label htmlFor="profile-age" className="field-label">Age</label>
+            <label htmlFor="profile-age" className="field-label">{t('Age')}</label>
             <input type="number" {...field('age')} />
           </div>
           <div>
-            <label htmlFor="profile-gender" className="field-label">Gender</label>
+            <label htmlFor="profile-gender" className="field-label">{t('Gender')}</label>
             <select {...field('gender')}>
-              <option value="">Select</option>
-              <option value="male">Male</option>
-              <option value="female">Female</option>
-              <option value="other">Other</option>
+              <option value="">{t('Choose')}</option>
+              <option value="male">{t('Male')}</option>
+              <option value="female">{t('Female')}</option>
+              <option value="other">{t('Other')}</option>
             </select>
           </div>
         </div>
@@ -83,8 +83,8 @@ export default function PersonalInfoTab() {
 
       {isEditing && (
         <div className="mt-8 flex justify-end gap-3">
-          <Button variant="ghost" onClick={() => setIsEditing(false)}>Cancel</Button>
-          <Button onClick={handleSave}>Save changes</Button>
+          <Button variant="ghost" onClick={() => setIsEditing(false)}>{t('Cancel')}</Button>
+          <Button onClick={handleSave}>{t('Save changes')}</Button>
         </div>
       )}
     </div>

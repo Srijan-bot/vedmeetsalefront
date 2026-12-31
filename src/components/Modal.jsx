@@ -1,6 +1,7 @@
 import { X } from 'lucide-react';
 import { useEffect, useId, useRef } from 'react';
 import { useScrollLock } from '@/hooks/useScrollLock';
+import { t } from '@/i18n/language';
 import { cn } from '@/lib/cn';
 
 /**
@@ -32,7 +33,7 @@ export default function Modal({ title, onClose, className, children }) {
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-sage-900/50 sm:items-center sm:p-4">
+    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-sage-900/50 dark:bg-black/60 sm:items-center sm:p-4">
       <div
         ref={dialog}
         role="dialog"
@@ -49,7 +50,7 @@ export default function Modal({ title, onClose, className, children }) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t('Close')}
             className="focus-ring -mr-2.5 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-stone-600 hover:bg-sage-100 hover:text-sage-900"
           >
             <X className="h-6 w-6" aria-hidden="true" />

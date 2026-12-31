@@ -1,0 +1,4 @@
+# WhatsApp calls this function without a Supabase login. The function checks every caller itself:
+# WhatsApp by its signature, staff by their login.
+[functions.whatsapp]
+verify_jwt = false

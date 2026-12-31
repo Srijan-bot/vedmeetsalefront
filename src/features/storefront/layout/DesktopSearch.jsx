@@ -1,5 +1,6 @@
 import { Search } from 'lucide-react';
 import { useState } from 'react';
+import { t } from '@/i18n/language';
 import SearchResults from './SearchResults';
 import { useProductSearch } from './useProductSearch';
 
@@ -32,8 +33,8 @@ export default function DesktopSearch({ query, onQueryChange, onSubmit, onClose 
           onQueryChange(event.target.value);
           setFocused(true);
         }}
-        placeholder="Search medicines or brands"
-        aria-label="Search medicines or brands"
+        placeholder={t('Search medicines or brands')}
+        aria-label={t('Search medicines or brands')}
         autoComplete="off"
         className="h-11 w-full rounded-lg border border-sage-300 bg-white pl-11 pr-4 text-[15px] text-sage-900 transition-colors placeholder:text-stone-600 hover:border-sage-400 focus:border-sage-600 focus:outline-none focus:ring-2 focus:ring-sage-200"
       />

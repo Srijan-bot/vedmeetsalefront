@@ -41,7 +41,7 @@ export default function LeadsPage() {
   }
 
   const recordSale = ({ id, name, phone }) =>
-    navigate('/admin/orders/new', { state: { customer: { name: name?.trim() ?? '', phone: phone ?? '', leadId: id } } });
+    navigate('/admin/orders/new', { state: { customer: { name: name?.trim() ?? '', phone: phone ?? '', leadId: id, source: 'phone' } } });
 
   return (
     <>

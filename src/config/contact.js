@@ -78,16 +78,6 @@ function getAmountLines({ items, gstByRate, delivery, total, hasUnpriced }) {
   ];
 }
 
-/** tel: link for ordering by phone. */
-export function getCallOrderUrl() {
-  return `tel:${env.phoneNumber.replace(/[^\d+]/g, '')}`;
-}
-
-/** The phone number spaced for reading: +91 81150 87103 */
-export function getPhoneLabel() {
-  return env.phoneNumber.replace(/^(\+91)[\s-]*(\d{5})(\d{5})$/, '$1 $2 $3');
-}
-
 /** Absolute URL of a product page, used inside the WhatsApp message. */
 export function getProductUrl(productId) {
   return `${window.location.origin}/product/${productId}`;

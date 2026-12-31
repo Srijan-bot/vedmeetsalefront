@@ -26,6 +26,11 @@ included, so Vercel needs the least setup.
 
 Never add `DATABASE_URL` or a service-role key. Anything starting with `VITE_` can be read by every visitor.
 
+## Orders on WhatsApp
+
+They need a small server, which runs in Supabase and not on this host. Nothing has to be added here. Steps: [WHATSAPP.md](WHATSAPP.md). Without it the site
+works as before.
+
 ## Another host
 
 - Build command `npm run build`, output folder `dist`, Node.js 20.19 or newer, and the same variables.

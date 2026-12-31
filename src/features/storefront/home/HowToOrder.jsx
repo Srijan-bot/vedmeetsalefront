@@ -1,6 +1,7 @@
 import Photo from '@/components/Photo';
 import { getOrderMessage } from '@/config/contact';
 import WhatsAppIcon from '@/features/storefront/WhatsAppIcon';
+import { t } from '@/i18n/language';
 import { getPhotos } from '@/lib/products';
 import { toOrderItem } from '@/lib/shopOrder';
 
@@ -13,7 +14,7 @@ const STEPS = [
 /** A made-up customer for the example message. */
 const EXAMPLE_DETAILS = {
   name: 'Anita Sharma',
-  phone: '+91 98765 43210',
+  phone: 'your mobile number',
   address: '12 Garden Road',
   city: 'Varanasi',
   state: 'Uttar Pradesh',
@@ -26,7 +27,7 @@ export default function HowToOrder({ product }) {
     <section aria-labelledby="how-to-order" className="bg-sage-100/60">
       <div className="page-width grid items-center gap-10 py-14 sm:py-16 lg:grid-cols-12 lg:gap-16 lg:py-20">
         <div className="lg:col-span-7">
-          <h2 id="how-to-order" className="section-title">Ordering takes one message</h2>
+          <h2 id="how-to-order" className="section-title">{t('Ordering takes one message')}</h2>
           <ol className="mt-6 sm:mt-8">
             {STEPS.map(({ title, text }, index) => (
               <li key={title} className="flex gap-5 border-t border-sage-300/70 py-5 last:pb-0 sm:gap-7">
@@ -34,8 +35,8 @@ export default function HowToOrder({ product }) {
                   {index + 1}
                 </span>
                 <div>
-                  <h3 className="font-sans text-lg font-semibold leading-snug">{title}</h3>
-                  <p className="mt-1 text-base leading-relaxed text-stone-700">{text}</p>
+                  <h3 className="font-sans text-lg font-semibold leading-snug">{t(title)}</h3>
+                  <p className="mt-1 text-base leading-relaxed text-stone-700">{t(text)}</p>
                 </div>
               </li>
             ))}
@@ -53,6 +54,7 @@ export default function HowToOrder({ product }) {
 const showBold = (message) =>
   message.split(/\*([^*\n]+)\*/).map((part, index) => (index % 2 ? <strong key={index} className="font-semibold">{part}</strong> : part));
 
+/** In English in both languages: our team and the website's own WhatsApp helper read the message that way. */
 function ChatPreview({ product }) {
   return (
     <figure className="mx-auto max-w-sm overflow-hidden rounded-2xl bg-white shadow-xl shadow-sage-900/10">

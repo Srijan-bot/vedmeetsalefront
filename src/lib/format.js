@@ -18,19 +18,19 @@ export const formatAmount = (value) => `₹${(Number(value) || 0).toFixed(2)}`;
 export const shortId = (id) => String(id).slice(0, 8);
 
 /** 28 Dec 2026 */
-export const formatDate = (value) =>
-  new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+export const formatDate = (value, { locale = 'en-IN', month = 'short' } = {}) =>
+  new Date(value).toLocaleDateString(locale, { day: 'numeric', month, year: 'numeric' });
 
-const formatTime = (value) => new Date(value).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
-
-/** "Today, 2:30 pm", "Yesterday, 2:30 pm" or "24 Dec 2026" */
-export function formatWhen(value) {
+/** "Today, 2:30 pm", "Yesterday, 2:30 pm" or "24 Dec 2026". `words` say it in another language: see sayWhen in i18n/language.js. */
+export function formatWhen(value, words = {}) {
+  const { locale = 'en-IN', today = 'Today', yesterday = 'Yesterday' } = words;
   const date = new Date(value);
+  const time = date.toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit' });
   const day = new Date();
-  if (date.toDateString() === day.toDateString()) return `Today, ${formatTime(date)}`;
+  if (date.toDateString() === day.toDateString()) return `${today}, ${time}`;
   day.setDate(day.getDate() - 1);
-  if (date.toDateString() === day.toDateString()) return `Yesterday, ${formatTime(date)}`;
-  return formatDate(date);
+  if (date.toDateString() === day.toDateString()) return `${yesterday}, ${time}`;
+  return formatDate(date, words);
 }
 
 /** Date in local time for a date field: 2026-12-28 */

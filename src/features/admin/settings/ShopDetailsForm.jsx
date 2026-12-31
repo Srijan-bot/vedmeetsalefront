@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import Button from '@/components/Button';
-import { getPhoneLabel } from '@/config/contact';
 import { InputField, TextAreaField } from '@/features/admin/components/fields';
 import { CARD, CARD_TITLE, INPUT, LABEL } from '@/features/admin/components/formStyles';
 import { useFeedback } from '@/features/admin/feedback/feedbackContext';
@@ -84,11 +83,11 @@ export default function ShopDetailsForm({ settings }) {
           <InputField
             {...field('company_contact')}
             label="Contact line on invoices"
-            hint="The email address in it is also shown on the website."
+            hint="The email address in it is also shown on the website. A phone number in it is left out."
           />
         </div>
         <p className="text-[15px] leading-relaxed text-stone-600">
-          Orders by WhatsApp and phone go to {getPhoneLabel()}. That number is part of the website itself and cannot be changed here.
+          The website shows no phone number. The WhatsApp number that gets the orders is part of the website itself and cannot be changed here.
         </p>
       </section>
 

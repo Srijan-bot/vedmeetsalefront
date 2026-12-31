@@ -7,9 +7,7 @@ flowchart LR
   A[Home, shop or product page] -->|Add to cart| B[Cart]
   B --> C[Name, phone and address]
   C -->|Order on WhatsApp| D[wa.me chat with the whole order typed in]
-  A -->|Call| E[Phone dialler]
   D --> F[Staff agree payment and delivery in the chat]
-  E --> F
 ```
 
 1. [cart.js](../src/features/storefront/cart/cart.js) keeps the cart in the shopper's browser: only which products and how many. Names and prices
@@ -19,11 +17,20 @@ flowchart LR
 3. **Order on WhatsApp** checks the details, then opens the chat with the text from `getOrderMessage` in [contact.js](../src/config/contact.js):
    every product with its quantity, price and link, then the amounts, then the delivery details. GST is shown as part of the price, not added to it.
 4. The order reaches the shop only when the shopper presses send in WhatsApp. The website cannot see that, so the cart stays until they press
-   **I have sent it**.
+   **I have sent it**. Once [WHATSAPP.md](WHATSAPP.md) is set up, the order then appears in the admin by itself.
 5. **With a prescription:** the page `/prescription` asks for the same details and an optional note, and opens the chat with `getPrescriptionMessage`.
    A website cannot attach a file to a WhatsApp chat, so the page tells the shopper to add the photo there. In the cart, a tick adds the same line to
-   an order. The photo and the note are never stored by the website. These prescriptions do not appear under **Prescriptions** in the admin.
-6. The website saves nothing in the database. Once the sale is agreed, staff record it under **New sale** (section 6).
+   an order. The photo and the note are never stored by the website. The photo is kept with the order once WhatsApp is set up. These
+   prescriptions do not appear under **Prescriptions** in the admin.
+6. The website saves nothing in the database. Staff record the sale under **New sale** (section 6).
+7. **Without the website:** a customer writes a start word such as "order" to the shop's number and is asked the questions set under Settings. See
+   [WHATSAPP.md](WHATSAPP.md).
+
+**Language:** the first visit asks for Hindi or English. The answer is kept in the browser and, for someone who is signed in, with their login. When the two differ,
+the latest choice wins, so a new phone opens in the right language after signing in. The button in the header changes it at any time. The message a shopper
+sends on WhatsApp stays in English, because the server reads it.
+
+**Hindi for a new or changed medicine:** it shows in English until its texts are added to [hiCatalog.js](../src/i18n/hiCatalog.js), written exactly as they are saved.
 
 ## 2. Sign-in and roles
 
@@ -78,7 +85,7 @@ flowchart LR
 
 ```mermaid
 stateDiagram-v2
-  [*] --> New: older website
+  [*] --> New: older website, or New sale that waits for the customer
   [*] --> Confirmed: New sale
   New --> Confirmed
   Confirmed --> Sent
@@ -91,8 +98,12 @@ stateDiagram-v2
 1. **New sale**: pick the products, type the name and number, say whether it is paid, save. The page keeps what was typed if you leave it,
    for example to look something up in WhatsApp. From a call request, **Record a sale** fills in the name and number. For someone who
    ordered before, typing the name or the number finds the other one, with the last address. The list is made from the orders themselves.
-2. The order page always shows the next step as its main button, and **Tell the customer** opens WhatsApp with the message typed in.
-3. If the stock could not be changed, the order says so and offers **Take from stock**. Pressing it twice takes the units once.
+   **How did they order?** stores Website, WhatsApp, Phone or In person with the order. An order from WhatsApp opens this page filled in, and can be saved as
+   New until the customer presses **Confirm Order** in the chat.
+2. The order page always shows the next step as its main button, and **Tell the customer** opens WhatsApp with the message typed in, or
+   sends it at once when WhatsApp is set up and the customer has written there.
+3. If the stock could not be changed, the order says so and offers **Take from stock**. Pressing it twice, or two people
+   pressing it at the same moment, takes the units once: each movement of an order has a number of its own, and the database refuses the second.
 4. Orders from the older website have lowered the stock there already. They show a note and nothing is taken again.
 5. The tracking number is stored in `orders.delivery_code`. "Sent" is `Shipped` in the database, "New" is `Pending`.
 6. The first time staff open the invoice, company details and items are stored with it. They change only with **Update the bill**, and not at all
@@ -133,4 +144,5 @@ Referral**. It replaces the medicine list, sets the status to `referred` and not
 2. Follow [ARCHITECTURE.md](ARCHITECTURE.md): database calls go in `src/services`, screens in `src/features`.
 3. `npm run lint` and `npm run build` must pass.
 4. Run `npm run docs:maps` if you added, renamed or moved files.
+   After a change in `server/whatsapp`, or in a file of `src` that it uses, run `npm run build:whatsapp` and deploy the function again.
 5. Deploy as in [HOSTING.md](HOSTING.md).

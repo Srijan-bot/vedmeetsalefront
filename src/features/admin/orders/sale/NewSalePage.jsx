@@ -13,16 +13,21 @@ import { cn } from '@/lib/cn';
 import { findByName, findByPhone, findCustomers } from '@/lib/customers';
 import { countOf, formatDate, formatMoney, formatWhen, shortId, toDateInput } from '@/lib/format';
 import { getSaleTotals, isUndone, PAYMENT_METHODS, toWhatsAppNumber } from '@/lib/orders';
+import { ORDER_SOURCES } from '@/lib/orderSource';
+import { isClosed } from '@/lib/whatsappRequests';
 import { updateLeadStatus } from '@/services/leads';
-import { createOrder, getOrdersBetween } from '@/services/orders';
+import { createOrder, getOrderLines, getOrdersBetween } from '@/services/orders';
 import { insertPayment } from '@/services/payments';
 import { takeOrderStock } from '@/services/stock';
 import { getAllVariants } from '@/services/variants';
+import { getRequest, getWhatsAppIfOn, getWhatsAppSettings, markRequestRecorded } from '@/services/whatsapp';
+import { tellAutomatically } from '../whatsapp/tellAutomatically';
 import ProductPicker from './ProductPicker';
 import {
   fillCustomer, findProblem, forgetOther, getShopPrice, joinLines, loadCustomers, openDraft, PAID, saleStorage, toOrder, toPayment,
 } from './saleDraft';
 import SaleLines from './SaleLines';
+import SaleRequest from './SaleRequest';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const SUGGESTIONS = 6;
@@ -61,14 +66,16 @@ export default function NewSalePage() {
   const { data: variants, loading, error, reload } = useAsyncData(getAllVariants, []);
   // Comes a moment later. The sale can be typed without it.
   const { data: customers } = useAsyncData(loadCustomers, []);
+  const { data: whatsapp } = useAsyncData(getWhatsAppIfOn);
   const { notify, notifyError, ask } = useFeedback();
   const navigate = useNavigate();
   const location = useLocation();
-  // A call request opens this page with the caller's name and number.
+  // A call request opens this page with the caller's name and number, and a WhatsApp order with everything it has.
   const [draft, setDraft] = useState(() => openDraft(location.state?.customer));
   const [problem, setProblem] = useState(null);
   const [saving, setSaving] = useState(false);
   const form = useRef(null);
+  const isBusy = useRef(false); // at once, unlike `saving`, which waits for the next drawing of the page
 
   useEffect(() => saleStorage.write(draft), [draft]);
 
@@ -125,44 +132,80 @@ export default function NewSalePage() {
   const changeLine = (variantId, changes) =>
     change({ lines: draft.lines.map((line) => (line.variantId === variantId ? { ...line, ...changes } : line)) });
 
+  /**
+   * The WhatsApp settings as they are now, or null. A sale that should wait for the customer must not be saved as
+   * confirmed because they could not be read: then this throws.
+   */
+  async function readWhatsApp() {
+    if (!draft.asksCustomer || draft.isHandedOver) return getWhatsAppIfOn();
+    const settings = await getWhatsAppSettings();
+    return settings.isOn ? settings : null;
+  }
+
+  /** Shows what is still missing. True when there is something. */
+  function showProblem(sale) {
+    const found = findProblem(sale, lines, totals.total);
+    setProblem(found);
+    if (found) form.current.querySelector(`[data-part="${found.field}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    return Boolean(found);
+  }
+
+  async function confirmSecondOrder(order) {
+    const similar = await findSimilarOrder(order);
+    return !similar || ask({
+      title: 'Is this a second order?',
+      text: `An order for ${formatMoney(similar.total_amount)} with this phone number was saved ${formatWhen(similar.created_at).toLowerCase()}.`,
+      confirmLabel: 'Yes, save this one too',
+      cancelLabel: 'No, go back',
+    });
+  }
+
+  /** The customer can cancel on WhatsApp, or a colleague can close the request, while the sale is typed here. */
+  async function confirmClosedRequest() {
+    const request = draft.requestId && (await getRequest(draft.requestId));
+    return !request || !isClosed(request) || ask({
+      title: 'Record it anyway?',
+      text: `This WhatsApp order was closed in the meantime. ${request.closed_reason ?? ''}`.trim(),
+      confirmLabel: 'Yes, record the sale',
+      cancelLabel: 'No, go back',
+    });
+  }
+
   async function handleSubmit(event) {
     event.preventDefault();
-    if (saving) return;
-
-    const found = findProblem(draft, lines, totals.total);
-    setProblem(found);
-    if (found) {
-      form.current.querySelector(`[data-part="${found.field}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      return;
-    }
-
+    if (isBusy.current) return;
+    isBusy.current = true;
     setSaving(true);
-    const order = toOrder(draft, lines);
-    const similar = await findSimilarOrder(order);
-    if (similar) {
-      const isNewSale = await ask({
-        title: 'Is this a second order?',
-        text: `An order for ${formatMoney(similar.total_amount)} with this phone number was saved ${formatWhen(similar.created_at).toLowerCase()}.`,
-        confirmLabel: 'Yes, save this one too',
-        cancelLabel: 'No, go back',
-      });
-      if (!isNewSale) {
-        setSaving(false);
-        return;
-      }
-    }
+    await saveSale();
+    setSaving(false);
+    isBusy.current = false;
+  }
 
+  async function saveSale() {
+    if (showProblem({ ...draft, asksCustomer })) return;
+
+    let settings;
+    let order;
+    let isOurs;
     try {
-      await createOrder(order);
+      settings = await readWhatsApp();
+      const sale = { ...draft, asksCustomer: Boolean(settings) && draft.asksCustomer && !draft.isHandedOver };
+      if (showProblem(sale)) return;
+      order = toOrder(sale, lines);
+      if (!(await confirmSecondOrder(order)) || !(await confirmClosedRequest())) return;
+      isOurs = await createOrder(order);
     } catch (saveError) {
       console.error('Error saving the sale:', saveError);
       setProblem({ field: 'save', text: 'The sale could not be saved. What you typed is still here: check your internet connection and press Save again.' });
-      setSaving(false);
       return;
     }
 
     saleStorage.reset();
     if (draft.leadId) updateLeadStatus(draft.leadId, 'Success').catch(console.error);
+    // When this fails, opening the request finds the order and marks it then.
+    if (draft.requestId) await markRequestRecorded(draft.requestId, order.id).catch(console.error);
+    if (!isOurs) return openOther(order.id);
+
     const payment = toPayment(draft, order.total_amount);
     try {
       if (payment) await insertPayment(payment);
@@ -180,7 +223,19 @@ export default function NewSalePage() {
       console.error('Error taking the sale from stock:', stockError);
       notifyError('The sale is saved, but the stock count did not change. Press “Take from stock” on this order.');
     }
+    if (order.status === 'Confirmed') tellAutomatically({ settings, orderId: order.id, key: 'confirmed', notifyError });
     navigate(`/admin/orders/${order.id}`, { replace: true });
+  }
+
+  /** This order was saved before with something else in it. That sale is kept, and stock follows it. */
+  async function openOther(orderId) {
+    try {
+      await takeOrderStock(orderId, shortId(orderId), await getOrderLines(orderId));
+    } catch (stockError) {
+      console.error('Error taking the sale from stock:', stockError);
+    }
+    notifyError('This order was already recorded, so what you typed was not saved. Here is the sale that was kept: please check it.');
+    navigate(`/admin/orders/${orderId}`, { replace: true });
   }
 
   async function startAgain() {
@@ -190,6 +245,7 @@ export default function NewSalePage() {
     setProblem(null);
   }
 
+  const asksCustomer = Boolean(whatsapp) && draft.asksCustomer && !draft.isHandedOver;
   const hasContent = draft.lines.length > 0 || draft.name || draft.phone;
 
   return (
@@ -202,7 +258,8 @@ export default function NewSalePage() {
       {!loading && error && <LoadFailed onRetry={reload} />}
       {!loading && !error && (
         <form ref={form} onSubmit={handleSubmit} noValidate className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12 lg:gap-8">
-          <div className="space-y-5 lg:col-span-8">
+          <div className="min-w-0 space-y-5 lg:col-span-8">
+            {draft.requestId && <SaleRequest requestId={draft.requestId} />}
             <section data-part="products" className={cn(CARD, 'p-5 sm:p-7')}>
               <h2 className={cn(CARD_TITLE, 'mb-4')}>What did they buy?</h2>
               {lines.length > 0 && (
@@ -218,6 +275,10 @@ export default function NewSalePage() {
 
             <section className={cn(CARD, 'p-5 sm:p-7')}>
               <h2 className={cn(CARD_TITLE, 'mb-4')}>Who bought it?</h2>
+              <div data-part="source" className="mb-5">
+                <ChoiceButtons legend="How did they order?" options={ORDER_SOURCES} value={draft.source} onChange={(source) => change({ source })} />
+                {problem?.field === 'source' && <p className="mt-1.5 text-[15px] text-red-800">{problem.text}</p>}
+              </div>
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <Field name="name" label="Customer's name" problem={problem}>
                   <SuggestInput {...suggest('name')} onChange={handleName} onBlur={handleNameDone} />
@@ -294,11 +355,24 @@ export default function NewSalePage() {
                 />
                 The customer already has the products
               </label>
+              {whatsapp && !draft.isHandedOver && (
+                <label className="flex min-h-11 cursor-pointer items-center gap-3 text-base text-sage-900">
+                  <input
+                    type="checkbox"
+                    checked={draft.asksCustomer}
+                    onChange={(event) => change({ asksCustomer: event.target.checked })}
+                    className="h-5 w-5 shrink-0 accent-sage-800"
+                  />
+                  Ask the customer to confirm on WhatsApp first
+                </label>
+              )}
             </div>
 
             {problem && problem.field !== 'products' && <p role="alert" className={cn(ERROR_BOX, 'mt-4')}>{problem.text}</p>}
             <Button type="submit" size="lg" disabled={saving} className="mt-5 w-full">{saving ? 'Saving…' : 'Save the sale'}</Button>
-            <p className="mt-3 text-[15px] leading-snug text-stone-600">Saving also takes these products out of stock.</p>
+            <p className="mt-3 text-[15px] leading-snug text-stone-600">
+              Saving also takes these products out of stock.{asksCustomer && ' You send the order summary on the next page.'}
+            </p>
           </section>
         </form>
       )}

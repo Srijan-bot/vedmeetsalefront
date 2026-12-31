@@ -6,15 +6,17 @@ import { EXPIRY_WARNING_DAYS } from '@/lib/inventory';
 import { isNew, isToSend, isUnpaid } from '@/lib/orders';
 import { isBetween } from '@/lib/returns';
 import { getBillsDueSoon } from '@/lib/suppliers';
+import { isWaiting as isRequestWaiting } from '@/lib/whatsappRequests';
 
 /** The work that is waiting, most urgent first: { path, count, label, note }. Nothing waiting is left out. */
-export function getTasks({ orders, leads, variants, batches, suppliers }) {
+export function getTasks({ orders, requests, leads, variants, batches, suppliers }) {
   const items = toStockItems(variants, batches);
   const unpaid = orders.filter(isUnpaid);
   const bills = getBillsDueSoon(suppliers);
   const count = (list, test) => list.filter(test).length;
 
   return [
+    { path: '/admin/orders', count: count(requests, isRequestWaiting), label: 'WhatsApp orders to check', note: 'Record the sale once you have checked them' },
     { path: '/admin/orders?show=new', count: count(orders, isNew), label: 'New orders', note: 'Confirm them with the customer' },
     { path: '/admin/orders?show=to-send', count: count(orders, isToSend), label: 'Orders to pack and send' },
     { path: '/admin/leads', count: count(leads, isWaiting), label: 'People waiting for a call' },

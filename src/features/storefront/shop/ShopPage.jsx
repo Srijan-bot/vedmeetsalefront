@@ -8,6 +8,7 @@ import Breadcrumb from '@/features/storefront/Breadcrumb';
 import { useCatalog } from '@/features/storefront/catalog';
 import Notice from '@/features/storefront/Notice';
 import ProductGrid, { ProductGridSkeleton } from '@/features/storefront/ProductGrid';
+import { t } from '@/i18n/language';
 
 import { FilterLists, FilterSheet } from './FilterPanel';
 import {
@@ -53,31 +54,31 @@ export default function ShopPage() {
   const category = active.find(({ key }) => key === 'category');
   const lists = { groups, filters, onChange: setFilter };
 
-  let title = category?.label ?? 'All medicines';
-  if (filters.search) title = `Results for “${filters.search}”`;
+  let title = category ? t(category.label) : t('All medicines');
+  if (filters.search) title = t('Results for “{search}”', { search: filters.search });
 
   return (
     <div className="page-width py-6 sm:py-8 lg:pb-20">
-      <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Shop' }]} />
+      <Breadcrumb items={[{ label: t('Home'), to: '/' }, { label: t('Shop') }]} />
 
       <div className="mt-4 flex flex-col gap-x-6 gap-y-5 sm:mt-6 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
-          <h1 className="break-words text-[2.25rem] font-semibold leading-[1.05] sm:text-5xl sm:leading-[1.05]">{loading ? 'Medicines' : title}</h1>
+          <h1 className="break-words text-[2.25rem] font-semibold leading-[1.05] sm:text-5xl sm:leading-[1.05]">{loading ? t('Medicines') : title}</h1>
           <p role="status" className="mt-2 text-base text-stone-600">
-            {loading ? 'Loading…' : `${visible.length} ${visible.length === 1 ? 'medicine' : 'medicines'}`}
+            {loading ? t('Loading…') : countMedicines(visible.length)}
           </p>
         </div>
         <div className="flex gap-3">
           <Button variant="outline" onClick={() => setSheetOpen(true)} className="flex-1 md:hidden">
             <SlidersHorizontal className="h-[18px] w-[18px]" aria-hidden="true" />
-            Filters{active.length > 0 && ` (${active.length})`}
+            {t('Filters')}{active.length > 0 && ` (${active.length})`}
           </Button>
           <SortSelect value={filters.sort} onChange={(value) => setFilter('sort', value)} />
         </div>
       </div>
 
       <div className="mt-8 md:grid md:grid-cols-[200px_minmax(0,1fr)] md:gap-10 lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-14">
-        <aside aria-label="Filters" className="hidden md:block">
+        <aside aria-label={t('Filters')} className="hidden md:block">
           <FilterLists {...lists} />
         </aside>
 
@@ -110,17 +111,19 @@ export default function ShopPage() {
   );
 }
 
+const countMedicines = (count) => (count === 1 ? t('1 medicine') : t('{count} medicines', { count }));
+
 function SortSelect({ value, onChange }) {
   return (
     <div className="relative flex-1 md:w-56 md:flex-none">
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        aria-label="Sort medicines"
+        aria-label={t('Sort medicines')}
         className={buttonClass({ variant: 'outline', className: 'w-full cursor-pointer appearance-none justify-start pr-10' })}
       >
         {SORT_OPTIONS.map((option) => (
-          <option key={option.value} value={option.value}>{option.label}</option>
+          <option key={option.value} value={option.value}>{t(option.label)}</option>
         ))}
       </select>
       <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-sage-700" aria-hidden="true" />
@@ -129,17 +132,18 @@ function SortSelect({ value, onChange }) {
 }
 
 function ActiveFilters({ active, search, onRemove, onClear }) {
-  const chips = search ? [{ key: 'search', label: `“${search}”` }, ...active] : active;
+  const named = active.map(({ key, label }) => ({ key, label: t(label) }));
+  const chips = search ? [{ key: 'search', label: `“${search}”` }, ...named] : named;
   if (chips.length === 0) return null;
 
   return (
-    <ul aria-label="Filters in use" className="mb-6 flex flex-wrap items-center gap-2">
+    <ul aria-label={t('Filters in use')} className="mb-6 flex flex-wrap items-center gap-2">
       {chips.map(({ key, label }) => (
         <li key={key}>
           <button
             type="button"
             onClick={() => onRemove(key)}
-            aria-label={`Remove ${label}`}
+            aria-label={t('Remove {name}', { name: label })}
             className="focus-ring inline-flex min-h-[40px] items-center gap-2 rounded-full bg-sage-200/70 pl-4 pr-3 text-[15px] font-medium text-sage-900 transition-colors hover:bg-sage-200"
           >
             {label}
@@ -150,7 +154,7 @@ function ActiveFilters({ active, search, onRemove, onClear }) {
       {chips.length > 1 && (
         <li>
           <button type="button" onClick={onClear} className="focus-ring min-h-[40px] rounded px-2 text-[15px] font-medium text-sage-800 underline underline-offset-4">
-            Clear all
+            {t('Clear all')}
           </button>
         </li>
       )}
@@ -161,8 +165,8 @@ function ActiveFilters({ active, search, onRemove, onClear }) {
 function NoResults({ error, search, suggestion, onUseSuggestion, onClear, onRetry }) {
   if (error) {
     return (
-      <Notice title="We could not load the medicines" text="Check your connection and try again.">
-        <Button onClick={onRetry}>Try again</Button>
+      <Notice title={t('We could not load the medicines')} text={t('Check your connection and try again.')}>
+        <Button onClick={onRetry}>{t('Try again')}</Button>
       </Notice>
     );
   }
@@ -171,12 +175,12 @@ function NoResults({ error, search, suggestion, onUseSuggestion, onClear, onRetr
     ? `Hi, do you have this medicine? ${search}`
     : "Hi, I'm looking for a medicine I can't find on your website: ";
   return (
-    <Notice title="No medicines match" text="We may still be able to get it for you. Send us the name and we will check.">
+    <Notice title={t('No medicines match')} text={t('We may still be able to get it for you. Send us the name and we will check.')}>
       <a href={getWhatsAppUrl(message)} target="_blank" rel="noopener noreferrer" className={buttonClass({ variant: 'whatsapp' })}>
-        Ask on WhatsApp
+        {t('Ask on WhatsApp')}
       </a>
-      {suggestion && <Button variant="outline" onClick={() => onUseSuggestion(suggestion)}>Did you mean {suggestion}?</Button>}
-      <Button variant="outline" onClick={onClear}>Show all medicines</Button>
+      {suggestion && <Button variant="outline" onClick={() => onUseSuggestion(suggestion)}>{t('Did you mean {name}?', { name: t(suggestion) })}</Button>}
+      <Button variant="outline" onClick={onClear}>{t('Show all medicines')}</Button>
     </Notice>
   );
 }

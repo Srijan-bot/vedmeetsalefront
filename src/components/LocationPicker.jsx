@@ -2,6 +2,7 @@ import { Loader2, MapPin, Navigation, Search } from 'lucide-react';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useEffect, useRef, useState } from 'react';
+import { t } from '@/i18n/language';
 import { addressAt, mapStyleUrl, searchPlaces, toAddress } from '@/services/geocoding';
 import Button from './Button';
 
@@ -94,9 +95,9 @@ export default function LocationPicker({ onSelectAddress, onCancel }) {
       <div className="p-4 border-b border-sage-100 flex justify-between items-center bg-white z-10 relative">
         <h3 className="font-serif font-bold text-xl text-sage-900 flex items-center gap-2">
           <MapPin className="w-5 h-5 text-saffron-500" />
-          Select Delivery Location
+          {t('Choose the place on the map')}
         </h3>
-        <Button type="button" variant="ghost" onClick={onCancel}>Close</Button>
+        <Button type="button" variant="ghost" onClick={onCancel}>{t('Close')}</Button>
       </div>
 
       <div className="flex-1 relative">
@@ -112,7 +113,7 @@ export default function LocationPicker({ onSelectAddress, onCancel }) {
               type="text"
               value={query}
               onChange={handleQueryChange}
-              placeholder="Search your area..."
+              placeholder={t('Search your area')}
               className="w-full pl-10 pr-10 py-3 bg-white border border-sage-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-400"
             />
             <div className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400">
@@ -121,7 +122,7 @@ export default function LocationPicker({ onSelectAddress, onCancel }) {
             {query && !busy && (
               <button
                 type="button"
-                aria-label="Clear search"
+                aria-label={t('Clear search')}
                 onClick={clearQuery}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600"
               >
@@ -154,7 +155,7 @@ export default function LocationPicker({ onSelectAddress, onCancel }) {
           type="button"
           onClick={goToCurrentLocation}
           className="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg border border-sage-100 hover:bg-sage-50 z-10"
-          title="Use Current Location"
+          title={t('Use my current location')}
         >
           <Navigation className="w-6 h-6 text-sage-600" />
         </button>
@@ -162,12 +163,12 @@ export default function LocationPicker({ onSelectAddress, onCancel }) {
 
       <div className="p-6 border-t border-sage-100 bg-white z-10">
         <div className="mb-4">
-          <p className="text-xs font-bold text-stone-400 uppercase tracking-wider mb-1">Selected Location</p>
-          <p className="text-lg font-medium text-sage-900">{address?.full_address || 'Drag map to select location'}</p>
+          <p className="text-xs font-bold text-stone-400 uppercase tracking-wider mb-1">{t('Chosen place')}</p>
+          <p className="text-lg font-medium text-sage-900">{address?.full_address || t('Move the map until the pin is on the place')}</p>
         </div>
         <div className="flex justify-end gap-3">
-          <Button type="button" variant="ghost" onClick={onCancel}>Cancel</Button>
-          <Button type="button" onClick={() => onSelectAddress(address)} disabled={!address}>Confirm Location</Button>
+          <Button type="button" variant="ghost" onClick={onCancel}>{t('Cancel')}</Button>
+          <Button type="button" onClick={() => onSelectAddress(address)} disabled={!address}>{t('Use this place')}</Button>
         </div>
       </div>
     </div>

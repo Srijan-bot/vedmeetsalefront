@@ -70,7 +70,7 @@ export default function FeedbackProvider({ children }) {
               type="button"
               onClick={() => setMessage(null)}
               aria-label="Close message"
-              className="-mr-1.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md hover:bg-white/15"
+              className="-mr-1.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md hover:bg-paper/15"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>

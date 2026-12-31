@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, Outlet } from 'react-router-dom';
 import { buttonClass } from '@/components/buttonStyles';
 import PageLoader from '@/components/PageLoader';
-import { FEATURES_KEY } from '@/config/features';
+import { FEATURES_KEY, isScreenOn } from '@/config/features';
 import { ROLES, STAFF_ROLES } from '@/config/roles';
 import { useAuth } from '@/features/auth/authContext';
 import Notice from '@/features/storefront/Notice';
@@ -72,7 +72,7 @@ export default function AccessGate() {
       userId: access.userId,
       role: access.role,
       isAdmin: access.role === ROLES.ADMIN,
-      isOn: (key) => features[key] === true,
+      isOn: (key) => isScreenOn(features, key),
       setFeature,
     }),
     [access, features, setFeature],

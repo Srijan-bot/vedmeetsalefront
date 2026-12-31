@@ -1,6 +1,7 @@
 import { Leaf } from 'lucide-react';
 import { useState } from 'react';
 import Photo from '@/components/Photo';
+import { t } from '@/i18n/language';
 import { cn } from '@/lib/cn';
 import { getPhotos } from '@/lib/products';
 
@@ -23,7 +24,7 @@ export default function ProductGallery({ product }) {
         <Photo
           isMain
           src={photos[selected]}
-          alt={`${product.name}, photo ${selected + 1} of ${photos.length}`}
+          alt={t('{name}, photo {number} of {count}', { name: t(product.name), number: selected + 1, count: photos.length })}
           className="h-full w-full object-contain mix-blend-multiply"
         />
       </div>
@@ -35,7 +36,7 @@ export default function ProductGallery({ product }) {
               <button
                 type="button"
                 onClick={() => setSelected(index)}
-                aria-label={`Show photo ${index + 1}`}
+                aria-label={t('Show photo {number}', { number: index + 1 })}
                 aria-pressed={index === selected}
                 className={cn(
                   'focus-ring block aspect-[4/5] w-16 overflow-hidden rounded-lg border-2 bg-sage-100/70 transition-colors lg:w-full',

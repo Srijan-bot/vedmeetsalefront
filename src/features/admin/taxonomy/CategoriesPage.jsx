@@ -117,7 +117,7 @@ function TaxonomyRow({ item, isBrand, users, onEdit, onDelete }) {
   const isShown = users.some((product) => !product.is_archived);
   return (
     <li className="flex items-center gap-4 px-4 py-3.5 sm:px-6">
-      {isBrand && <BrandLogo logo={item.logo} className="h-14 w-14 shrink-0 rounded-lg border border-sage-200 bg-white object-contain p-1" />}
+      {isBrand && <BrandLogo logo={item.logo} className="h-14 w-14 shrink-0 rounded-lg border border-sage-200 bg-paper object-contain p-1" />}
       <div className="min-w-0 flex-1">
         <p className="text-[17px] font-semibold leading-snug text-sage-900">{item.name.trim()}</p>
         <p className={cn('mt-0.5 text-[15px]', isShown ? 'text-stone-600' : 'text-saffron-900')}>{describeUse(users)}</p>

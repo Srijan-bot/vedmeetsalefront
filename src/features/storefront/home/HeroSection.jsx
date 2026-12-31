@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import herbsImage from '@/assets/herbs.jpg';
 import { buttonClass } from '@/components/buttonStyles';
 import { useStore } from '@/features/storefront/catalog';
+import { t } from '@/i18n/language';
 import { cn } from '@/lib/cn';
 import { formatPrice } from '@/lib/format';
 import { getPhotos, getPricing } from '@/lib/products';
@@ -13,20 +14,20 @@ export default function HeroSection({ products, loading }) {
   const { data: store } = useStore();
 
   return (
-    <section className="bg-sage-100/60">
+    <section className="glow bg-sage-100/60">
       <div className="page-width grid items-center gap-8 py-8 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:py-14">
         <div className="lg:col-span-5">
           <h1 className="text-[3rem] font-semibold leading-[0.98] tracking-[-0.015em] sm:text-[4rem] xl:text-[4.75rem]">
-            {store.heroTitle}
+            {t(store.heroTitle)}
           </h1>
           <p className="mt-4 max-w-md text-lg leading-relaxed text-stone-700 sm:mt-6 sm:text-xl sm:leading-relaxed">
-            {store.heroSubtitle}
+            {t(store.heroSubtitle)}
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
-            <Link to="/shop" className={buttonClass({ size: 'lg' })}>Shop medicines</Link>
+            <Link to="/shop" className={buttonClass({ size: 'lg' })}>{t('Shop medicines')}</Link>
             <Link to="/prescription" className={buttonClass({ variant: 'outline', size: 'lg' })}>
               <FileText className="h-5 w-5 text-sage-600" aria-hidden="true" />
-              Send a prescription
+              {t('Send a prescription')}
             </Link>
           </div>
         </div>
@@ -41,7 +42,7 @@ export default function HeroSection({ products, loading }) {
 
 function HeroPhotos({ products, loading }) {
   if (!loading && products.length < 3) {
-    return <img src={herbsImage} alt="" className="aspect-[3/2] w-full rounded-2xl object-cover" />;
+    return <img src={herbsImage} alt="" className="aspect-[3/2] w-full rounded-2xl object-cover dark:brightness-90" />;
   }
 
   // One tall photo and two stacked ones, in a frame whose height never changes while loading.
@@ -72,7 +73,7 @@ function HeroPhoto({ product, isLarge }) {
         alt=""
         fetchPriority={isLarge ? 'high' : 'auto'}
         decoding="async"
-        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        className="h-full w-full object-cover transition-transform dark:brightness-90 duration-700 ease-out group-hover:scale-[1.03]"
       />
       <span
         className={cn(
@@ -80,7 +81,7 @@ function HeroPhoto({ product, isLarge }) {
           !isLarge && 'max-sm:sr-only',
         )}
       >
-        <span className="min-w-0 truncate font-medium text-sage-900">{product.name}</span>
+        <span className="min-w-0 truncate font-medium text-sage-900">{t(product.name)}</span>
         {price > 0 && <span className="shrink-0 text-stone-600">{formatPrice(price)}</span>}
       </span>
     </Link>

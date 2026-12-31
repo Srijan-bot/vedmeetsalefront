@@ -42,7 +42,7 @@ export default function OpenClosedCard({ initiallyClosed }) {
         <h2 className={CARD_TITLE}>{isClosed ? 'The website is closed' : 'The website is open'}</h2>
         <p className="mt-1 max-w-md text-base leading-relaxed text-stone-600">
           {isClosed
-            ? 'Shoppers see a message that you will be back soon, with your WhatsApp and phone number. This admin still works.'
+            ? 'Shoppers see a message that you will be back soon, with a button to order on WhatsApp. This admin still works.'
             : 'You can close it for a while. Shoppers then see a message that you will be back soon.'}
         </p>
       </div>

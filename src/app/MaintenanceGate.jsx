@@ -1,9 +1,10 @@
 import { Outlet } from 'react-router-dom';
 import logo from '@/assets/logo-full.svg';
 import { buttonClass } from '@/components/buttonStyles';
-import { getBlankOrderUrl, getCallOrderUrl, getPhoneLabel } from '@/config/contact';
+import { getBlankOrderUrl } from '@/config/contact';
 import { useStore } from '@/features/storefront/catalog';
 import Notice from '@/features/storefront/Notice';
+import { t } from '@/i18n/language';
 
 const isLocalhost = () => ['localhost', '127.0.0.1'].includes(window.location.hostname);
 
@@ -19,12 +20,15 @@ export default function MaintenanceGate() {
 function MaintenancePage() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-4 text-center">
-      <img src={logo} alt="Vedmeet" className="h-12 w-auto" />
-      <Notice as="h1" title="We'll be back soon" text="The website is closed for a short time while we work on it. You can still order by WhatsApp or phone.">
+      <img src={logo} alt="Vedmeet" className="logo h-12 w-auto" />
+      <Notice
+        as="h1"
+        title={t("We'll be back soon")}
+        text={t('The website is closed for a short time while we work on it. You can still order on WhatsApp.')}
+      >
         <a href={getBlankOrderUrl()} target="_blank" rel="noopener noreferrer" className={buttonClass({ variant: 'whatsapp' })}>
-          Order on WhatsApp
+          {t('Order on WhatsApp')}
         </a>
-        <a href={getCallOrderUrl()} className={buttonClass({ variant: 'outline' })}>Call {getPhoneLabel()}</a>
       </Notice>
     </div>
   );

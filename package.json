@@ -8,7 +8,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "build:whatsapp": "vite build --config vite.server.config.js",
     "lint": "eslint .",
+    "check:hindi": "node scripts/check-hindi.mjs",
     "docs:maps": "node scripts/generate-code-map.mjs"
   },
   "dependencies": {

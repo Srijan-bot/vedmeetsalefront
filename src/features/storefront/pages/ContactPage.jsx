@@ -1,9 +1,10 @@
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 import { useState } from 'react';
 import Button from '@/components/Button';
-import { getCallOrderUrl, getPhoneLabel, getQuestionUrl, getWhatsAppUrl } from '@/config/contact';
+import { getQuestionUrl, getWhatsAppUrl } from '@/config/contact';
 import { useStore } from '@/features/storefront/catalog';
 import WhatsAppIcon from '@/features/storefront/WhatsAppIcon';
+import { t } from '@/i18n/language';
 
 const CHANNEL_LINK = 'focus-ring rounded font-semibold text-sage-900 underline decoration-sage-400 underline-offset-4 hover:decoration-sage-900';
 
@@ -13,22 +14,19 @@ export default function ContactPage() {
   return (
     <div className="page-width grid gap-12 py-10 sm:py-16 lg:grid-cols-12 lg:gap-16">
       <div className="lg:col-span-6">
-        <h1 className="text-[2.75rem] font-semibold leading-[1] tracking-[-0.015em] sm:text-[4rem]">Talk to us</h1>
+        <h1 className="text-[2.75rem] font-semibold leading-[1] tracking-[-0.015em] sm:text-[4rem]">{t('Talk to us')}</h1>
         <p className="mt-4 max-w-md text-lg leading-relaxed text-stone-700">
-          Have a question about a medicine or an order? Message, call or write to us.
+          {t('Have a question about a medicine or an order? Message or write to us.')}
         </p>
 
         <ul className="mt-8 border-b border-sage-200 text-[17px]">
           <Channel icon={WhatsAppIcon} title="WhatsApp">
-            <a href={getQuestionUrl()} target="_blank" rel="noopener noreferrer" className={CHANNEL_LINK}>Start a chat</a>
+            <a href={getQuestionUrl()} target="_blank" rel="noopener noreferrer" className={CHANNEL_LINK}>{t('Start a chat')}</a>
           </Channel>
-          <Channel icon={Phone} title="Phone">
-            <a href={getCallOrderUrl()} className={CHANNEL_LINK}>{getPhoneLabel()}</a>
-          </Channel>
-          <Channel icon={Mail} title="Email">
+          <Channel icon={Mail} title={t('Email')}>
             <a href={`mailto:${store.email}`} className={CHANNEL_LINK}>{store.email}</a>
           </Channel>
-          <Channel icon={MapPin} title="Address">
+          <Channel icon={MapPin} title={t('Address')}>
             <address className="not-italic leading-relaxed text-sage-900">
               {store.company}
               {store.address.map((line) => (
@@ -68,19 +66,19 @@ function MessageForm() {
 
   return (
     <form onSubmit={handleSubmit} className="rounded-2xl bg-sage-100/60 p-5 sm:p-8">
-      <h2 className="section-title">Send a message</h2>
-      <p className="mt-2 text-base text-stone-700">It opens in WhatsApp, ready for you to send.</p>
+      <h2 className="section-title">{t('Send a message')}</h2>
+      <p className="mt-2 text-base text-stone-700">{t('It opens in WhatsApp, ready for you to send.')}</p>
       <div className="mt-6 space-y-5">
         <div>
-          <label htmlFor="contact-name" className="field-label">Your name</label>
+          <label htmlFor="contact-name" className="field-label">{t('Your name')}</label>
           <input id="contact-name" type="text" autoComplete="name" required value={name} onChange={(event) => setName(event.target.value)} className="field" />
         </div>
         <div>
-          <label htmlFor="contact-message" className="field-label">Message</label>
+          <label htmlFor="contact-message" className="field-label">{t('Message')}</label>
           <textarea id="contact-message" rows="5" required value={message} onChange={(event) => setMessage(event.target.value)} className="field" />
         </div>
         <Button type="submit" variant="whatsapp" size="lg" className="w-full">
-          <WhatsAppIcon className="h-5 w-5" /> Continue in WhatsApp
+          <WhatsAppIcon className="h-5 w-5" /> {t('Continue in WhatsApp')}
         </Button>
       </div>
     </form>
