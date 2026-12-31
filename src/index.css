@@ -20,12 +20,6 @@
     box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 24px 48px -12px rgb(0 0 0 / 0.7);
   }
 
-  /* Soft green light behind the photos next to the headline. */
-  .dark .glow {
-    background-color: transparent;
-    background-image: radial-gradient(56rem 32rem at 74% 35%, rgb(92 140 92 / 0.26), transparent 74%);
-  }
-
   /* The logo is dark green, except on a bill. */
   .dark .logo {
     filter: brightness(0) invert(0.95) sepia(0.12);

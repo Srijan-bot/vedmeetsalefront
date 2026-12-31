@@ -582,7 +582,7 @@ Every exported function, component and constant. "Used in" counts the files that
 | `ProductSlider({ title: englishTitle, items, viewAllTo })` | [ProductSlider.jsx](../src/features/storefront/home/ProductSlider.jsx) | 1 | Swipeable row of products with arrows and screen reader announcements. |
 | `TrustStrip()` | [TrustStrip.jsx](../src/features/storefront/home/TrustStrip.jsx) | 1 | The three things people ask before ordering medicine from a new shop. |
 | `PAGE_SIZE` | [homeSections.js](../src/features/storefront/home/homeSections.js) | 1 | Products shown on the home page before "See all". |
-| `getHeroProducts(products)` | [homeSections.js](../src/features/storefront/home/homeSections.js) | 2 | Products with a styled photo for the hero: in stock first, and from different categories where possible. |
+| `getExampleProducts(products)` | [homeSections.js](../src/features/storefront/home/homeSections.js) | 2 | Products for the pictures of how to order: in stock first, and from different categories where possible. |
 | `getCategoryTiles(categories, products)` | [homeSections.js](../src/features/storefront/home/homeSections.js) | 1 | Each category with the photo of one of its products, using a different product each time where possible. |
 | `getSliders(products)` | [homeSections.js](../src/features/storefront/home/homeSections.js) | 1 | Sliders above the product grid: discounts when there are a few, then the most reviewed products once the catalogue is too big for the grid to show all of it. |
 | `useCarousel({ itemCount, onSettle })` | [useCarousel.js](../src/features/storefront/home/useCarousel.js) | 1 | Pages through a horizontally scrolling track that uses CSS scroll snap. |

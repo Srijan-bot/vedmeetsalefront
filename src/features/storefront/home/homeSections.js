@@ -2,7 +2,7 @@ import { getDiscountPercent, getPhotos, getProductStock, isInCategory, toList } 
 
 /** Products shown on the home page before "See all". */
 export const PAGE_SIZE = 12;
-const HERO_PRODUCTS = 3;
+const EXAMPLE_PRODUCTS = 2;
 const SLIDER_LENGTH = 10;
 const MIN_DEALS = 3;
 const MIN_SLIDER_ITEMS = 4;
@@ -10,9 +10,12 @@ const MIN_SLIDER_ITEMS = 4;
 const number = (value) => Number(value) || 0;
 const byStockFirst = (a, b) => (getProductStock(b) > 0) - (getProductStock(a) > 0);
 
-/** Products with a styled photo for the hero: in stock first, and from different categories where possible. */
-export function getHeroProducts(products) {
-  const candidates = products.filter((product) => getPhotos(product).styled).sort(byStockFirst);
+/** A full set of photos means that the first one is a good pack shot. */
+const byPhotosFirst = (a, b) => Boolean(getPhotos(b).styled) - Boolean(getPhotos(a).styled);
+
+/** Products for the pictures of how to order: in stock first, and from different categories where possible. */
+export function getExampleProducts(products) {
+  const candidates = products.filter(({ image }) => image).sort((a, b) => byStockFirst(a, b) || byPhotosFirst(a, b));
   const picked = [];
   const usedCategories = new Set();
 
@@ -22,7 +25,7 @@ export function getHeroProducts(products) {
     categories.forEach((id) => usedCategories.add(id));
     picked.push(product);
   }
-  return [...new Set([...picked, ...candidates])].slice(0, HERO_PRODUCTS);
+  return [...new Set([...picked, ...candidates])].slice(0, EXAMPLE_PRODUCTS);
 }
 
 /** Each category with the photo of one of its products, using a different product each time where possible. */
