@@ -1,4 +1,5 @@
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { getTopCategories } from '@/features/storefront/catalog';
 import { t } from '@/i18n/language';
 import { cn } from '@/lib/cn';
 
@@ -13,11 +14,7 @@ export default function CategoryNav({ categories }) {
   const inShop = pathname === '/shop';
   const categoryId = searchParams.get('category');
 
-  // The fullest categories, in alphabetical order.
-  const shown = [...categories]
-    .sort((a, b) => b.count - a.count)
-    .slice(0, MAX_CATEGORIES)
-    .sort((a, b) => a.name.localeCompare(b.name));
+  const shown = getTopCategories(categories, MAX_CATEGORIES);
 
   const links = [
     { label: t('All medicines'), to: '/shop', active: inShop && !categoryId },
