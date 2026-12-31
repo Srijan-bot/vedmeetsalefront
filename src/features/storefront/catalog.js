@@ -70,3 +70,10 @@ const store = createSharedData('vedmeet-store-1', () => withTimeout(fetchStore()
 export const loadCatalog = catalog.refresh;
 export const useCatalog = () => useSharedData(catalog, EMPTY_CATALOG);
 export const useStore = () => useSharedData(store, DEFAULT_STORE);
+
+/** The categories with the most products, in alphabetical order. */
+export const getTopCategories = (categories, limit) =>
+  [...categories]
+    .sort((a, b) => b.count - a.count)
+    .slice(0, limit)
+    .sort((a, b) => a.name.localeCompare(b.name));
